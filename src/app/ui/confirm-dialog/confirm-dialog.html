@@ -1,0 +1,14 @@
+<app-window [title]="data.title">
+  <p class="message">{{ data.message }}</p>
+  <div class="buttons">
+    <button appBtn type="button" (click)="cancel()">{{ data.cancelLabel ?? 'Cancel' }}</button>
+    <button
+      appBtn
+      type="button"
+      [variant]="data.destructive ? 'danger' : 'primary'"
+      (click)="confirm()"
+    >
+      {{ data.confirmLabel ?? 'OK' }}
+    </button>
+  </div>
+</app-window>

@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="switch"
+  role="switch"
+  [class.on]="checked()"
+  [attr.aria-checked]="checked()"
+  [disabled]="disabled()"
+  (click)="toggle()"
+>
+  <span class="track"><span class="knob"></span></span>
+  <span class="label"><ng-content /></span>
+</button>

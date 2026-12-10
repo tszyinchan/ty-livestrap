@@ -1,0 +1,102 @@
+<div class="page">
+  <app-window title="Kitchen sink">
+    <p class="lead">
+      Every Aero primitive in one place. Use it to judge the look and to test blur performance on a
+      weaker machine.
+    </p>
+    <a appBtn routerLink="/">Back to landing</a>
+  </app-window>
+
+  <div class="grid">
+    <app-window title="Buttons">
+      <div class="row">
+        <button appBtn type="button">Default</button>
+        <button appBtn type="button" variant="primary">Primary</button>
+        <button appBtn type="button" variant="danger">Danger</button>
+        <button appBtn type="button" disabled>Disabled</button>
+      </div>
+      <div class="row">
+        <button appBtn type="button" iconOnly aria-label="Add"><app-icon name="plus" /></button>
+        <button appBtn type="button" iconOnly variant="danger" aria-label="Delete">
+          <app-icon name="trash" />
+        </button>
+        <button appBtn type="button" variant="primary">
+          <app-icon name="play" size="sm" />
+          With icon
+        </button>
+        <button appBtn type="button" [loading]="busy()" [disabled]="busy()" (click)="runBusy()">
+          Run 1.5 s task
+        </button>
+      </div>
+    </app-window>
+
+    <app-window title="Toggles">
+      <div class="row">
+        <app-segmented label="Play mode" [options]="playModeOptions" [(value)]="playMode" />
+        <span class="value">{{ playMode() }}</span>
+      </div>
+      <div class="row">
+        <app-segmented label="Look" [options]="lookOptions" [(value)]="look" />
+        <span class="value">{{ look() }}</span>
+      </div>
+      <div class="row">
+        <app-switch [(checked)]="switchOn">Layer on air</app-switch>
+        <app-switch [checked]="true" disabled>Disabled</app-switch>
+      </div>
+    </app-window>
+
+    <app-window title="Inputs">
+      <div class="field">
+        <label for="ks-text">Headline</label>
+        <input appInput id="ks-text" type="text" [(ngModel)]="text" />
+      </div>
+      <div class="field">
+        <label for="ks-invalid">Invalid</label>
+        <input appInput id="ks-invalid" type="text" invalid placeholder="Required" />
+      </div>
+      <div class="field">
+        <label for="ks-disabled">Disabled</label>
+        <input appInput id="ks-disabled" type="text" disabled value="Read only" />
+      </div>
+    </app-window>
+
+    <app-window title="Feedback">
+      <div class="row">
+        <button appBtn type="button" (click)="showSuccess()">Success toast</button>
+        <button appBtn type="button" (click)="showInfo()">Info toast</button>
+        <button appBtn type="button" (click)="showError()">Error toast</button>
+      </div>
+      <div class="row">
+        <button appBtn type="button" variant="primary" (click)="openConfirm(false)">
+          Confirm dialog
+        </button>
+        <button appBtn type="button" variant="danger" (click)="openConfirm(true)">
+          Destructive dialog
+        </button>
+        <span class="value">{{ confirmResult() }}</span>
+      </div>
+      <div class="row">
+        <app-spinner size="sm" />
+        <app-spinner />
+        <app-spinner size="lg" />
+      </div>
+    </app-window>
+  </div>
+
+  <app-window title="Blur stress test">
+    <p class="lead">
+      Glass is meant for chrome only, never over the On air iframe and never nested. Add tiles and
+      animate the backdrop, then watch for dropped frames. Tiles fall back to solid color when
+      <code>backdrop-filter</code> is missing or transparency is reduced.
+    </p>
+    <div class="row">
+      <app-segmented label="Glass tiles" [options]="stressOptions" [(value)]="stressCount" />
+      <app-switch [(checked)]="animateBackdrop">Animate backdrop</app-switch>
+    </div>
+    <div class="stress" [class.animated]="animateBackdrop()">
+      @for (tile of stressTiles(); track tile) {
+        <div class="tile">Glass {{ tile + 1 }}</div>
+      }
+    </div>
+  </app-window>
+</div>

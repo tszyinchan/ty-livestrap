@@ -1,0 +1,55 @@
+@use '../aero/mixins' as aero;
+
+:host {
+  display: inline-block;
+}
+
+.group {
+  display: inline-flex;
+}
+
+.segment {
+  min-height: 28px;
+  margin: 0 0 0 -1px;
+  padding: 3px 14px;
+  border: 1px solid #707070;
+  color: var(--aero-text);
+  font: inherit;
+  font-size: var(--aero-font-size);
+  line-height: 1.3;
+  cursor: pointer;
+  @include aero.gloss(#f6f6f6, #ececec, #dcdcdc, #cdcdcd);
+
+  &:first-child {
+    margin-left: 0;
+    border-radius: var(--aero-radius-sm) 0 0 var(--aero-radius-sm);
+  }
+
+  &:last-child {
+    border-radius: 0 var(--aero-radius-sm) var(--aero-radius-sm) 0;
+  }
+
+  &:hover:not(:disabled):not(.selected) {
+    border-color: #3c7fb1;
+    @include aero.gloss(#eaf6fd, #d9f0fc, #bee6fd, #a7d9f5);
+  }
+
+  &:focus-visible {
+    position: relative;
+    @include aero.focus-ring;
+  }
+
+  &.selected {
+    position: relative;
+    border-color: #2c628b;
+    @include aero.gloss(#a9d8f2, #86c6ea, #5faedb, #54a2cf);
+    box-shadow: inset 0 1px 3px rgb(0 40 80 / 0.45);
+  }
+
+  &:disabled {
+    border-color: #adb2b5;
+    color: #6d7378;
+    cursor: default;
+    @include aero.gloss(#f4f4f4, #f4f4f4, #f4f4f4, #f4f4f4);
+  }
+}

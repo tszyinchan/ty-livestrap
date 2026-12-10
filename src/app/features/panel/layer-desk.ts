@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Window } from '../../ui/window/window';
 
 @Component({
   selector: 'app-layer-desk',
+  imports: [Window],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<h1>Layer {{ layerId() }} of panel {{ id() }}</h1>`,
+  template: `<app-window title="Layer desk"
+    >Layer {{ layerId() }} of package {{ id() }}</app-window
+  >`,
 })
 export class LayerDesk {
   /** Bound from the `:id` route param. */

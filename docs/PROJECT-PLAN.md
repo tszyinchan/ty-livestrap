@@ -56,7 +56,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - Port the Panel behavior locked in Jaxfr cg.mdc without simplifying it: vocabulary (Package, Element, Layer, Panel, Output, Stage, On air, Pending, Direct, Studio mode), fixed 1920x1080 Stage scaled by ResizeObserver, On air = the real overlay in an iframe, shared wall-clock playback for Breaking and Ticker, content rev + 30s state poll + Realtime broadcast/Presence, publish-only-what-changed rules, token model (one /o/:token space).
 
 ## 8. UI: custom Aero only
-- Windows Vista/7 glass look, one theme (no dark mode). Tone TBD (Vista teal vs Win7 blue).
+- Windows Vista/7 glass look, one theme (no dark mode). Tone: Win7 blue (decided in Phase 3).
 - Design tokens as CSS variables plus SCSS mixins (glass, gloss). Backdrop needs a colorful wallpaper/gradient or glass looks flat.
 - Performance: use backdrop-filter only on chrome (title bars, side panels), never over the On air iframe, no nested blur; test on a weaker machine. Provide `@supports not (backdrop-filter)` and `prefers-reduced-transparency` solid fallbacks. Keep text contrast high.
 - Build a kitchen-sink page first (button, segmented toggle, input, switch, dialog, toast, window panel, spinner) to lock the look and test blur performance, then port CG screens.
@@ -76,7 +76,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - [x] Repo created; Supabase project created; GitHub and Google OAuth configured
 - [x] Phase 1: skeleton (Angular 22, ESLint, .gitignore, supabase init, English .cursor/rules, LICENSE, NOTICE, README draft, this plan)
 - [x] Phase 2: backend baseline (core_* and livestrap_* migrations, RLS, RPCs, guest limits, redeem_invite_code, bucket), tested locally
-- [ ] Phase 3: Aero design tokens + kitchen-sink page + UI primitives
+- [x] Phase 3: Aero design tokens + kitchen-sink page + UI primitives
 - [ ] Phase 4: port CG code to English, restructure routes
 - [ ] Phase 5: parity check (adapt cg.regression.md) including a real OBS Browser Source test
 - [ ] Phase 6: public readiness (limits, cleanup, Turnstile, demo content, Finance decision, fonts, landing page, deploy to Cloudflare, keepalive)
@@ -85,7 +85,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - [ ] Later: retire CG from Jaxfr only after I have used LiveStrap for real (hide launcher tile first, back up, then remove)
 
 ## 11. Open items
-- Aero tone (Vista teal vs Win7 blue).
+- Done: Aero tone is Win7 blue.
 - tychan.net DNS host (result of `nslookup -type=NS` and `-type=MX`) decides how livestrap.tychan.net reaches Cloudflare without touching iCloud mail.
 - Done: anonymous sign-in works with Email provider disabled (verified locally in Phase 2). Re-check once on the hosted project in Phase 6.
 - Confirm passkey RP ID tychan.net before the first enrollment.
@@ -111,3 +111,11 @@ Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, 
 - Local dev data (`supabase/seed.sql`): `dev-member@livestrap.test` (has livestrap access) and `dev-guest@livestrap.test` (no access), password `local-dev-only-123`, plus the invite code `LOCAL-DEV-INVITE-0001`. These are throwaway local values, not secrets.
 - Verified on the real local stack (Docker, `supabase start`): all four migrations apply, `supabase db lint` is clean, and an end-to-end script (anonymous sign-in, guest limits, ownership, invite codes, overlay reads without a session, Storage) passed 32 of 32 through the real Auth, PostgREST and Storage services. Also verified: anonymous sign-in still works and email sign-up and login are rejected when the Email provider is disabled.
 - Run locally: `npx supabase start` (needs Docker Desktop running), `npx supabase db reset` to reapply migrations and seed, `npx supabase stop` when done.
+
+## 14. Phase 3 decisions (Aero UI)
+- Tokens are CSS variables on `:root` in `src/app/ui/aero/_tokens.scss`; mixins (`glass`, `gloss`, `focus-ring`) in `_mixins.scss`. Tokens are on `:root` (not a wrapper class) so CDK dialogs, which render outside the app root, get them too.
+- `AeroShell` (`ui/aero/aero-shell`) owns the global Aero CSS (`ViewEncapsulation.None`), the wallpaper and the toast host. All Aero screens are its children. `/o/:token` is outside it, so the overlay never loads Aero CSS. The global `styles.scss` stays empty for this reason.
+- Primitives in `src/app/ui/`: `appBtn` (button or link), `appInput` (native input), `app-segmented`, `app-switch`, `app-window`, `app-spinner`, `app-icon` (own minimal stroke icon set, no icon library), `ConfirmService` (CDK Dialog), `ToastHost`. `NotificationService` (`core/notification`) holds toasts: `showSuccess`, `showInfo`, `handleError`.
+- Glass (`backdrop-filter`) is used only on window title bars. Toasts, dialogs and window bodies are solid. Fallbacks: `@supports not (backdrop-filter)` and `prefers-reduced-transparency` use a solid color.
+- Dev page `/dev/kitchen-sink` shows every primitive and has a blur stress test (0 to 32 glass tiles over an optional animated backdrop). Remove or guard it before the public launch (Phase 6).
+- Owner reviewed in the browser (Win7 blue approved; window title bar border fixed after review). Blur stress test left on `/dev/kitchen-sink` for optional checks on weaker hardware.

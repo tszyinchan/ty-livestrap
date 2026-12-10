@@ -1,0 +1,42 @@
+@use '../aero/mixins' as aero;
+
+:host {
+  --spinner-size: 20px;
+  --spinner-width: 3px;
+
+  display: inline-block;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  flex: none;
+}
+
+:host([data-size='sm']) {
+  --spinner-size: 14px;
+  --spinner-width: 2px;
+}
+
+:host([data-size='lg']) {
+  --spinner-size: 32px;
+  --spinner-width: 4px;
+}
+
+.ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: var(--spinner-width) solid rgb(47 127 209 / 0.25);
+  border-top-color: var(--aero-accent-strong);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+
+  @include aero.reduced-motion {
+    animation-duration: 2.4s;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

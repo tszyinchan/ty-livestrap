@@ -1,0 +1,61 @@
+// Aero design tokens (Win7-style blue glass, one theme, no dark mode).
+//
+// These are CSS variables on :root so they also reach CDK overlays (dialogs),
+// which live outside the app root. They are only emitted when AeroShell is
+// created. The overlay route (/o/:token) never creates the shell, so it never
+// receives any Aero CSS.
+//
+// No Microsoft assets. The wallpaper is our own CSS gradient. Segoe UI is only
+// named in the font stack and is not bundled.
+
+:root {
+  // Type
+  --aero-font:
+    'Segoe UI', 'Segoe UI Variable', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --aero-font-size: 14px;
+  --aero-font-size-sm: 12px;
+
+  // Text (all pairs below are meant to stay above 4.5:1 on their surface)
+  --aero-text: #14202e;
+  --aero-text-muted: #435466;
+  --aero-text-on-accent: #ffffff;
+  --aero-text-glow: 0 0 8px rgb(255 255 255 / 0.95), 0 0 2px rgb(255 255 255 / 0.9);
+
+  // Accent (blue)
+  --aero-accent: #2f7fd1;
+  --aero-accent-strong: #1b5ca8;
+  --aero-accent-soft: #cfe5fb;
+  --aero-danger: #b93a2b;
+  --aero-danger-strong: #8f2619;
+  --aero-success: #247a4a;
+  --aero-warning: #9a6a00;
+
+  // Surfaces
+  --aero-surface: #f4f7fb;
+  --aero-surface-raised: #ffffff;
+  --aero-border: #8fa3b8;
+  --aero-border-strong: #5f7893;
+  --aero-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #1b5ca8;
+
+  // Glass (chrome only: title bars and side panels, never over the On air iframe)
+  --aero-glass-tint: 126 176 232; // space separated rgb for rgb(x / alpha)
+  --aero-glass-alpha: 0.5;
+  --aero-glass-blur: 10px;
+  --aero-glass-border: rgb(24 62 108 / 0.6);
+  --aero-glass-solid: #a9c9ee; // used when blur is unavailable or transparency is reduced
+
+  // Shape and depth
+  --aero-radius-sm: 3px;
+  --aero-radius-md: 6px;
+  --aero-radius-lg: 8px;
+  --aero-shadow-window: 0 8px 28px rgb(0 20 50 / 0.45), 0 1px 3px rgb(0 20 50 / 0.5);
+  --aero-shadow-pop: 0 4px 14px rgb(0 20 50 / 0.35);
+
+  // Backdrop: glass looks flat without something colorful behind it.
+  --aero-wallpaper:
+    radial-gradient(1100px 650px at 12% 8%, #8fd6ff 0%, transparent 62%),
+    radial-gradient(900px 600px at 88% 18%, #7a9bff 0%, transparent 58%),
+    radial-gradient(1000px 750px at 72% 96%, #35c7a3 0%, transparent 56%),
+    radial-gradient(800px 600px at 8% 92%, #2a62d6 0%, transparent 62%),
+    linear-gradient(160deg, #0e4a98 0%, #1f8fd8 52%, #0a5c86 100%);
+}

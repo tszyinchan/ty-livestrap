@@ -1,0 +1,82 @@
+@use '../aero/mixins' as aero;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 3px 14px;
+  border: 1px solid #707070;
+  border-radius: var(--aero-radius-sm);
+  color: var(--aero-text);
+  font: inherit;
+  font-size: var(--aero-font-size);
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  @include aero.gloss(#f6f6f6, #ececec, #dcdcdc, #cdcdcd);
+}
+
+:host(:hover) {
+  border-color: #3c7fb1;
+  @include aero.gloss(#eaf6fd, #d9f0fc, #bee6fd, #a7d9f5);
+}
+
+:host(:active) {
+  border-color: #2c628b;
+  @include aero.gloss(#c4e5f6, #98d1ef, #68b3db, #5ba5cf);
+  box-shadow: inset 0 1px 3px rgb(0 40 80 / 0.45);
+}
+
+:host(:focus-visible) {
+  @include aero.focus-ring;
+}
+
+:host([disabled]),
+:host([aria-disabled='true']) {
+  border-color: #adb2b5;
+  color: #6d7378;
+  cursor: default;
+  pointer-events: none;
+  @include aero.gloss(#f4f4f4, #f4f4f4, #f4f4f4, #f4f4f4);
+}
+
+:host([data-variant='primary']) {
+  border-color: #1d4f86;
+  color: var(--aero-text-on-accent);
+  text-shadow: 0 -1px 0 rgb(0 30 70 / 0.5);
+  @include aero.gloss(#78b7f0, #4b97e0, #2f7fd1, #2a6fb8);
+}
+
+:host([data-variant='primary']:hover) {
+  @include aero.gloss(#8cc4f6, #5ca4ea, #3d8be0, #327bc6);
+}
+
+:host([data-variant='primary']:active) {
+  @include aero.gloss(#2a6fb8, #2f7fd1, #3d8be0, #4b97e0);
+  box-shadow: inset 0 1px 3px rgb(0 30 70 / 0.55);
+}
+
+:host([data-variant='danger']) {
+  border-color: #7a2218;
+  color: var(--aero-text-on-accent);
+  text-shadow: 0 -1px 0 rgb(80 10 0 / 0.5);
+  @include aero.gloss(#e98a7d, #d65c4c, #b93a2b, #a9301f);
+}
+
+:host([data-variant='danger']:hover) {
+  @include aero.gloss(#f09b8f, #de6e5f, #c64838, #b53a2a);
+}
+
+:host([data-variant='danger']:active) {
+  @include aero.gloss(#a9301f, #b93a2b, #c64838, #d65c4c);
+  box-shadow: inset 0 1px 3px rgb(80 10 0 / 0.55);
+}
+
+:host(.icon-only) {
+  width: 28px;
+  padding: 3px;
+}

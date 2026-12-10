@@ -1,0 +1,43 @@
+@use '../aero/mixins' as aero;
+
+:host {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--aero-glass-border);
+  border-radius: var(--aero-radius-lg);
+  background: var(--aero-surface);
+  box-shadow: var(--aero-shadow-window);
+}
+
+// The only glass in this component, and it never nests inside other glass.
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 10px;
+  @include aero.glass;
+  // After the mixin on purpose: the window frame already draws the outer
+  // border, so the title bar only needs a line along its bottom edge.
+  border-width: 0 0 1px;
+}
+
+.title {
+  margin: 0;
+  color: var(--aero-text);
+  font-size: var(--aero-font-size);
+  font-weight: 600;
+  text-shadow: var(--aero-text-glow);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.body {
+  padding: 14px;
+  color: var(--aero-text);
+}

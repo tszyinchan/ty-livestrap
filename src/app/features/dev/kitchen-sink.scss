@@ -1,0 +1,94 @@
+@use '../../ui/aero/mixins' as aero;
+
+.page {
+  display: grid;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 16px;
+}
+
+.lead {
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.value {
+  color: var(--aero-text-muted);
+  font-size: var(--aero-font-size-sm);
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  label {
+    color: var(--aero-text-muted);
+    font-size: var(--aero-font-size-sm);
+  }
+}
+
+// A colorful, optionally moving backdrop so blur has real work to do.
+.stress {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  min-height: 140px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--aero-radius-md);
+  background: linear-gradient(
+    120deg,
+    #ff5e7e,
+    #ffb347,
+    #fff36b,
+    #5ee08a,
+    #4cc3ff,
+    #8a6bff,
+    #ff5e7e
+  );
+  background-size: 300% 100%;
+
+  &.animated {
+    animation: slide 6s linear infinite;
+
+    @include aero.reduced-motion {
+      animation: none;
+    }
+  }
+}
+
+.tile {
+  padding: 18px 10px;
+  border-radius: var(--aero-radius-md);
+  text-align: center;
+  @include aero.glass;
+}
+
+@keyframes slide {
+  to {
+    background-position: 300% 0;
+  }
+}
