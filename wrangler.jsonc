@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers with static assets (not Pages). Deployment is set up in Phase 6.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "livestrap",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "dist/livestrap/browser",
+    "not_found_handling": "single-page-application",
+  },
+}

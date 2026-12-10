@@ -1,0 +1,21 @@
+LiveStrap
+Required Notice: Copyright (c) 2026 TY Chan
+
+LiveStrap is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
+
+Third-party assets
+------------------
+
+The following third-party assets are planned for use. This list is updated as
+they are added to the repository.
+
+- Fluent Emoji 3D (weather icons)
+  Copyright (c) Microsoft Corporation. MIT License.
+  https://github.com/microsoft/fluentui-emoji
+
+- Fonts used by the Character Generator
+  Licensed under the SIL Open Font License 1.1 (OFL). The exact families and
+  their copyright lines are listed here once the font list is finalized.
+
+Third-party software dependencies are distributed under their own licenses,
+as declared in their packages.
