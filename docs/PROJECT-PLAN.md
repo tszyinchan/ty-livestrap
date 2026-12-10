@@ -35,8 +35,8 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 ## 5. Backend: shared public Supabase platform
 - New Supabase project, independent from Jaxfr, named generically (<project name>, ref <project-ref>). It is meant to host future public products too. Jaxfr stays private and separate.
 - Shared layer (prefix core_): invite_code (code, products text[], max_uses, uses_count, expires_at, note, revoked_at), product_access (user_id, product). Users live only in auth.users; display name in user_metadata. No custom profile table.
-- Product layer (prefix cg_): tables, RPCs, RLS, Storage bucket (cg-logo). Owner column is owner_id uuid default auth.uid() referencing auth.users. Keep the CG data model, token model and RPC set from Jaxfr cg.mdc, with tyapp_ prefixes removed consistently.
-- Migrations live in this repo under supabase/migrations, files named core_* and cg_*. Move supabase/ to a separate backend repo only when product 2 appears.
+- Product layer (prefix livestrap_, see section 13): tables, RPCs, RLS, Storage bucket (livestrap-logo). Owner column is owner_id uuid default auth.uid() referencing auth.users. Keep the CG data model, token model and RPC set from Jaxfr cg.mdc, with tyapp_ prefixes removed consistently.
+- Migrations live in this repo under supabase/migrations, files named core_* and livestrap_*. Move supabase/ to a separate backend repo only when product 2 appears.
 - Consolidate Jaxfr's 12 incremental SQL files into one clean baseline. Test locally with `supabase start` (Docker) before pushing to the hosted project.
 
 ## 6. Auth and access (decided)
@@ -47,7 +47,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - Passkeys (later, optional "Add a passkey" after first login): requires a confirmed non-anonymous user; Relying Party ID must be tychan.net and must never change after users enroll; max 10 origins; API is experimental.
 - Guest limits are enforced in the database (RLS / triggers / RPC checks using is_anonymous and product_access), never only in the UI. Guest: element whitelist, no Finance, caps on packages / layers / text lines, no image upload (built-in assets only). Member (has product_access for cg): everything.
 - Local dev and automated tests: a dev-only email+password login that exists only on the local Supabase stack, never in production.
-- Open to verify in Phase 2: anonymous sign-in must keep working with the provider settings used (Email provider disabled).
+- Verified in Phase 2 on the local stack: anonymous sign-in works with the Email provider disabled.
 - Not building now: admin panel (create invite codes in the Supabase table editor), cross-subdomain SSO, shared UI package, profile table.
 
 ## 7. App structure and URLs
@@ -75,7 +75,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - [x] Phase 0: decisions (this file)
 - [x] Repo created; Supabase project created; GitHub and Google OAuth configured
 - [x] Phase 1: skeleton (Angular 22, ESLint, .gitignore, supabase init, English .cursor/rules, LICENSE, NOTICE, README draft, this plan)
-- [ ] Phase 2: backend baseline (core_* and cg_* migrations, RLS, RPCs, guest limits, redeem_invite_code, bucket), tested locally
+- [x] Phase 2: backend baseline (core_* and livestrap_* migrations, RLS, RPCs, guest limits, redeem_invite_code, bucket), tested locally
 - [ ] Phase 3: Aero design tokens + kitchen-sink page + UI primitives
 - [ ] Phase 4: port CG code to English, restructure routes
 - [ ] Phase 5: parity check (adapt cg.regression.md) including a real OBS Browser Source test
@@ -87,7 +87,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 ## 11. Open items
 - Aero tone (Vista teal vs Win7 blue).
 - tychan.net DNS host (result of `nslookup -type=NS` and `-type=MX`) decides how livestrap.tychan.net reaches Cloudflare without touching iCloud mail.
-- Confirm anonymous sign-in works with Email provider disabled.
+- Done: anonymous sign-in works with Email provider disabled (verified locally in Phase 2). Re-check once on the hosted project in Phase 6.
 - Confirm passkey RP ID tychan.net before the first enrollment.
 - Quick name-collision search for "LiveStrap" (GitHub, npm, web).
 - Decided: commit messages are plain English imperative sentences; semver starting at 0.1.0 (`package.json` is the source of truth). Commit only when asked.
@@ -96,3 +96,18 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - Jaxfr (C:\PC01_C_Files\Web Project\ty-web-app-v4) is read-only. Write only in ty-livestrap.
 - Chat replies in Traditional Chinese; everything in the repo in English.
 - Ask before anything not covered here.
+## 13. Phase 2 decisions (backend baseline)
+Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, `livestrap_guest_limits`, `livestrap_storage`.
+
+- Naming: shared layer prefix `core_`; the product layer prefix is `livestrap_` (decided in Phase 2, replaces `cg_` from section 5). Tables `livestrap_package`, `livestrap_layer`, `livestrap_guest_limit`; functions `livestrap_*`; policies, indexes and triggers follow. snake_case everywhere. Product key in `core_product_access` and `core_invite_code.products` is `livestrap`. Storage bucket is `livestrap-logo`. Error messages from limits start with `LIVESTRAP_GUEST_LIMIT:`.
+- Columns: primary keys are `id` and `seq_no` (the Jaxfr `tb_tyapp_cgpk_id` style is dropped). The overlay output JSON now uses `id` for a Layer, so `normalizeLayer` must change in Phase 4. Owner column is `owner_id` (was `user_id`), references `auth.users(id)`, defaults to `auth.uid()`, cascades on user delete. `livestrap_layer.package_id` also cascades. Soft delete stays the only client delete path (no DELETE grant).
+- `core_redeem_invite_code(p_code)` returns jsonb `{ status }`: `redeemed`, `already_has_access`, `invalid` (`attemptsLeft`), `locked` (`retryAfterSeconds`). Expected outcomes are returned, not raised, so the failure counter is not rolled back. It raises only for no session or an anonymous session. Lock: 15 minutes after 5 consecutive failures. Table `core_redeem_attempt` holds the counter.
+- Guest = signed-in user without `core_product_access` for `livestrap` (anonymous, or OAuth without a code). Limits are enforced by triggers. Current values: elements logo, clock, subtitle, title; 1 package; 4 layers per package; 10 text lines per layer (`lines`, `items`, `title.items`); `imageUrl` must be an app path (`/...`), no uploaded images.
+- Guest limit values live in the table `livestrap_guest_limit` (keys `max_packages`, `max_layers_per_package`, `max_text_lines`, `element_types`). Edit them in the Supabase Table Editor. There is no custom admin panel. A missing row falls back to the strict default (fail closed). `livestrap_get_guest_limits()` returns the values so the UI can show messages without copying numbers.
+- Storage `livestrap-logo`: public read; upload for members only; no update or delete policy. Upload path is not tied to the user.
+- Not carried over from Jaxfr: `tyapp_cg_get_output_version_by_token` (legacy for stale OBS overlays), the one-off layout reset, launcher and feature-access rows.
+- Fixed while consolidating: `set_title_air` lost its owner check in Jaxfr's last version (restored); `set_cue` with a null index would have nulled the whole payload (now stores a JSON null); `element_type`, token length and `updated_at` are now enforced in the database.
+- Local config (`supabase/config.jsonc`): anonymous sign-ins enabled. Email provider is on locally only, so the dev users in `supabase/seed.sql` can sign in with a password. Seeds run only on `supabase db reset` against the local stack, never on the hosted project, which keeps the Email provider disabled.
+- Local dev data (`supabase/seed.sql`): `dev-member@livestrap.test` (has livestrap access) and `dev-guest@livestrap.test` (no access), password `local-dev-only-123`, plus the invite code `LOCAL-DEV-INVITE-0001`. These are throwaway local values, not secrets.
+- Verified on the real local stack (Docker, `supabase start`): all four migrations apply, `supabase db lint` is clean, and an end-to-end script (anonymous sign-in, guest limits, ownership, invite codes, overlay reads without a session, Storage) passed 32 of 32 through the real Auth, PostgREST and Storage services. Also verified: anonymous sign-in still works and email sign-up and login are rejected when the Email provider is disabled.
+- Run locally: `npx supabase start` (needs Docker Desktop running), `npx supabase db reset` to reapply migrations and seed, `npx supabase stop` when done.

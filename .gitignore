@@ -46,6 +46,9 @@ __screenshots__/
 *.local.json
 *.pem
 
+# Local editor workspace (holds machine-specific paths)
+*.code-workspace
+
 # Cloudflare
 /.wrangler
 .dev.vars*
