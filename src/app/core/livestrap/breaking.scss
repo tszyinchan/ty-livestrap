@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.brk-window {
+  box-sizing: border-box;
+  display: grid;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Both stacks stay in flow (one grid cell) so the window width is the 1em column. */
+.brk-stack {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.brk-stack.outgoing {
+  opacity: 1;
+  transition: opacity var(--ls-cue-ms, 400ms) ease;
+}
+
+.brk-stack.outgoing.fade {
+  opacity: 0;
+}
+
+.brk-stack.incoming.fade-in {
+  animation: ls-brk-in var(--ls-cue-ms, 400ms) ease;
+}
+
+.brk-text {
+  position: relative;
+  width: 1em;
+  margin-left: 0.15em;
+  margin-right: 0.15em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ls-sub-color, #fff);
+  font-family: var(
+    --ls-sub-font-family,
+    '華康中黑體',
+    'Microsoft JhengHei',
+    'Segoe UI',
+    sans-serif
+  );
+  font-size: calc(var(--ls-brk-font, 3.2) * var(--ls-uh, 10.8px));
+  font-weight: var(--ls-sub-font-weight, 700);
+  font-style: var(--ls-sub-font-style, normal);
+  filter: var(--ls-sub-filter, none);
+  transform: scale(
+    var(--ls-sub-scale-x, 1),
+    calc(var(--ls-sub-scale-y, 1) * var(--ls-brk-fit, 1))
+  );
+  transform-origin: center top;
+}
+
+.brk-paint {
+  display: block;
+  width: 1em;
+}
+
+.brk-stroke {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ls-sub-stroke-color, #000);
+  -webkit-text-stroke: var(--ls-sub-stroke-width, 0.08em) var(--ls-sub-stroke-color, #000);
+}
+
+.brk-fill {
+  position: relative;
+  color: var(--ls-sub-color, #fff);
+  text-decoration-line: var(--ls-sub-decoration, none);
+  text-decoration-thickness: 0.08em;
+  background-image: var(--ls-sub-fill-image, none);
+  background-repeat: no-repeat;
+}
+
+.brk-fill.is-gradient {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes ls-brk-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

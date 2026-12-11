@@ -67,22 +67,22 @@ export function wheelStepValue(
  * Static `step` / `min` / `max` attributes on the input are used as limits.
  */
 @Directive({
-  selector: 'input[appCgWheel]',
+  selector: 'input[appWheel]',
   standalone: true,
   host: { '(wheel)': 'onWheel($event)' },
 })
-export class CgWheelStep {
+export class WheelStep {
   private readonly control = inject(NgControl, { self: true, optional: true });
 
   readonly step = input(1, { transform: numberAttribute });
   readonly min = input<number | null, unknown>(null, { transform: optionalNumber });
   readonly max = input<number | null, unknown>(null, { transform: optionalNumber });
   /** Lower bound for the wheel only (typed input keeps its own `min`). */
-  readonly appCgWheelMin = input<number | null>(null);
-  readonly appCgWheelFine = input<number | null>(null);
-  readonly appCgWheelCoarse = input<number | null>(null);
-  readonly appCgWheelWrap = input(false, { transform: booleanAttribute });
-  readonly appCgWheelChange = output<number>();
+  readonly appWheelMin = input<number | null>(null);
+  readonly appWheelFine = input<number | null>(null);
+  readonly appWheelCoarse = input<number | null>(null);
+  readonly appWheelWrap = input(false, { transform: booleanAttribute });
+  readonly appWheelChange = output<number>();
 
   protected onWheel(event: WheelEvent): void {
     event.preventDefault();
@@ -92,9 +92,9 @@ export class CgWheelStep {
     const base = this.step();
     let step = base;
     if (event.altKey) {
-      step = this.appCgWheelFine() ?? Number((base / 10).toPrecision(6));
+      step = this.appWheelFine() ?? Number((base / 10).toPrecision(6));
     } else if (event.shiftKey) {
-      step = this.appCgWheelCoarse() ?? Number((base * 10).toPrecision(6));
+      step = this.appWheelCoarse() ?? Number((base * 10).toPrecision(6));
     }
     const raw = this.control?.value;
     const current =
@@ -103,36 +103,36 @@ export class CgWheelStep {
       current,
       delta < 0 ? 1 : -1,
       step,
-      this.appCgWheelMin() ?? this.min(),
+      this.appWheelMin() ?? this.min(),
       this.max(),
-      this.appCgWheelWrap(),
+      this.appWheelWrap(),
     );
     if (next === null) return;
-    this.appCgWheelChange.emit(next);
+    this.appWheelChange.emit(next);
   }
 }
 
 /**
  * Mouse wheel on a dropdown (hover is enough). Down = next option, stops at
- * both ends. `cgWheelSelect` is the ordered list of values the wheel may
+ * both ends. `wheelSelect` is the ordered list of values the wheel may
  * reach (leave out options with side effects, e.g. "Other…").
  */
 @Directive({
-  selector: 'select[appCgWheelSelect]',
+  selector: 'select[appWheelSelect]',
   standalone: true,
   host: { '(wheel)': 'onWheel($event)' },
 })
-export class CgWheelSelect {
+export class WheelSelect {
   private readonly control = inject(NgControl, { self: true, optional: true });
 
-  readonly appCgWheelSelect = input.required<readonly string[]>();
-  readonly appCgWheelChange = output<string>();
+  readonly appWheelSelect = input.required<readonly string[]>();
+  readonly appWheelChange = output<string>();
 
   protected onWheel(event: WheelEvent): void {
     event.preventDefault();
     const delta = event.deltaY || event.deltaX;
     if (!delta) return;
-    const values = this.appCgWheelSelect();
+    const values = this.appWheelSelect();
     if (values.length === 0) return;
     const index = values.indexOf(String(this.control?.value ?? ''));
     const down = delta > 0;
@@ -143,6 +143,6 @@ export class CgWheelSelect {
       nextIndex = Math.min(values.length - 1, Math.max(0, index + (down ? 1 : -1)));
     }
     if (nextIndex === index) return;
-    this.appCgWheelChange.emit(values[nextIndex]);
+    this.appWheelChange.emit(values[nextIndex]);
   }
 }

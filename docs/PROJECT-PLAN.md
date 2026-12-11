@@ -40,7 +40,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - Consolidate Jaxfr's 12 incremental SQL files into one clean baseline. Test locally with `supabase start` (Docker) before pushing to the hosted project.
 
 ## 6. Auth and access (decided)
-- No passwords, no email login, no SMTP, no register form, no Edge Function for sign-up.
+- No passwords, no SMTP at launch, no register form, no Edge Function for sign-up. (Email one-time code as a third sign-in option is built but off until SMTP exists; see section 15.)
 - Providers: GitHub and Google OAuth (both configured; Google consent screen is In production, support email hello@tychan.net).
 - Guests: Supabase anonymous sign-in, limited.
 - Unlock: after signing in, user enters an invite code. RPC redeem_invite_code(code): security definer, rejects anonymous callers, atomic conditional update of uses_count, inserts product_access. Codes are long random (16+ chars). Add a failure counter and temporary lock. Add Turnstile for anonymous sign-in later.
@@ -77,7 +77,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - [x] Phase 1: skeleton (Angular 22, ESLint, .gitignore, supabase init, English .cursor/rules, LICENSE, NOTICE, README draft, this plan)
 - [x] Phase 2: backend baseline (core_* and livestrap_* migrations, RLS, RPCs, guest limits, redeem_invite_code, bucket), tested locally
 - [x] Phase 3: Aero design tokens + kitchen-sink page + UI primitives
-- [ ] Phase 4: port CG code to English, restructure routes
+- [ ] Phase 4: port CG code to English, restructure routes (in progress: 4a domain, 4b services and auth, 4c renderers and overlay done; see section 15)
 - [ ] Phase 5: parity check (adapt cg.regression.md) including a real OBS Browser Source test
 - [ ] Phase 6: public readiness (limits, cleanup, Turnstile, demo content, Finance decision, fonts, landing page, deploy to Cloudflare, keepalive)
 - [ ] Phase 7: portfolio integration (English README, GIF/video, architecture notes)
@@ -119,3 +119,19 @@ Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, 
 - Glass (`backdrop-filter`) is used only on window title bars. Toasts, dialogs and window bodies are solid. Fallbacks: `@supports not (backdrop-filter)` and `prefers-reduced-transparency` use a solid color.
 - Dev page `/dev/kitchen-sink` shows every primitive and has a blur stress test (0 to 32 glass tiles over an optional animated backdrop). Remove or guard it before the public launch (Phase 6).
 - Owner reviewed in the browser (Win7 blue approved; window title bar border fixed after review). Blur stress test left on `/dev/kitchen-sink` for optional checks on weaker hardware.
+
+## 15. Phase 4 decisions (port)
+- Naming: the `Cg` / `CG_` / `--cg-` / `cg-` prefixes are dropped (the whole app is the CG). Identifiers lose the prefix (`CgPackage` -> `Package`, `CG_TICKER_GAP_MAX` -> `TICKER_GAP_MAX`); CSS custom properties and classes use `ls-` (`--ls-sub-font`); storage keys, Realtime topics and the bucket use `livestrap-` (`livestrap-output:{token}`). Name collisions with DOM globals (for example `Element`) get a descriptive name instead. `CgService` is `LivestrapService`.
+- Folders: domain code, services and element renderers live in `src/app/core/livestrap/` (file names `livestrap.*.ts` for the core pieces, plain names such as `title.util.ts` for the rest). `core/auth`, `core/supabase`, `core/notification`, `core/models`, `core/utils` hold shared pieces. Panel screens go in `features/panel/`, the overlay in `features/overlay/`.
+- Porting tool: a scratch script (outside the repo) applies the renames to each Jaxfr file as it is copied; no hand-edit of copied logic beyond coupling (auth, Supabase, routes, i18n of labels).
+- Database names in code: tables `livestrap_package` / `livestrap_layer`, columns `id`, `seq_no`, `owner_id`; RPCs `livestrap_*`.
+- Overlay URL is `{origin}/o/{token}` (one host, no subdomain routing). Admin route helpers use `/panel`.
+- UI language: all labels and default sample text are English. CJK font stacks, the CJK date formats (for example `y年M月d日`) and the HK stock names in the Finance catalog stay (functional data; Finance is decided in Phase 6).
+- Auth flow: Guest (anonymous) works without registering. To register, a visitor links GitHub or Google (`linkIdentity`, same account, data kept). The invite code is entered after signing in, because `core_redeem_invite_code` rejects anonymous callers (this also stops code guessing on throwaway guest accounts). Passkeys stay later (need a confirmed non-anonymous user and a fixed Relying Party ID).
+- Email one-time code (6 digits, no password): code path is built in `AuthService` (`sendEmailCode` / `verifyEmailCode`). It stays off on the hosted project until custom SMTP exists (Phase 6, for example Resend with a verified domain). Owner decision pending on whether to ship it in the public launch.
+- Local OAuth: `supabase/config.jsonc` has GitHub and Google blocks (disabled by default). Enable after creating local OAuth apps (callback `http://127.0.0.1:54321/auth/v1/callback`) and filling `supabase/.env` (see `supabase/.env.example`). GitHub allows one callback URL per OAuth app, so local needs its own app.
+- Frontend config: `src/environments/environment.ts` holds the local values (committed; Project URL and publishable key only). The Cloudflare build command overwrites it from the `SUPABASE_URL` and `SUPABASE_KEY` build variables (same approach as Jaxfr); no `fileReplacements`. The exact command is in the file's header comment.
+- Lint: `no-unused-vars` ignores rest siblings (`const { id, ...rest } = row`). Style-only differences from Jaxfr (`readonly T[]`) were auto-fixed.
+- Known leftovers, not refactored (Phase 8): `NgZone.run` calls inside `LivestrapService` (harmless in a zoneless app), 2300-line `livestrap.util.ts`.
+- Renderers: the 15 element components (Stage, Program, OutputFrame, MixPreview, LayerView, Logo, Clock, Subtitle, TextBox, Title, Breaking, Ticker, Weather, Finance, NewsGlyphs) are ported flat into `core/livestrap/`. `CgTitle` is `TitleElement` (avoids Angular's `Title` service). `ChangeDetectionStrategy.OnPush` was added to each (they already use signal inputs and signal state); `standalone: true` dropped (default).
+- Overlay (`features/overlay`): ported as is. It adds a class to `<html>` so its SCSS can make page and body transparent (documented DOM exception in the file). Verified in the build output: the overlay chunk contains no Aero CSS and the global stylesheet is empty. The old `mode-light/mode-dark` selector is replaced by a plain `color-scheme: light` on the overlay root (LiveStrap has one theme).

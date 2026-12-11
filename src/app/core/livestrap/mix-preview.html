@@ -1,0 +1,19 @@
+@if (label()) {
+  <div class="ls-monitor-head">
+    <span class="ls-kicker">{{ label() }}</span>
+  </div>
+}
+<app-stage [preview]="true" [backdrop]="backdrop()">
+  @for (layer of layers(); track layer.clientId) {
+    <app-layer-view
+      [elementType]="layer.element_type"
+      [layout]="layoutSnapshot(layer)"
+      [payload]="payloadSnapshot(layer)"
+      [visible]="forceVisible() || layer.visible"
+      [durationMs]="durationMs()"
+      [sortOrder]="layer.sort_order"
+      [mono]="isMono(layer)"
+      [outline]="outline()"
+    />
+  }
+</app-stage>

@@ -1,0 +1,209 @@
+import { DOCUMENT } from '@angular/common';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { Session } from '@supabase/supabase-js';
+import { NotificationService } from '../notification/notification.service';
+import { SupabaseService } from '../supabase/supabase.service';
+import {
+  AuthProvider,
+  LIVESTRAP_PRODUCT,
+  RedeemResult,
+  RedeemStatus,
+} from './auth.model';
+
+const SECONDS_PER_MINUTE = 60;
+
+function parseRedeemResult(raw: unknown): RedeemResult {
+  const value = typeof raw === 'object' && raw !== null ? raw : {};
+  const status = 'status' in value ? value.status : null;
+  if (!Object.values(RedeemStatus).includes(status as RedeemStatus)) {
+    throw new Error('Unexpected response from the invite code check');
+  }
+  const result: RedeemResult = { status: status as RedeemStatus };
+  if ('attemptsLeft' in value && typeof value.attemptsLeft === 'number') {
+    result.attemptsLeft = value.attemptsLeft;
+  }
+  if ('retryAfterSeconds' in value && typeof value.retryAfterSeconds === 'number') {
+    result.retryAfterSeconds = value.retryAfterSeconds;
+  }
+  if ('products' in value && Array.isArray(value.products)) {
+    result.products = value.products.filter(
+      (item): item is string => typeof item === 'string',
+    );
+  }
+  return result;
+}
+
+/**
+ * Session and access state. A visitor is a guest (anonymous session), or a
+ * registered user (GitHub / Google / email) who may hold the `livestrap`
+ * product through an invite code.
+ */
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  private readonly supabase = inject(SupabaseService).client;
+  private readonly notification = inject(NotificationService);
+  private readonly document = inject(DOCUMENT);
+
+  private readonly sessionState = signal<Session | null>(null);
+  private readonly readyState = signal(false);
+  private readonly accessState = signal(false);
+
+  /** True once the stored session has been read. Guards wait for this. */
+  readonly ready = this.readyState.asReadonly();
+  readonly session = this.sessionState.asReadonly();
+  /** Registered user holding the `livestrap` product (invite code redeemed). */
+  readonly hasAccess = this.accessState.asReadonly();
+  readonly busy = signal(false);
+
+  readonly userId = computed(() => this.sessionState()?.user.id ?? null);
+  readonly isSignedIn = computed(() => this.sessionState() !== null);
+  readonly isGuest = computed(() => this.sessionState()?.user.is_anonymous === true);
+  readonly email = computed(() => this.sessionState()?.user.email ?? null);
+
+  constructor() {
+    this.supabase.auth.onAuthStateChange((_event, session) => {
+      this.sessionState.set(session);
+      // Supabase advises against awaiting client calls inside this callback.
+      setTimeout(() => void this.refreshAccess().finally(() => this.readyState.set(true)), 0);
+    });
+  }
+
+  /** Reads `core_has_product`. Guests never hold a product. */
+  async refreshAccess(): Promise<void> {
+    if (!this.isSignedIn() || this.isGuest()) {
+      this.accessState.set(false);
+      return;
+    }
+    const { data, error } = await this.supabase.rpc('core_has_product', {
+      p_product: LIVESTRAP_PRODUCT,
+    });
+    if (error) {
+      this.accessState.set(false);
+      this.notification.handleError('Checking access failed', error);
+      return;
+    }
+    this.accessState.set(data === true);
+  }
+
+  async continueAsGuest(): Promise<boolean> {
+    this.busy.set(true);
+    try {
+      const { error } = await this.supabase.auth.signInAnonymously();
+      if (error) throw error;
+      return true;
+    } catch (error: unknown) {
+      this.notification.handleError('Guest sign-in failed', error);
+      return false;
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /**
+   * Redirects to the provider. A guest keeps the same account and data
+   * (`linkIdentity`); anyone else just signs in.
+   */
+  async signInWithProvider(provider: AuthProvider): Promise<boolean> {
+    this.busy.set(true);
+    try {
+      const options = { redirectTo: `${this.document.location.origin}/` };
+      const { error } = this.isGuest()
+        ? await this.supabase.auth.linkIdentity({ provider, options })
+        : await this.supabase.auth.signInWithOAuth({ provider, options });
+      if (error) throw error;
+      return true;
+    } catch (error: unknown) {
+      this.notification.handleError('Sign-in failed', error);
+      return false;
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Sends a 6-digit code. A guest attaches the email to the same account. */
+  async sendEmailCode(email: string): Promise<boolean> {
+    this.busy.set(true);
+    try {
+      const { error } = this.isGuest()
+        ? await this.supabase.auth.updateUser({ email })
+        : await this.supabase.auth.signInWithOtp({
+            email,
+            options: { shouldCreateUser: true },
+          });
+      if (error) throw error;
+      this.notification.showSuccess(`Code sent to ${email}`);
+      return true;
+    } catch (error: unknown) {
+      this.notification.handleError('Sending the code failed', error);
+      return false;
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async verifyEmailCode(email: string, code: string): Promise<boolean> {
+    this.busy.set(true);
+    try {
+      const { error } = await this.supabase.auth.verifyOtp({
+        email,
+        token: code.trim(),
+        type: this.isGuest() ? 'email_change' : 'email',
+      });
+      if (error) throw error;
+      return true;
+    } catch (error: unknown) {
+      this.notification.handleError('Code check failed', error);
+      return false;
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Registered users only. The database rejects guests. */
+  async redeemInviteCode(code: string): Promise<RedeemResult | null> {
+    this.busy.set(true);
+    try {
+      const { data, error } = await this.supabase.rpc('core_redeem_invite_code', {
+        p_code: code,
+      });
+      if (error) throw error;
+      const result = parseRedeemResult(data);
+      switch (result.status) {
+        case RedeemStatus.Redeemed:
+        case RedeemStatus.AlreadyHasAccess:
+          await this.refreshAccess();
+          this.notification.showSuccess('Invite code accepted');
+          break;
+        case RedeemStatus.Invalid:
+          this.notification.handleError(
+            'Invite code',
+            new Error(`Not valid (${result.attemptsLeft ?? 0} attempts left)`),
+          );
+          break;
+        case RedeemStatus.Locked:
+          this.notification.handleError(
+            'Invite code',
+            new Error(
+              `Too many attempts. Try again in ${Math.ceil(
+                (result.retryAfterSeconds ?? 0) / SECONDS_PER_MINUTE,
+              )} min`,
+            ),
+          );
+          break;
+      }
+      return result;
+    } catch (error: unknown) {
+      this.notification.handleError('Invite code failed', error);
+      return null;
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async signOut(): Promise<void> {
+    const { error } = await this.supabase.auth.signOut();
+    if (error) {
+      this.notification.handleError('Sign-out failed', error);
+    }
+  }
+}

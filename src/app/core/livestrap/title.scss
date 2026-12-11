@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.title-hold {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ls-cue-ms, 400ms) ease;
+}
+
+.title-hold.is-on {
+  opacity: 1;
+}
+
+.title-el {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.title-el.is-center {
+  justify-content: center;
+}
+
+.title-el.is-right {
+  justify-content: flex-end;
+}
+
+.title-el.outline {
+  outline: calc(3px / var(--ls-stage-scale, 1)) solid #ffe14a;
+  box-shadow: 0 0 0 calc(2px / var(--ls-stage-scale, 1)) #c40000;
+}
+
+.title-el .title-run {
+  position: relative;
+  width: max-content;
+  flex: 0 0 auto;
+  transform: scaleX(var(--ls-title-fit, 1));
+  transform-origin: left center;
+}
+
+.title-el.is-center .title-run {
+  transform-origin: center center;
+}
+
+.title-el.is-right .title-run {
+  transform-origin: right center;
+}
+
+.title-run {
+  position: relative;
+  display: inline-block;
+  max-width: none;
+  box-sizing: border-box;
+  color: var(--ls-sub-color, #fff);
+  font-family: var(
+    --ls-sub-font-family,
+    '華康中黑體',
+    'Microsoft JhengHei',
+    'Segoe UI',
+    sans-serif
+  );
+  font-size: calc(var(--ls-sub-font, 4.6) * var(--ls-uh, 10.8px));
+  font-weight: var(--ls-sub-font-weight, 700);
+  font-style: var(--ls-sub-font-style, normal);
+  letter-spacing: var(--ls-sub-letter-spacing, 0.04em);
+  line-height: var(--ls-sub-line-height, 1.15);
+  vertical-align: baseline;
+  filter: var(--ls-sub-filter, none);
+  white-space: nowrap;
+}
+
+.title-stroke,
+.title-fill {
+  box-sizing: border-box;
+  display: block;
+  padding: 0.08em 0.4em;
+  white-space: nowrap;
+}
+
+.title-stroke {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  color: var(--ls-sub-stroke-color, #000);
+  -webkit-text-stroke: var(--ls-sub-stroke-width, 0) var(--ls-sub-stroke-color, #000);
+}
+
+.title-fill {
+  position: relative;
+  color: var(--ls-sub-color, #fff);
+  text-decoration-line: var(--ls-sub-decoration, none);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+  background-image: var(--ls-sub-fill-image, none);
+  background-repeat: no-repeat;
+}
+
+.title-fill.is-gradient {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.title-run .latin {
+  letter-spacing: calc(
+    var(--ls-sub-letter-spacing, 0.04em) * var(--ls-sub-latin-track, 0.4)
+  );
+}

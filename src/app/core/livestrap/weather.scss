@@ -1,0 +1,83 @@
+:host {
+  display: contents;
+}
+
+.wx-row {
+  box-sizing: border-box;
+  display: block;
+  width: max-content;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+.wx-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  white-space: nowrap;
+  /* Size lives here, not on the positioned row, so em gaps follow it. */
+  font-size: calc(var(--ls-sub-font, 3.5) * var(--ls-uh, 10.8px));
+  transform: scale(var(--ls-sub-scale-x, 1), var(--ls-sub-scale-y, 1));
+  transform-origin: var(--ls-sub-transform-origin, right top);
+}
+
+.wx-text {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  color: var(--ls-sub-color, #fff);
+  font-family: var(
+    --ls-sub-font-family,
+    ('華康中黑體', '華康中黑體(P)', 'Microsoft JhengHei', 'Segoe UI', sans-serif)
+  );
+  font-weight: var(--ls-sub-font-weight, 700);
+  font-style: var(--ls-sub-font-style, normal);
+  letter-spacing: var(--ls-sub-letter-spacing, 0.02em);
+  line-height: 1;
+  filter: var(--ls-sub-filter, none);
+}
+
+.sub-stroke,
+.sub-fill {
+  display: block;
+  white-space: nowrap;
+}
+
+.sub-stroke {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ls-sub-stroke-color, #000);
+  -webkit-text-stroke: var(--ls-sub-stroke-width, 0.08em) var(--ls-sub-stroke-color, #000);
+}
+
+.sub-fill {
+  position: relative;
+  color: var(--ls-sub-color, #fff);
+  text-decoration-line: var(--ls-sub-decoration, none);
+  background-image: var(--ls-sub-fill-image, none);
+  background-repeat: no-repeat;
+}
+
+.sub-fill.is-gradient {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wx-hum {
+  margin-left: var(--wx-gap-hum, 0.45em);
+}
+
+.wx-icon {
+  flex: none;
+  margin-left: var(--wx-gap-icon, 0.35em);
+  height: 1.35em;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+}

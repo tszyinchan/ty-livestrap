@@ -1,0 +1,9 @@
+<span class="ls-vrun">
+  @for (glyph of glyphs(); track $index) {
+    <span
+      class="ls-vcell"
+      [class.ls-vcell-rotate]="glyph.mode === 'rotate'"
+      [class.ls-vcell-corner]="glyph.mode === 'corner'"
+    >{{ glyph.text }}</span>
+  }
+</span>

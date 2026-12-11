@@ -1,14 +1,14 @@
 /** Built-in finance names. The operator picks a board or a checkbox, never a symbol. */
 
-export type CgFinanceKind = 'stock' | 'index' | 'fx';
+export type FinanceKind = 'stock' | 'index' | 'fx';
 
-export interface CgFinanceSymbol {
+export interface FinanceSymbol {
   id: string;
   /** On-air name. */
   label: string;
   /** On-air code. Indices and rates leave this blank. */
   code: string;
-  kind: CgFinanceKind;
+  kind: FinanceKind;
   /** East Money `secids` value. Rates have none. */
   secid?: string;
   /** East Money `f12`, used to match a row. Digits are compared as numbers. */
@@ -16,7 +16,7 @@ export interface CgFinanceSymbol {
 }
 
 /** Hong Kong blue chips for the crawl. One shared list, traditional labels. */
-export const CG_FINANCE_BOARD: readonly CgFinanceSymbol[] = [
+export const FINANCE_BOARD: readonly FinanceSymbol[] = [
   { id: 'hk-0005', label: '匯豐控股', code: '0005', kind: 'stock', secid: '116.00005', feed: '00005' },
   { id: 'hk-0700', label: '騰訊控股', code: '0700', kind: 'stock', secid: '116.00700', feed: '00700' },
   { id: 'hk-9988', label: '阿里巴巴', code: '9988', kind: 'stock', secid: '116.09988', feed: '09988' },
@@ -50,7 +50,7 @@ export const CG_FINANCE_BOARD: readonly CgFinanceSymbol[] = [
 ];
 
 /** Indices and rates for the one-by-one card. Order is the on-air order. */
-export const CG_FINANCE_CYCLE: readonly CgFinanceSymbol[] = [
+export const FINANCE_CYCLE: readonly FinanceSymbol[] = [
   { id: 'hsi', label: '恒指', code: '', kind: 'index', secid: '100.HSI', feed: 'HSI' },
   { id: 'hscei', label: '國企', code: '', kind: 'index', secid: '100.HSCEI', feed: 'HSCEI' },
   { id: 'dji', label: '道指', code: '', kind: 'index', secid: '100.DJIA', feed: 'DJIA' },
@@ -65,7 +65,7 @@ export const CG_FINANCE_CYCLE: readonly CgFinanceSymbol[] = [
   { id: 'gbp', label: '英鎊', code: '', kind: 'fx', feed: 'GBP' },
 ];
 
-export const CG_FINANCE_CYCLE_DEFAULT_IDS: readonly string[] = [
+export const FINANCE_CYCLE_DEFAULT_IDS: readonly string[] = [
   'hsi',
   'hscei',
   'dji',
@@ -74,11 +74,11 @@ export const CG_FINANCE_CYCLE_DEFAULT_IDS: readonly string[] = [
   'cny',
 ];
 
-const BY_ID = new Map<string, CgFinanceSymbol>(
-  [...CG_FINANCE_BOARD, ...CG_FINANCE_CYCLE].map((item) => [item.id, item]),
+const BY_ID = new Map<string, FinanceSymbol>(
+  [...FINANCE_BOARD, ...FINANCE_CYCLE].map((item) => [item.id, item]),
 );
 
-export function financeSymbol(id: string): CgFinanceSymbol | undefined {
+export function financeSymbol(id: string): FinanceSymbol | undefined {
   return BY_ID.get(id);
 }
 

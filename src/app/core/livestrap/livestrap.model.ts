@@ -1,46 +1,46 @@
 import { RecordStatus } from '../models/status.enum';
 import {
-  CgAnchor,
-  CgElementType,
-  CgLayerLook,
-  CgLayoutUnit,
-  CgOutputKind,
-  CgPackageLook,
-  CgPackageRole,
-  CgSubtitlePreset,
-  CgTextWeight,
-  CgTitleField,
-  CgTitleStyleKey,
-  CgTitleVariant,
-} from './cg.constants';
+  Anchor,
+  ElementType,
+  LayerLook,
+  LayoutUnit,
+  OutputKind,
+  PackageLook,
+  PackageRole,
+  SubtitlePreset,
+  TextWeight,
+  TitleField,
+  TitleStyleKey,
+  TitleVariant,
+} from './livestrap.constants';
 
-export interface CgLayout {
+export interface Layout {
   x: number;
   y: number;
-  unit: CgLayoutUnit;
-  anchor: CgAnchor;
+  unit: LayoutUnit;
+  anchor: Anchor;
   scale: number;
   width?: number | null;
   height?: number | null;
 }
 
-export interface CgLogoPayload {
+export interface LogoPayload {
   imageUrl: string;
   fileName?: string;
 }
 
 /** Text alignment inside the Subtitle box; independent of Anchor. */
-export type CgSubtitleAlign = 'left' | 'center' | 'right';
+export type SubtitleAlign = 'left' | 'center' | 'right';
 
 /**
  * Shared text paint for Subtitle and later text Elements.
  * Every field is optional so a missing value keeps the previous look.
  */
-export interface CgTextPaint {
+export interface TextPaint {
   fontFamily?: string;
   fontSize?: number;
   /** `700` = bold. Absent = preset default (News 400, Show 500). */
-  fontWeight?: CgTextWeight;
+  fontWeight?: TextWeight;
   italic?: boolean;
   underline?: boolean;
   strike?: boolean;
@@ -61,45 +61,45 @@ export interface CgTextPaint {
   shadowColor?: string;
 }
 
-export interface CgSubtitleStyle extends CgTextPaint {
-  preset: CgSubtitlePreset;
-  textAlign?: CgSubtitleAlign;
+export interface SubtitleStyle extends TextPaint {
+  preset: SubtitlePreset;
+  textAlign?: SubtitleAlign;
 }
 
 /** Optional image behind Clock / Weather text. Place is independent of the text box. */
-export interface CgBackground {
+export interface Background {
   imageUrl: string;
   fileName?: string;
-  layout: CgLayout;
+  layout: Layout;
 }
 
-export type CgClockLocale = 'en' | 'zh-Hant';
-export type CgClockMode = 'live' | 'custom';
+export type ClockLocale = 'en' | 'zh-Hant';
+export type ClockMode = 'live' | 'custom';
 
-export interface CgClockSettings {
+export interface ClockSettings {
   /** Angular `DatePipe` name or pattern. */
   format: string;
-  locale: CgClockLocale;
+  locale: ClockLocale;
   /** IANA zone. Empty = the viewer's local zone. */
   timeZone: string;
-  mode: CgClockMode;
+  mode: ClockMode;
   /** UTC instant of the wall-clock time the operator pushed. */
   customBaseMs: number | null;
   /** `Date.now()` on the Panel when Push was clicked. */
   customPushedAtMs: number | null;
 }
 
-export interface CgWeatherLocation {
+export interface WeatherLocation {
   name: string;
   lat: number;
   lon: number;
 }
 
-export type CgWeatherUnitMode = 'alternate' | 'c' | 'f';
+export type WeatherUnitMode = 'alternate' | 'c' | 'f';
 
-export interface CgWeatherSettings {
-  location: CgWeatherLocation | null;
-  unitMode: CgWeatherUnitMode;
+export interface WeatherSettings {
+  location: WeatherLocation | null;
+  unitMode: WeatherUnitMode;
   /** Space between temperature and humidity, in em. */
   gapHum: number;
   /** Space between humidity and the condition icon, in em. */
@@ -107,16 +107,16 @@ export interface CgWeatherSettings {
 }
 
 /** Which colour means a rise. Hong Kong news uses red. */
-export type CgFinanceRise = 'red' | 'green';
+export type FinanceRise = 'red' | 'green';
 
-export type CgFinanceMode = 'crawl' | 'cycle';
+export type FinanceMode = 'crawl' | 'cycle';
 
 /**
  * Finance look. Symbols stay in the catalog. Crawl speed / gap / fade use the
  * same units as Ticker; one-by-one seconds use the same range as Breaking.
  */
-export interface CgFinanceSettings {
-  mode: CgFinanceMode;
+export interface FinanceSettings {
+  mode: FinanceMode;
   /**
    * Crawl stock ids, in catalog order. Absent on an old row means the whole board.
    * An empty array means the operator turned every name off.
@@ -130,28 +130,28 @@ export interface CgFinanceSettings {
   fadeLeft: boolean;
   fadeRight: boolean;
   fadeWidth: number;
-  rise: CgFinanceRise;
+  rise: FinanceRise;
 }
 
 /** One news line. `id` stays put for "Apply now"; "Next pass" mints a new id. */
-export interface CgNewsItem {
+export interface NewsItem {
   id: string;
   text: string;
   enabled: boolean;
 }
 
-export type CgNewsInsertAt = 'top' | 'after' | 'bottom';
+export type NewsInsertAt = 'top' | 'after' | 'bottom';
 
-export interface CgBreakingSettings {
+export interface BreakingSettings {
   /** How long each enabled line stays up, then the next one. */
   secondsPerItem: number;
 }
 
 /** `horizontal` scrolls right to left. `vertical` is one upright column scrolling up. */
-export type CgTickerDirection = 'horizontal' | 'vertical';
+export type TickerDirection = 'horizontal' | 'vertical';
 
-export interface CgTickerSettings {
-  direction: CgTickerDirection;
+export interface TickerSettings {
+  direction: TickerDirection;
   /**
    * Percent of the stage span per second.
    * Horizontal uses stage width. Vertical uses stage height.
@@ -170,12 +170,12 @@ export interface CgTickerSettings {
 }
 
 /** Inner cue / future Layer animation. Not Package Appear. */
-export interface CgLayerTransition {
+export interface LayerTransition {
   duration_ms: number;
 }
 
 /** Where the word sits inside its own box. */
-export type CgTitleAlign = 'left' | 'center' | 'right';
+export type TitleAlign = 'left' | 'center' | 'right';
 
 /**
  * One text box on the Stage. Anchor is the 9-grid cell; X / Y are design pixels
@@ -183,20 +183,20 @@ export type CgTitleAlign = 'left' | 'center' | 'right';
  * box in those pixels. Align places the word inside the box.
  * Text longer than Width squashes inside that box only.
  */
-export interface CgTitleSlot {
-  anchor: CgAnchor;
+export interface TitleSlot {
+  anchor: Anchor;
   x: number;
   y: number;
   width: number;
-  align: CgTitleAlign;
+  align: TitleAlign;
 }
 
-export type CgTitleSlots = Partial<Record<CgTitleField, CgTitleSlot>>;
+export type TitleSlots = Partial<Record<TitleField, TitleSlot>>;
 
 /** One saved Title. Empty strings are kept so an edit can clear a field. */
-export interface CgTitleItem {
+export interface TitleItem {
   id: string;
-  variant: CgTitleVariant;
+  variant: TitleVariant;
   index: string;
   a: string;
   b: string;
@@ -205,7 +205,7 @@ export interface CgTitleItem {
 }
 
 /** Live breaking bar. Text stays put until that field is Pushed. */
-export interface CgTitleLive {
+export interface TitleLive {
   a: string;
   b: string;
   source: string;
@@ -213,84 +213,84 @@ export interface CgTitleLive {
 }
 
 /** Per-template background and each word's own box. Background and words are placed separately. */
-export interface CgTitleVariantLayout {
-  background?: CgBackground;
-  slots: CgTitleSlots;
+export interface TitleVariantLayout {
+  background?: Background;
+  slots: TitleSlots;
 }
 
-export interface CgTitleSettings {
-  items: CgTitleItem[];
+export interface TitleSettings {
+  items: TitleItem[];
   /** Item ids on screen. Same template may overlap; the operator manages that. */
   onAir: string[];
-  live: CgTitleLive;
+  live: TitleLive;
   /**
    * Item style for the Live bar. Same boxes as Story + locator.
    * Old rows omit this; readers copy that layer's Story + locator once.
    * Not a queue template, and not `variants.live` (that legacy key is Locator).
    */
-  liveLayout: CgTitleVariantLayout;
-  styles: Record<CgTitleStyleKey, CgSubtitleStyle>;
-  variants: Record<CgTitleVariant, CgTitleVariantLayout>;
+  liveLayout: TitleVariantLayout;
+  styles: Record<TitleStyleKey, SubtitleStyle>;
+  variants: Record<TitleVariant, TitleVariantLayout>;
 }
 
-export type CgTitleFieldMap = Record<CgTitleField, string>;
+export type TitleFieldMap = Record<TitleField, string>;
 
-export interface CgSubtitlePayload {
+export interface SubtitlePayload {
   lines: string[];
   /** On-air cue. `null` = blank air. */
   index: number | null;
   /** Last clicked / last on-air row. Kept when Blank. */
   cursor: number;
-  style: CgSubtitleStyle;
-  transition: CgLayerTransition;
+  style: SubtitleStyle;
+  transition: LayerTransition;
 }
 
-export type CgLayerPayload = CgLogoPayload &
-  CgSubtitlePayload & {
-    background?: CgBackground;
-    clock?: CgClockSettings;
-    weather?: CgWeatherSettings;
+export type LayerPayload = LogoPayload &
+  SubtitlePayload & {
+    background?: Background;
+    clock?: ClockSettings;
+    weather?: WeatherSettings;
     /** Stock crawl or index / rate card. Quotes are not stored here. */
-    finance?: CgFinanceSettings;
+    finance?: FinanceSettings;
     /** Breaking and Ticker queue. Stable ids drive on-air retention. */
-    items?: CgNewsItem[];
-    breaking?: CgBreakingSettings;
-    ticker?: CgTickerSettings;
+    items?: NewsItem[];
+    breaking?: BreakingSettings;
+    ticker?: TickerSettings;
     /**
      * Title queue, styles, and per-variant place. Nested so it does not
      * collide with the Breaking / Ticker `items` array.
      */
-    title?: CgTitleSettings;
+    title?: TitleSettings;
   };
 
-export interface CgPackage {
+export interface Package {
   id: string;
   seq_no?: number;
   /** Signed-in owner. Layers follow this package; they have no owner of their own. */
   owner_id: string;
   name: string;
-  role: CgPackageRole;
+  role: PackageRole;
   public_token: string;
-  /** `0` = cut. Default fade is `CG_DEFAULT_DURATION_MS`. */
+  /** `0` = cut. Default fade is `DEFAULT_DURATION_MS`. */
   duration_ms: number;
-  look: CgPackageLook;
+  look: PackageLook;
   status: RecordStatus;
   created_at?: string;
   updated_at?: string;
   deleted_at?: string | null;
 }
 
-export interface CgLayer {
+export interface Layer {
   id: string;
   seq_no?: number;
   package_id: string;
-  element_type: CgElementType;
+  element_type: ElementType;
   public_token: string;
   name: string;
-  layout: CgLayout;
-  payload: CgLayerPayload;
+  layout: Layout;
+  payload: LayerPayload;
   visible: boolean;
-  look: CgLayerLook;
+  look: LayerLook;
   sort_order: number;
   status: RecordStatus;
   created_at?: string;
@@ -298,55 +298,55 @@ export interface CgLayer {
   deleted_at?: string | null;
 }
 
-export interface CgLayerDraft {
+export interface LayerDraft {
   clientId: string;
   id?: string;
-  element_type: CgElementType;
+  element_type: ElementType;
   public_token: string;
   name: string;
-  layout: CgLayout;
-  payload: CgLayerPayload;
+  layout: Layout;
+  payload: LayerPayload;
   visible: boolean;
-  look: CgLayerLook;
+  look: LayerLook;
   sort_order: number;
   status: RecordStatus;
 }
 
-export interface CgPublicOutput {
-  kind: CgOutputKind;
+export interface PublicOutput {
+  kind: OutputKind;
   packageName: string;
-  packageRole: CgPackageRole;
+  packageRole: PackageRole;
   durationMs: number;
-  look: CgPackageLook;
-  layers: CgLayer[];
+  look: PackageLook;
+  layers: Layer[];
   /** Content signature from the DB (excludes the live cue). */
   rev?: string;
 }
 
 /** One Layer's live cue as stored in the DB (safety-poll drift check only). */
-export interface CgOutputStateCue {
+export interface OutputStateCue {
   id: string;
   index: number | null;
   cursor: number;
 }
 
 /** Title air as stored in the DB (safety-poll drift check only). */
-export interface CgOutputStateTitle {
+export interface OutputStateTitle {
   id: string;
   onAir: string[];
   liveOn: boolean;
 }
 
 /** Tiny safety-poll response: content `rev` + stored cues and Title air. */
-export interface CgOutputState {
+export interface OutputState {
   rev: string;
-  cues: CgOutputStateCue[];
-  /** Empty until `cg-title.sql` is applied, or when no Title Layer is on the output. */
-  titles: CgOutputStateTitle[];
+  cues: OutputStateCue[];
+  /** Empty when no Title Layer is on the output. */
+  titles: OutputStateTitle[];
 }
 
 /** Live cue on the overlay broadcast — not a full output snapshot. */
-export interface CgOverlayCueMessage {
+export interface OverlayCueMessage {
   kind: 'cue';
   layerId: string;
   index: number | null;
@@ -355,10 +355,10 @@ export interface CgOverlayCueMessage {
 }
 
 /** Title On/Off or Live Push. Not a full output snapshot. */
-export interface CgOverlayTitleMessage {
+export interface OverlayTitleMessage {
   kind: 'title';
   layerId: string;
   onAir: string[];
-  live: CgTitleLive;
+  live: TitleLive;
   seq: number;
 }

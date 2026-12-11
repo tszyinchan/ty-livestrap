@@ -1,62 +1,62 @@
 import {
-  CG_FINANCE_BOARD,
-  CG_FINANCE_CYCLE,
-  CG_FINANCE_CYCLE_DEFAULT_IDS,
-} from './cg-finance.catalog';
+  FINANCE_BOARD,
+  FINANCE_CYCLE,
+  FINANCE_CYCLE_DEFAULT_IDS,
+} from './finance.catalog';
 import { RecordStatus } from '../models/status.enum';
 import {
-  CG_BREAKING_HEIGHT_DEFAULT,
-  CG_BREAKING_MAX_CHARS,
-  CG_BREAKING_WARN_CHARS,
-  CG_BREAKING_SECONDS_DEFAULT,
-  CG_BREAKING_SECONDS_MAX,
-  CG_BREAKING_SECONDS_MIN,
-  CG_BREAKING_SLOT_MARGIN_MS,
-  CG_BUG_FONT_VH,
-  CG_CLOCK_FORMAT_OPTIONS,
-  CG_CLOCK_TIMEZONE_LOCAL,
-  CG_CUT_DURATION_MS,
-  CG_DEFAULT_DURATION_MS,
-  CG_DEFAULT_PACKAGE_EDIT_MODE,
-  CG_DESKTOP_VIEWPORT,
-  CG_EDIT_MODE_STORAGE_PREFIX,
-  CG_OVERLAY_CHANNEL_PREFIX,
-  CG_OVERLAY_CUE_KIND,
-  CG_ELEMENT_CATALOG,
-  CG_MAX_DURATION_MS,
-  CG_NEWS_FONT_VH,
-  CG_PAGE_VIEWPORT,
-  CG_SAMPLE_BREAKING_LINES,
-  CG_SAMPLE_LOGO_URL,
-  CG_SAMPLE_TICKER_LINES,
-  CG_STAGE_REFERENCE_HEIGHT_PX,
-  CG_STAGE_REFERENCE_WIDTH_PX,
-  CG_TICKER_BOX_HEIGHT_DEFAULT,
-  CG_TICKER_BOX_MIN,
-  CG_TICKER_BOX_WIDTH_DEFAULT,
-  CG_TICKER_BOX_Y_DEFAULT,
-  CG_SAMPLE_SUBTITLE_LINES,
-  CG_LATIN_FONT_ALIASES,
-  CG_SUBTITLE_FONT_OPTIONS,
-  CG_SUBTITLE_FONT_VH,
-  CG_SUBTITLE_SHOW_FONT_VH,
-  CG_OVERLAY_TITLE_KIND,
-  CG_TEXT_GRADIENT_ANGLE,
-  CG_TEXT_WEIGHT_BOLD,
-  CG_TEXT_WEIGHT_MEDIUM,
-  CG_TEXT_WEIGHT_REGULAR,
-  CG_TITLE_VARIANTS,
-  CG_TICKER_FADE_WIDTH_DEFAULT,
-  CG_TICKER_FADE_WIDTH_MAX,
-  CG_TICKER_FADE_WIDTH_MIN,
-  CG_TICKER_GAP_DEFAULT,
-  CG_TICKER_GAP_MAX,
-  CG_TICKER_GAP_MIN,
-  CG_TICKER_HEIGHT_DEFAULT,
-  CG_TICKER_SPEED_DEFAULT,
-  CG_TICKER_SPEED_MAX,
-  CG_TICKER_SPEED_MIN,
-  CG_TICKER_WIDTH_DEFAULT,
+  BREAKING_HEIGHT_DEFAULT,
+  BREAKING_MAX_CHARS,
+  BREAKING_WARN_CHARS,
+  BREAKING_SECONDS_DEFAULT,
+  BREAKING_SECONDS_MAX,
+  BREAKING_SECONDS_MIN,
+  BREAKING_SLOT_MARGIN_MS,
+  BUG_FONT_VH,
+  CLOCK_FORMAT_OPTIONS,
+  CLOCK_TIMEZONE_LOCAL,
+  CUT_DURATION_MS,
+  DEFAULT_DURATION_MS,
+  DEFAULT_PACKAGE_EDIT_MODE,
+  DESKTOP_VIEWPORT,
+  EDIT_MODE_STORAGE_PREFIX,
+  OVERLAY_CHANNEL_PREFIX,
+  OVERLAY_CUE_KIND,
+  ELEMENT_CATALOG,
+  MAX_DURATION_MS,
+  NEWS_FONT_VH,
+  PAGE_VIEWPORT,
+  SAMPLE_BREAKING_LINES,
+  SAMPLE_LOGO_URL,
+  SAMPLE_TICKER_LINES,
+  STAGE_REFERENCE_HEIGHT_PX,
+  STAGE_REFERENCE_WIDTH_PX,
+  TICKER_BOX_HEIGHT_DEFAULT,
+  TICKER_BOX_MIN,
+  TICKER_BOX_WIDTH_DEFAULT,
+  TICKER_BOX_Y_DEFAULT,
+  SAMPLE_SUBTITLE_LINES,
+  LATIN_FONT_ALIASES,
+  SUBTITLE_FONT_OPTIONS,
+  SUBTITLE_FONT_VH,
+  SUBTITLE_SHOW_FONT_VH,
+  OVERLAY_TITLE_KIND,
+  TEXT_GRADIENT_ANGLE,
+  TEXT_WEIGHT_BOLD,
+  TEXT_WEIGHT_MEDIUM,
+  TEXT_WEIGHT_REGULAR,
+  TITLE_VARIANTS,
+  TICKER_FADE_WIDTH_DEFAULT,
+  TICKER_FADE_WIDTH_MAX,
+  TICKER_FADE_WIDTH_MIN,
+  TICKER_GAP_DEFAULT,
+  TICKER_GAP_MAX,
+  TICKER_GAP_MIN,
+  TICKER_HEIGHT_DEFAULT,
+  TICKER_SPEED_DEFAULT,
+  TICKER_SPEED_MAX,
+  TICKER_SPEED_MIN,
+  TICKER_WIDTH_DEFAULT,
   DEFAULT_BREAKING_LAYOUT,
   DEFAULT_BUG_BACKGROUND_LAYOUT,
   DEFAULT_CLOCK_LAYOUT,
@@ -65,51 +65,51 @@ import {
   DEFAULT_TICKER_LAYOUT,
   DEFAULT_TITLE_LAYOUT,
   DEFAULT_WEATHER_LAYOUT,
-  CgTextWeight,
-  CgTitleStyleKey,
-  CgTitleVariant,
-  CgAnchor,
-  CgElementDef,
-  CgElementType,
-  CgLayerLook,
-  CgLayoutUnit,
-  CgOutputKind,
-  CgPackageEditMode,
-  CgPackageLook,
-  CgPackageRole,
-  CgSubtitlePreset,
+  TextWeight,
+  TitleStyleKey,
+  TitleVariant,
+  Anchor,
+  ElementDef,
+  ElementType,
+  LayerLook,
+  LayoutUnit,
+  OutputKind,
+  PackageEditMode,
+  PackageLook,
+  PackageRole,
+  SubtitlePreset,
   DEFAULT_LOGO_LAYOUT,
   DEFAULT_SUBTITLE_LAYOUT,
-} from './cg.constants';
+} from './livestrap.constants';
 import {
-  CgBackground,
-  CgBreakingSettings,
-  CgClockSettings,
-  CgLayer,
-  CgNewsInsertAt,
-  CgNewsItem,
-  CgLayerDraft,
-  CgLayerPayload,
-  CgLayout,
-  CgFinanceSettings,
-  CgWeatherSettings,
-  CgLogoPayload,
-  CgOutputState,
-  CgOutputStateCue,
-  CgOutputStateTitle,
-  CgOverlayCueMessage,
-  CgOverlayTitleMessage,
-  CgTitleItem,
-  CgTitleLive,
-  CgTitleSettings,
-  CgTitleVariantLayout,
-  CgPackage,
-  CgPublicOutput,
-  CgSubtitleAlign,
-  CgSubtitleStyle,
-  CgTextPaint,
-  CgTickerSettings,
-} from './cg.model';
+  Background,
+  BreakingSettings,
+  ClockSettings,
+  Layer,
+  NewsInsertAt,
+  NewsItem,
+  LayerDraft,
+  LayerPayload,
+  Layout,
+  FinanceSettings,
+  WeatherSettings,
+  LogoPayload,
+  OutputState,
+  OutputStateCue,
+  OutputStateTitle,
+  OverlayCueMessage,
+  OverlayTitleMessage,
+  TitleItem,
+  TitleLive,
+  TitleSettings,
+  TitleVariantLayout,
+  Package,
+  PublicOutput,
+  SubtitleAlign,
+  SubtitleStyle,
+  TextPaint,
+  TickerSettings,
+} from './livestrap.model';
 import {
   clampTitleSlot,
   cloneTitleVariantLayout,
@@ -122,36 +122,36 @@ import {
   legacyTitleLayoutKey,
   migrateTitleVariant,
   titleVariantDef,
-} from './cg-title.util';
+} from './title.util';
 
 /** Which side of the 3x3 grid an Anchor sits on, per axis. */
-export type CgAnchorSideX = 'left' | 'center' | 'right';
-export type CgAnchorSideY = 'top' | 'center' | 'bottom';
+export type AnchorSideX = 'left' | 'center' | 'right';
+export type AnchorSideY = 'top' | 'center' | 'bottom';
 
-export function anchorSideX(anchor: CgAnchor): CgAnchorSideX {
+export function anchorSideX(anchor: Anchor): AnchorSideX {
   switch (anchor) {
-    case CgAnchor.TopLeft:
-    case CgAnchor.CenterLeft:
-    case CgAnchor.BottomLeft:
+    case Anchor.TopLeft:
+    case Anchor.CenterLeft:
+    case Anchor.BottomLeft:
       return 'left';
-    case CgAnchor.TopRight:
-    case CgAnchor.CenterRight:
-    case CgAnchor.BottomRight:
+    case Anchor.TopRight:
+    case Anchor.CenterRight:
+    case Anchor.BottomRight:
       return 'right';
     default:
       return 'center';
   }
 }
 
-export function anchorSideY(anchor: CgAnchor): CgAnchorSideY {
+export function anchorSideY(anchor: Anchor): AnchorSideY {
   switch (anchor) {
-    case CgAnchor.TopLeft:
-    case CgAnchor.TopCenter:
-    case CgAnchor.TopRight:
+    case Anchor.TopLeft:
+    case Anchor.TopCenter:
+    case Anchor.TopRight:
       return 'top';
-    case CgAnchor.BottomLeft:
-    case CgAnchor.BottomCenter:
-    case CgAnchor.BottomRight:
+    case Anchor.BottomLeft:
+    case Anchor.BottomCenter:
+    case Anchor.BottomRight:
       return 'bottom';
     default:
       return 'center';
@@ -162,26 +162,26 @@ export function anchorSideY(anchor: CgAnchor): CgAnchorSideY {
  * On a centre axis the item is centred and X / Y is ignored.
  * Shared by CSS and the desk so the two never disagree.
  */
-export function anchorIgnoresAxis(anchor: CgAnchor): { x: boolean; y: boolean } {
+export function anchorIgnoresAxis(anchor: Anchor): { x: boolean; y: boolean } {
   return {
     x: anchorSideX(anchor) === 'center',
     y: anchorSideY(anchor) === 'center',
   };
 }
 
-const ANCHOR_ORIGIN: Record<CgAnchor, string> = {
-  [CgAnchor.TopLeft]: '0 0',
-  [CgAnchor.TopCenter]: '50% 0',
-  [CgAnchor.TopRight]: '100% 0',
-  [CgAnchor.CenterLeft]: '0 50%',
-  [CgAnchor.Center]: '50% 50%',
-  [CgAnchor.CenterRight]: '100% 50%',
-  [CgAnchor.BottomLeft]: '0 100%',
-  [CgAnchor.BottomCenter]: '50% 100%',
-  [CgAnchor.BottomRight]: '100% 100%',
+const ANCHOR_ORIGIN: Record<Anchor, string> = {
+  [Anchor.TopLeft]: '0 0',
+  [Anchor.TopCenter]: '50% 0',
+  [Anchor.TopRight]: '100% 0',
+  [Anchor.CenterLeft]: '0 50%',
+  [Anchor.Center]: '50% 50%',
+  [Anchor.CenterRight]: '100% 50%',
+  [Anchor.BottomLeft]: '0 100%',
+  [Anchor.BottomCenter]: '50% 100%',
+  [Anchor.BottomRight]: '100% 100%',
 };
 
-export function createCgPublicToken(): string {
+export function createPublicToken(): string {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join(
@@ -189,85 +189,85 @@ export function createCgPublicToken(): string {
   );
 }
 
-export function createEmptyLogoLayer(sortOrder: number): CgLayerDraft {
+export function createEmptyLogoLayer(sortOrder: number): LayerDraft {
   return {
     clientId: `temp-${crypto.randomUUID()}`,
-    element_type: CgElementType.Logo,
-    public_token: createCgPublicToken(),
+    element_type: ElementType.Logo,
+    public_token: createPublicToken(),
     name: '',
     layout: { ...DEFAULT_LOGO_LAYOUT },
-    payload: emptyLogoPayload(CG_SAMPLE_LOGO_URL),
+    payload: emptyLogoPayload(SAMPLE_LOGO_URL),
     visible: true,
-    look: CgLayerLook.Color,
+    look: LayerLook.Color,
     sort_order: sortOrder,
     status: RecordStatus.Active,
   };
 }
 
-export function createEmptySubtitleLayer(sortOrder: number): CgLayerDraft {
+export function createEmptySubtitleLayer(sortOrder: number): LayerDraft {
   return {
     clientId: `temp-${crypto.randomUUID()}`,
-    element_type: CgElementType.Subtitle,
-    public_token: createCgPublicToken(),
+    element_type: ElementType.Subtitle,
+    public_token: createPublicToken(),
     name: '',
     layout: { ...DEFAULT_SUBTITLE_LAYOUT },
-    payload: emptySubtitlePayload([...CG_SAMPLE_SUBTITLE_LINES], 0, undefined, {
-      preset: CgSubtitlePreset.News,
+    payload: emptySubtitlePayload([...SAMPLE_SUBTITLE_LINES], 0, undefined, {
+      preset: SubtitlePreset.News,
       textAlign: 'center',
     }),
     visible: true,
-    look: CgLayerLook.Color,
+    look: LayerLook.Color,
     sort_order: sortOrder,
     status: RecordStatus.Active,
   };
 }
 
 function createEmptyBugLayer(
-  type: CgElementType.Clock | CgElementType.Weather,
+  type: ElementType.Clock | ElementType.Weather,
   sortOrder: number,
-  layout: CgLayout,
-): CgLayerDraft {
+  layout: Layout,
+): LayerDraft {
   return {
     clientId: `temp-${crypto.randomUUID()}`,
     element_type: type,
-    public_token: createCgPublicToken(),
+    public_token: createPublicToken(),
     name: '',
     layout: { ...layout },
     payload:
-      type === CgElementType.Clock
+      type === ElementType.Clock
         ? emptyClockPayload()
         : emptyWeatherPayload(),
     visible: true,
-    look: CgLayerLook.Color,
+    look: LayerLook.Color,
     sort_order: sortOrder,
     status: RecordStatus.Active,
   };
 }
 
 export function createEmptyLayer(
-  type: CgElementType,
+  type: ElementType,
   sortOrder: number,
-): CgLayerDraft | null {
-  if (type === CgElementType.Logo) return createEmptyLogoLayer(sortOrder);
-  if (type === CgElementType.Subtitle) {
+): LayerDraft | null {
+  if (type === ElementType.Logo) return createEmptyLogoLayer(sortOrder);
+  if (type === ElementType.Subtitle) {
     return createEmptySubtitleLayer(sortOrder);
   }
-  if (type === CgElementType.Clock) {
+  if (type === ElementType.Clock) {
     return createEmptyBugLayer(type, sortOrder, { ...DEFAULT_CLOCK_LAYOUT });
   }
-  if (type === CgElementType.Weather) {
+  if (type === ElementType.Weather) {
     return createEmptyBugLayer(type, sortOrder, { ...DEFAULT_WEATHER_LAYOUT });
   }
-  if (type === CgElementType.Breaking) {
+  if (type === ElementType.Breaking) {
     return createEmptyNewsLayer(type, sortOrder, { ...DEFAULT_BREAKING_LAYOUT });
   }
-  if (type === CgElementType.Ticker) {
+  if (type === ElementType.Ticker) {
     return createEmptyNewsLayer(type, sortOrder, { ...DEFAULT_TICKER_LAYOUT });
   }
-  if (type === CgElementType.Title) {
+  if (type === ElementType.Title) {
     return createEmptyTitleLayer(sortOrder);
   }
-  if (type === CgElementType.Finance) {
+  if (type === ElementType.Finance) {
     return createEmptyFinanceLayer(sortOrder, 'crawl');
   }
   return null;
@@ -276,11 +276,11 @@ export function createEmptyLayer(
 function createEmptyFinanceLayer(
   sortOrder: number,
   mode: 'crawl' | 'cycle',
-): CgLayerDraft {
+): LayerDraft {
   return {
     clientId: `temp-${crypto.randomUUID()}`,
-    element_type: CgElementType.Finance,
-    public_token: createCgPublicToken(),
+    element_type: ElementType.Finance,
+    public_token: createPublicToken(),
     name: '',
     layout:
       mode === 'cycle'
@@ -288,54 +288,54 @@ function createEmptyFinanceLayer(
         : { ...DEFAULT_FINANCE_CRAWL_LAYOUT },
     payload: emptyFinancePayload(mode),
     visible: true,
-    look: CgLayerLook.Color,
+    look: LayerLook.Color,
     sort_order: sortOrder,
     status: RecordStatus.Active,
   };
 }
 
-function createEmptyTitleLayer(sortOrder: number): CgLayerDraft {
+function createEmptyTitleLayer(sortOrder: number): LayerDraft {
   return {
     clientId: `temp-${crypto.randomUUID()}`,
-    element_type: CgElementType.Title,
-    public_token: createCgPublicToken(),
+    element_type: ElementType.Title,
+    public_token: createPublicToken(),
     name: '',
     layout: { ...DEFAULT_TITLE_LAYOUT },
     payload: emptyTitlePayload(),
     visible: true,
-    look: CgLayerLook.Color,
+    look: LayerLook.Color,
     sort_order: sortOrder,
     status: RecordStatus.Active,
   };
 }
 
 function createEmptyNewsLayer(
-  type: CgElementType.Breaking | CgElementType.Ticker,
+  type: ElementType.Breaking | ElementType.Ticker,
   sortOrder: number,
-  layout: CgLayout,
-): CgLayerDraft {
+  layout: Layout,
+): LayerDraft {
   return {
     clientId: `temp-${crypto.randomUUID()}`,
     element_type: type,
-    public_token: createCgPublicToken(),
+    public_token: createPublicToken(),
     name: '',
     layout: { ...layout },
     payload:
-      type === CgElementType.Breaking
+      type === ElementType.Breaking
         ? emptyBreakingPayload()
         : emptyTickerPayload(),
     visible: true,
-    look: CgLayerLook.Color,
+    look: LayerLook.Color,
     sort_order: sortOrder,
     status: RecordStatus.Active,
   };
 }
 
-export function defaultBugStyle(): CgSubtitleStyle {
+export function defaultBugStyle(): SubtitleStyle {
   return {
-    preset: CgSubtitlePreset.Custom,
-    fontSize: CG_BUG_FONT_VH,
-    fontWeight: CG_TEXT_WEIGHT_BOLD,
+    preset: SubtitlePreset.Custom,
+    fontSize: BUG_FONT_VH,
+    fontWeight: TEXT_WEIGHT_BOLD,
     color: '#ffffff',
     letterSpacing: 0.02,
     lineHeight: 1.1,
@@ -351,7 +351,7 @@ export function defaultBugStyle(): CgSubtitleStyle {
   };
 }
 
-export function emptyClockSettings(): CgClockSettings {
+export function emptyClockSettings(): ClockSettings {
   return {
     format: 'HH:mm:ss',
     locale: 'zh-Hant',
@@ -362,7 +362,7 @@ export function emptyClockSettings(): CgClockSettings {
   };
 }
 
-export function emptyWeatherSettings(): CgWeatherSettings {
+export function emptyWeatherSettings(): WeatherSettings {
   return {
     location: { name: 'Hong Kong', lat: 22.3193, lon: 114.1694 },
     unitMode: 'alternate',
@@ -371,7 +371,7 @@ export function emptyWeatherSettings(): CgWeatherSettings {
   };
 }
 
-export function emptyClockPayload(): CgLayerPayload {
+export function emptyClockPayload(): LayerPayload {
   return {
     ...emptyLogoPayload(),
     style: defaultBugStyle(),
@@ -379,7 +379,7 @@ export function emptyClockPayload(): CgLayerPayload {
   };
 }
 
-export function emptyWeatherPayload(): CgLayerPayload {
+export function emptyWeatherPayload(): LayerPayload {
   return {
     ...emptyLogoPayload(),
     style: defaultBugStyle(),
@@ -387,7 +387,7 @@ export function emptyWeatherPayload(): CgLayerPayload {
   };
 }
 
-export function defaultFinanceStyle(): CgSubtitleStyle {
+export function defaultFinanceStyle(): SubtitleStyle {
   return {
     ...defaultTickerStyle(),
     fontSize: 2.4,
@@ -395,29 +395,29 @@ export function defaultFinanceStyle(): CgSubtitleStyle {
   };
 }
 
-export function emptyFinanceSettings(): CgFinanceSettings {
+export function emptyFinanceSettings(): FinanceSettings {
   return {
     mode: 'crawl',
-    boardIds: CG_FINANCE_BOARD.map((item) => item.id),
-    cycleIds: [...CG_FINANCE_CYCLE_DEFAULT_IDS],
-    secondsPerItem: CG_BREAKING_SECONDS_DEFAULT,
-    speed: CG_TICKER_SPEED_DEFAULT,
-    gap: CG_TICKER_GAP_DEFAULT,
+    boardIds: FINANCE_BOARD.map((item) => item.id),
+    cycleIds: [...FINANCE_CYCLE_DEFAULT_IDS],
+    secondsPerItem: BREAKING_SECONDS_DEFAULT,
+    speed: TICKER_SPEED_DEFAULT,
+    gap: TICKER_GAP_DEFAULT,
     fadeLeft: true,
     fadeRight: true,
-    fadeWidth: CG_TICKER_FADE_WIDTH_DEFAULT,
+    fadeWidth: TICKER_FADE_WIDTH_DEFAULT,
     rise: 'red',
   };
 }
 
 export function emptyFinancePayload(
   mode: 'crawl' | 'cycle' = 'crawl',
-): CgLayerPayload {
+): LayerPayload {
   return {
     ...emptyLogoPayload(),
     style: defaultFinanceStyle(),
-    finance: { ...emptyFinanceSettings(), mode, cycleIds: [...CG_FINANCE_CYCLE_DEFAULT_IDS] },
-    transition: { duration_ms: CG_DEFAULT_DURATION_MS },
+    finance: { ...emptyFinanceSettings(), mode, cycleIds: [...FINANCE_CYCLE_DEFAULT_IDS] },
+    transition: { duration_ms: DEFAULT_DURATION_MS },
   };
 }
 
@@ -427,33 +427,33 @@ export function newsCharCount(text: string): number {
 
 export function breakingTextIsTight(text: string): boolean {
   const count = newsCharCount(text);
-  return count >= CG_BREAKING_WARN_CHARS && count <= CG_BREAKING_MAX_CHARS;
+  return count >= BREAKING_WARN_CHARS && count <= BREAKING_MAX_CHARS;
 }
 
-export function createNewsItem(text: string, enabled = true): CgNewsItem {
+export function createNewsItem(text: string, enabled = true): NewsItem {
   return { id: crypto.randomUUID(), text, enabled };
 }
 
-export function emptyBreakingSettings(): CgBreakingSettings {
-  return { secondsPerItem: CG_BREAKING_SECONDS_DEFAULT };
+export function emptyBreakingSettings(): BreakingSettings {
+  return { secondsPerItem: BREAKING_SECONDS_DEFAULT };
 }
 
-export function emptyTickerSettings(): CgTickerSettings {
+export function emptyTickerSettings(): TickerSettings {
   return {
     direction: 'horizontal',
-    speed: CG_TICKER_SPEED_DEFAULT,
-    gap: CG_TICKER_GAP_DEFAULT,
+    speed: TICKER_SPEED_DEFAULT,
+    gap: TICKER_GAP_DEFAULT,
     fadeLeft: false,
     fadeRight: false,
-    fadeWidth: CG_TICKER_FADE_WIDTH_DEFAULT,
+    fadeWidth: TICKER_FADE_WIDTH_DEFAULT,
   };
 }
 
-export function defaultBreakingStyle(): CgSubtitleStyle {
+export function defaultBreakingStyle(): SubtitleStyle {
   return {
-    preset: CgSubtitlePreset.Custom,
-    fontSize: CG_NEWS_FONT_VH,
-    fontWeight: CG_TEXT_WEIGHT_BOLD,
+    preset: SubtitlePreset.Custom,
+    fontSize: NEWS_FONT_VH,
+    fontWeight: TEXT_WEIGHT_BOLD,
     color: '#ffffff',
     letterSpacing: 0.02,
     lineHeight: 1.05,
@@ -469,7 +469,7 @@ export function defaultBreakingStyle(): CgSubtitleStyle {
   };
 }
 
-export function defaultTickerStyle(): CgSubtitleStyle {
+export function defaultTickerStyle(): SubtitleStyle {
   return {
     ...defaultBreakingStyle(),
     lineHeight: 1,
@@ -478,26 +478,26 @@ export function defaultTickerStyle(): CgSubtitleStyle {
   };
 }
 
-export function emptyBreakingPayload(): CgLayerPayload {
+export function emptyBreakingPayload(): LayerPayload {
   return {
     ...emptyLogoPayload(),
-    items: CG_SAMPLE_BREAKING_LINES.map((text) => createNewsItem(text)),
+    items: SAMPLE_BREAKING_LINES.map((text) => createNewsItem(text)),
     style: defaultBreakingStyle(),
     breaking: emptyBreakingSettings(),
   };
 }
 
-export function emptyTitlePayload(): CgLayerPayload {
+export function emptyTitlePayload(): LayerPayload {
   return {
     ...emptyLogoPayload(),
     title: emptyTitleSettings(),
   };
 }
 
-export function emptyTickerPayload(): CgLayerPayload {
+export function emptyTickerPayload(): LayerPayload {
   return {
     ...emptyLogoPayload(),
-    items: CG_SAMPLE_TICKER_LINES.map((text) => createNewsItem(text)),
+    items: SAMPLE_TICKER_LINES.map((text) => createNewsItem(text)),
     style: defaultTickerStyle(),
     ticker: emptyTickerSettings(),
   };
@@ -534,11 +534,11 @@ export function newsSkipMessage(skipped: readonly number[], maxChars: number): s
 }
 
 export function insertNewsItems(
-  items: readonly CgNewsItem[],
-  incoming: readonly CgNewsItem[],
-  at: CgNewsInsertAt,
+  items: readonly NewsItem[],
+  incoming: readonly NewsItem[],
+  at: NewsInsertAt,
   selectedId: string | null,
-): CgNewsItem[] {
+): NewsItem[] {
   if (at === 'top') return [...incoming, ...items];
   if (at === 'after') {
     const index = selectedId
@@ -557,11 +557,11 @@ export function insertNewsItems(
 
 /** `now` keeps the id (on-air copy updates). `next` retires it so the copy finishes. */
 export function editNewsItem(
-  items: readonly CgNewsItem[],
+  items: readonly NewsItem[],
   id: string,
   text: string,
   mode: 'now' | 'next',
-): CgNewsItem[] {
+): NewsItem[] {
   return items.map((item) => {
     if (item.id !== id) return item;
     if (mode === 'next') return { ...item, id: crypto.randomUUID(), text };
@@ -569,7 +569,7 @@ export function editNewsItem(
   });
 }
 
-export function newsItemsKey(items: readonly CgNewsItem[] | undefined): string {
+export function newsItemsKey(items: readonly NewsItem[] | undefined): string {
   return (items ?? [])
     .map((item) => `${item.id}\u0001${item.enabled ? '1' : '0'}\u0001${item.text}`)
     .join('\n');
@@ -577,8 +577,8 @@ export function newsItemsKey(items: readonly CgNewsItem[] | undefined): string {
 
 /** Enabled, non-blank lines in queue order — the Breaking / Ticker rotation. */
 export function playableNewsItems(
-  items: readonly CgNewsItem[] | undefined,
-): CgNewsItem[] {
+  items: readonly NewsItem[] | undefined,
+): NewsItem[] {
   return (items ?? []).filter((item) => item.enabled && item.text.trim());
 }
 
@@ -593,9 +593,9 @@ export function breakingSlot(nowMs: number, secondsPerItem: number): number {
 }
 
 export function breakingItemAt(
-  items: readonly CgNewsItem[] | undefined,
+  items: readonly NewsItem[] | undefined,
   slot: number,
-): CgNewsItem | null {
+): NewsItem | null {
   const playable = playableNewsItems(items);
   if (playable.length === 0) return null;
   return playable[modIndex(slot, playable.length)] ?? null;
@@ -604,7 +604,7 @@ export function breakingItemAt(
 /** Delay until just after the next slot boundary. */
 export function msToNextBreakingSlot(nowMs: number, secondsPerItem: number): number {
   const slotMs = secondsPerItem * 1000;
-  return slotMs - (nowMs % slotMs) + CG_BREAKING_SLOT_MARGIN_MS;
+  return slotMs - (nowMs % slotMs) + BREAKING_SLOT_MARGIN_MS;
 }
 
 /**
@@ -614,9 +614,9 @@ export function msToNextBreakingSlot(nowMs: number, secondsPerItem: number): num
 export function tickerBeltPosition(
   nowMs: number,
   speedPercent: number,
-  spanPx: number = CG_STAGE_REFERENCE_WIDTH_PX,
+  spanPx: number = STAGE_REFERENCE_WIDTH_PX,
 ): number {
-  const span = spanPx > 0 ? spanPx : CG_STAGE_REFERENCE_WIDTH_PX;
+  const span = spanPx > 0 ? spanPx : STAGE_REFERENCE_WIDTH_PX;
   return (nowMs / 1000) * span * (speedPercent / 100);
 }
 
@@ -658,24 +658,24 @@ function modIndex(value: number, length: number): number {
 
 export function clampBreakingSeconds(raw: unknown): number {
   const value = toOptionalNumber(raw);
-  const rounded = value == null ? CG_BREAKING_SECONDS_DEFAULT : Math.round(value);
-  return Math.min(CG_BREAKING_SECONDS_MAX, Math.max(CG_BREAKING_SECONDS_MIN, rounded));
+  const rounded = value == null ? BREAKING_SECONDS_DEFAULT : Math.round(value);
+  return Math.min(BREAKING_SECONDS_MAX, Math.max(BREAKING_SECONDS_MIN, rounded));
 }
 
 export function clampTickerSpeed(raw: unknown): number {
-  return clampRange(raw, CG_TICKER_SPEED_DEFAULT, CG_TICKER_SPEED_MIN, CG_TICKER_SPEED_MAX);
+  return clampRange(raw, TICKER_SPEED_DEFAULT, TICKER_SPEED_MIN, TICKER_SPEED_MAX);
 }
 
 export function clampTickerGap(raw: unknown): number {
-  return clampRange(raw, CG_TICKER_GAP_DEFAULT, CG_TICKER_GAP_MIN, CG_TICKER_GAP_MAX);
+  return clampRange(raw, TICKER_GAP_DEFAULT, TICKER_GAP_MIN, TICKER_GAP_MAX);
 }
 
 export function clampTickerFadeWidth(raw: unknown): number {
   return clampRange(
     raw,
-    CG_TICKER_FADE_WIDTH_DEFAULT,
-    CG_TICKER_FADE_WIDTH_MIN,
-    CG_TICKER_FADE_WIDTH_MAX,
+    TICKER_FADE_WIDTH_DEFAULT,
+    TICKER_FADE_WIDTH_MIN,
+    TICKER_FADE_WIDTH_MAX,
   );
 }
 
@@ -684,29 +684,29 @@ export function clampTickerBox(
   raw: unknown,
 ): number {
   if (axis === 'x') {
-    return clampRange(raw, 0, -CG_STAGE_REFERENCE_WIDTH_PX, CG_STAGE_REFERENCE_WIDTH_PX);
+    return clampRange(raw, 0, -STAGE_REFERENCE_WIDTH_PX, STAGE_REFERENCE_WIDTH_PX);
   }
   if (axis === 'y') {
     return clampRange(
       raw,
-      CG_TICKER_BOX_Y_DEFAULT,
-      -CG_STAGE_REFERENCE_HEIGHT_PX,
-      CG_STAGE_REFERENCE_HEIGHT_PX,
+      TICKER_BOX_Y_DEFAULT,
+      -STAGE_REFERENCE_HEIGHT_PX,
+      STAGE_REFERENCE_HEIGHT_PX,
     );
   }
   if (axis === 'width') {
     return clampRange(
       raw,
-      CG_TICKER_BOX_WIDTH_DEFAULT,
-      CG_TICKER_BOX_MIN,
-      CG_STAGE_REFERENCE_WIDTH_PX,
+      TICKER_BOX_WIDTH_DEFAULT,
+      TICKER_BOX_MIN,
+      STAGE_REFERENCE_WIDTH_PX,
     );
   }
   return clampRange(
     raw,
-    CG_TICKER_BOX_HEIGHT_DEFAULT,
-    CG_TICKER_BOX_MIN,
-    CG_STAGE_REFERENCE_HEIGHT_PX,
+    TICKER_BOX_HEIGHT_DEFAULT,
+    TICKER_BOX_MIN,
+    STAGE_REFERENCE_HEIGHT_PX,
   );
 }
 
@@ -716,14 +716,14 @@ function clampRange(raw: unknown, fallback: number, min: number, max: number): n
   return Math.min(max, Math.max(min, value));
 }
 
-export function emptyLogoPayload(imageUrl = '', fileName?: string): CgLayerPayload {
+export function emptyLogoPayload(imageUrl = '', fileName?: string): LayerPayload {
   return {
     imageUrl,
     lines: [],
     index: null,
     cursor: 0,
-    style: { preset: CgSubtitlePreset.News },
-    transition: { duration_ms: CG_DEFAULT_DURATION_MS },
+    style: { preset: SubtitlePreset.News },
+    transition: { duration_ms: DEFAULT_DURATION_MS },
     ...(fileName ? { fileName } : {}),
   };
 }
@@ -732,9 +732,9 @@ export function emptySubtitlePayload(
   lines: string[],
   index: number | null,
   cursor?: number,
-  style?: CgSubtitleStyle,
+  style?: SubtitleStyle,
   transitionMs?: unknown,
-): CgLayerPayload {
+): LayerPayload {
   return {
     imageUrl: '',
     lines: [...lines],
@@ -797,7 +797,7 @@ function stripSrtMarkup(line: string): string {
     .trim();
 }
 
-export function subtitleLine(payload: CgLayerPayload): string {
+export function subtitleLine(payload: LayerPayload): string {
   const index = payload.index;
   if (index == null || index < 0) return '';
   return payload.lines[index] ?? '';
@@ -829,21 +829,21 @@ export function clampSubtitleCursor(lines: string[], cursor: number): number {
   return Math.min(lines.length - 1, Math.max(0, Math.round(cursor)));
 }
 
-export function packageRoleLabel(role: CgPackageRole): string {
-  return role === CgPackageRole.Source ? 'Source' : 'Channel';
+export function packageRoleLabel(role: PackageRole): string {
+  return role === PackageRole.Source ? 'Source' : 'Channel';
 }
 
-export function elementDef(type: CgElementType): CgElementDef | undefined {
-  return CG_ELEMENT_CATALOG.find((item) => item.type === type);
+export function elementDef(type: ElementType): ElementDef | undefined {
+  return ELEMENT_CATALOG.find((item) => item.type === type);
 }
 
-export function elementLabel(type: CgElementType): string {
+export function elementLabel(type: ElementType): string {
   return elementDef(type)?.label ?? type;
 }
 
 /** Tile / title: custom name if set, else Element label (Logo, Subtitle…). */
 export function layerDisplayName(
-  layer: Pick<CgLayerDraft, 'name' | 'element_type'>,
+  layer: Pick<LayerDraft, 'name' | 'element_type'>,
 ): string {
   const custom = layer.name?.trim();
   return custom || elementLabel(layer.element_type);
@@ -853,12 +853,12 @@ export function layerDisplayName(
  * Layer content for a copy. New token is the caller's job.
  * Subtitle cue is blank. Title cards and the Live bar start off.
  */
-export function copiedLayerPayload(source: CgLayerDraft): CgLayerPayload {
+export function copiedLayerPayload(source: LayerDraft): LayerPayload {
   const payload = normalizeLayerPayload(
     source.element_type,
     structuredClone(source.payload),
   );
-  if (source.element_type === CgElementType.Subtitle) {
+  if (source.element_type === ElementType.Subtitle) {
     return emptySubtitlePayload(
       payload.lines,
       null,
@@ -867,7 +867,7 @@ export function copiedLayerPayload(source: CgLayerDraft): CgLayerPayload {
       payload.transition?.duration_ms,
     );
   }
-  if (source.element_type === CgElementType.Title && payload.title) {
+  if (source.element_type === ElementType.Title && payload.title) {
     return { ...payload, title: blankTitleAir(payload.title) };
   }
   return payload;
@@ -878,13 +878,13 @@ export function copiedLayerPayload(source: CgLayerDraft): CgLayerPayload {
  * On, no DB id yet. Name is the tile name plus " copy".
  */
 export function duplicateLayerDraft(
-  source: CgLayerDraft,
+  source: LayerDraft,
   sortOrder: number,
-): CgLayerDraft {
+): LayerDraft {
   return {
     clientId: `temp-${crypto.randomUUID()}`,
     element_type: source.element_type,
-    public_token: createCgPublicToken(),
+    public_token: createPublicToken(),
     name: `${layerDisplayName(source)} copy`,
     layout: structuredClone(source.layout),
     payload: copiedLayerPayload(source),
@@ -895,7 +895,7 @@ export function duplicateLayerDraft(
   };
 }
 
-export function isLogoPayload(payload: unknown): payload is CgLogoPayload {
+export function isLogoPayload(payload: unknown): payload is LogoPayload {
   return (
     typeof payload === 'object' &&
     payload !== null &&
@@ -906,55 +906,55 @@ export function isLogoPayload(payload: unknown): payload is CgLogoPayload {
 
 export function normalizeDurationMs(raw: unknown): number {
   const value = typeof raw === 'number' ? raw : Number(raw);
-  if (!Number.isFinite(value)) return CG_DEFAULT_DURATION_MS;
+  if (!Number.isFinite(value)) return DEFAULT_DURATION_MS;
   const rounded = Math.round(value);
-  if (rounded <= CG_CUT_DURATION_MS) return CG_CUT_DURATION_MS;
-  if (rounded > CG_MAX_DURATION_MS) return CG_MAX_DURATION_MS;
+  if (rounded <= CUT_DURATION_MS) return CUT_DURATION_MS;
+  if (rounded > MAX_DURATION_MS) return MAX_DURATION_MS;
   return rounded;
 }
 
-export function isCgCut(durationMs: unknown): boolean {
-  return normalizeDurationMs(durationMs) === CG_CUT_DURATION_MS;
+export function isCut(durationMs: unknown): boolean {
+  return normalizeDurationMs(durationMs) === CUT_DURATION_MS;
 }
 
-export function normalizeLook(raw: unknown): CgPackageLook {
-  return raw === CgPackageLook.Mono ? CgPackageLook.Mono : CgPackageLook.Color;
+export function normalizeLook(raw: unknown): PackageLook {
+  return raw === PackageLook.Mono ? PackageLook.Mono : PackageLook.Color;
 }
 
-export function isCgMono(look: unknown): boolean {
-  return normalizeLook(look) === CgPackageLook.Mono;
+export function isMono(look: unknown): boolean {
+  return normalizeLook(look) === PackageLook.Mono;
 }
 
-export function normalizeLayerLook(raw: unknown): CgLayerLook {
-  if (raw === CgLayerLook.Mono) return CgLayerLook.Mono;
+export function normalizeLayerLook(raw: unknown): LayerLook {
+  if (raw === LayerLook.Mono) return LayerLook.Mono;
   // Legacy `inherit` and anything else → Color. Package Look is the master
   // bus (Package B&W greys every Layer); Layer only picks Color vs B&W.
-  return CgLayerLook.Color;
+  return LayerLook.Color;
 }
 
 export function layerIsMono(
   layerLook: unknown,
   packageLook: unknown,
 ): boolean {
-  if (isCgMono(packageLook)) return true;
-  return normalizeLayerLook(layerLook) === CgLayerLook.Mono;
+  if (isMono(packageLook)) return true;
+  return normalizeLayerLook(layerLook) === LayerLook.Mono;
 }
 
 /** Subtitle cue / inner fade. Host On/Off still uses Package duration_ms. */
-export function innerDurationMs(payload: Pick<CgLayerPayload, 'transition'>): number {
+export function innerDurationMs(payload: Pick<LayerPayload, 'transition'>): number {
   return normalizeDurationMs(payload.transition?.duration_ms);
 }
 
-export function normalizeSubtitlePreset(raw: unknown): CgSubtitlePreset {
-  if (raw === CgSubtitlePreset.Show) return CgSubtitlePreset.Show;
-  if (raw === CgSubtitlePreset.Custom) return CgSubtitlePreset.Custom;
-  return CgSubtitlePreset.News;
+export function normalizeSubtitlePreset(raw: unknown): SubtitlePreset {
+  if (raw === SubtitlePreset.Show) return SubtitlePreset.Show;
+  if (raw === SubtitlePreset.Custom) return SubtitlePreset.Custom;
+  return SubtitlePreset.News;
 }
 
-export function normalizeSubtitleStyle(raw: unknown): CgSubtitleStyle {
+export function normalizeSubtitleStyle(raw: unknown): SubtitleStyle {
   const value = asRecord(raw);
   const preset = normalizeSubtitlePreset(value['preset']);
-  const style: CgSubtitleStyle = { preset };
+  const style: SubtitleStyle = { preset };
 
   const fontFamily = asString(value['fontFamily']);
   if (fontFamily) style.fontFamily = fontFamily;
@@ -1014,11 +1014,11 @@ export function normalizeSubtitleStyle(raw: unknown): CgSubtitleStyle {
   return style;
 }
 
-export function subtitlePresetOf(payload: CgLayerPayload): CgSubtitlePreset {
+export function subtitlePresetOf(payload: LayerPayload): SubtitlePreset {
   return normalizeSubtitlePreset(payload.style?.preset);
 }
 
-export function subtitleStyleOf(payload: CgLayerPayload): CgSubtitleStyle {
+export function subtitleStyleOf(payload: LayerPayload): SubtitleStyle {
   return normalizeSubtitleStyle(payload.style);
 }
 
@@ -1043,7 +1043,7 @@ export function subtitleTextParts(
   return parts.length > 0 ? parts : [{ text, latin: false }];
 }
 
-export function normalizePackage(raw: unknown): CgPackage | null {
+export function normalizePackage(raw: unknown): Package | null {
   const value = asRecord(raw);
   const id = asString(value['id']);
   const token = asString(value['public_token']);
@@ -1056,9 +1056,9 @@ export function normalizePackage(raw: unknown): CgPackage | null {
     owner_id: ownerId,
     name: asString(value['name']),
     role:
-      value['role'] === CgPackageRole.Source
-        ? CgPackageRole.Source
-        : CgPackageRole.Channel,
+      value['role'] === PackageRole.Source
+        ? PackageRole.Source
+        : PackageRole.Channel,
     public_token: token,
     duration_ms: normalizeDurationMs(value['duration_ms']),
     look: normalizeLook(value['look']),
@@ -1072,15 +1072,15 @@ export function normalizePackage(raw: unknown): CgPackage | null {
   };
 }
 
-export function normalizeLayout(raw: unknown): CgLayout {
+export function normalizeLayout(raw: unknown): Layout {
   const value = asRecord(raw);
   const unit =
-    value['unit'] === CgLayoutUnit.Pixel
-      ? CgLayoutUnit.Pixel
-      : CgLayoutUnit.Percent;
+    value['unit'] === LayoutUnit.Pixel
+      ? LayoutUnit.Pixel
+      : LayoutUnit.Percent;
   const anchor = isAnchor(value['anchor'])
     ? value['anchor']
-    : CgAnchor.TopLeft;
+    : Anchor.TopLeft;
   return {
     x: toFiniteNumber(value['x'], DEFAULT_LOGO_LAYOUT.x),
     y: toFiniteNumber(value['y'], DEFAULT_LOGO_LAYOUT.y),
@@ -1092,7 +1092,7 @@ export function normalizeLayout(raw: unknown): CgLayout {
   };
 }
 
-export function normalizeLogoPayload(raw: unknown): CgLayerPayload {
+export function normalizeLogoPayload(raw: unknown): LayerPayload {
   if (isLogoPayload(raw)) {
     const imageUrl = raw.imageUrl.trim();
     // Drop leftover data: URLs so a later Save cannot re-embed them.
@@ -1109,7 +1109,7 @@ export function normalizeLogoPayload(raw: unknown): CgLayerPayload {
   return emptyLogoPayload();
 }
 
-export function normalizeSubtitlePayload(raw: unknown): CgLayerPayload {
+export function normalizeSubtitlePayload(raw: unknown): LayerPayload {
   const value = asRecord(raw);
   const fromLines = Array.isArray(value['lines'])
     ? value['lines']
@@ -1151,7 +1151,7 @@ export function normalizeSubtitlePayload(raw: unknown): CgLayerPayload {
   );
 }
 
-export function layerToDraft(layer: CgLayer): CgLayerDraft {
+export function layerToDraft(layer: Layer): LayerDraft {
   return {
     clientId: layer.id,
     id: layer.id,
@@ -1167,7 +1167,7 @@ export function layerToDraft(layer: CgLayer): CgLayerDraft {
   };
 }
 
-export function normalizeLayer(raw: unknown): CgLayer | null {
+export function normalizeLayer(raw: unknown): Layer | null {
   const value = asRecord(raw);
   const id = asString(value['id']);
   const packageId = asString(value['package_id']);
@@ -1199,13 +1199,13 @@ export function normalizeLayer(raw: unknown): CgLayer | null {
   };
 }
 
-export function normalizePublicOutput(raw: unknown): CgPublicOutput | null {
+export function normalizePublicOutput(raw: unknown): PublicOutput | null {
   const value = asRecord(raw);
   const layersRaw = value['layers'];
   const layers = Array.isArray(layersRaw)
     ? layersRaw
         .map((row) => normalizeLayer(row))
-        .filter((layer): layer is CgLayer => layer !== null)
+        .filter((layer): layer is Layer => layer !== null)
     : [];
 
   const packageName =
@@ -1216,15 +1216,15 @@ export function normalizePublicOutput(raw: unknown): CgPublicOutput | null {
 
   return {
     kind:
-      value['kind'] === CgOutputKind.Layer
-        ? CgOutputKind.Layer
-        : CgOutputKind.Package,
+      value['kind'] === OutputKind.Layer
+        ? OutputKind.Layer
+        : OutputKind.Package,
     packageName,
     packageRole:
-      value['packageRole'] === CgPackageRole.Source ||
-      value['package_role'] === CgPackageRole.Source
-        ? CgPackageRole.Source
-        : CgPackageRole.Channel,
+      value['packageRole'] === PackageRole.Source ||
+      value['package_role'] === PackageRole.Source
+        ? PackageRole.Source
+        : PackageRole.Channel,
     durationMs: normalizeDurationMs(
       value['durationMs'] ?? value['duration_ms'],
     ),
@@ -1235,12 +1235,12 @@ export function normalizePublicOutput(raw: unknown): CgPublicOutput | null {
 }
 
 /** Safety-poll state: content `rev` + each Layer's cue. `null` = unusable. */
-export function normalizeOutputState(raw: unknown): CgOutputState | null {
+export function normalizeOutputState(raw: unknown): OutputState | null {
   const value = asRecord(raw);
   const rev = asString(value['rev']);
   if (!rev) return null;
   const cuesRaw = value['cues'];
-  const cues: CgOutputStateCue[] = [];
+  const cues: OutputStateCue[] = [];
   if (Array.isArray(cuesRaw)) {
     for (const row of cuesRaw) {
       const cue = asRecord(row);
@@ -1258,7 +1258,7 @@ export function normalizeOutputState(raw: unknown): CgOutputState | null {
     }
   }
   const titlesRaw = value['titles'];
-  const titles: CgOutputStateTitle[] = [];
+  const titles: OutputStateTitle[] = [];
   if (Array.isArray(titlesRaw)) {
     for (const row of titlesRaw) {
       const title = asRecord(row);
@@ -1274,7 +1274,7 @@ export function normalizeOutputState(raw: unknown): CgOutputState | null {
   return { rev, cues, titles };
 }
 
-function normalizeBackground(raw: unknown): CgBackground | undefined {
+function normalizeBackground(raw: unknown): Background | undefined {
   const value = asRecord(raw);
   const imageUrl = asString(value['imageUrl']).trim();
   if (!imageUrl || isEmbeddedImageUrl(imageUrl)) return undefined;
@@ -1286,14 +1286,14 @@ function normalizeBackground(raw: unknown): CgBackground | undefined {
   };
 }
 
-function normalizeClockSettings(raw: unknown): CgClockSettings {
+function normalizeClockSettings(raw: unknown): ClockSettings {
   const value = asRecord(raw);
   const base = emptyClockSettings();
   const format = asString(value['format']);
   const locale = value['locale'] === 'en' ? 'en' : 'zh-Hant';
   const timeZoneRaw = asString(value['timeZone']);
   const knownZone =
-    timeZoneRaw === CG_CLOCK_TIMEZONE_LOCAL ||
+    timeZoneRaw === CLOCK_TIMEZONE_LOCAL ||
     timeZoneRaw === 'UTC' ||
     /^[A-Za-z_]+\/[A-Za-z0-9_+-]+$/.test(timeZoneRaw);
   const mode = value['mode'] === 'custom' ? 'custom' : 'live';
@@ -1315,22 +1315,22 @@ function clampWeatherGap(raw: unknown, fallback: number): number {
   return Math.min(4, Math.max(0, value));
 }
 
-function normalizeFinanceSettings(raw: unknown): CgFinanceSettings {
+function normalizeFinanceSettings(raw: unknown): FinanceSettings {
   const value = asRecord(raw);
   const fallback = emptyFinanceSettings();
-  const known = new Set(CG_FINANCE_CYCLE.map((item) => item.id));
+  const known = new Set(FINANCE_CYCLE.map((item) => item.id));
   const stored = value['cycleIds'];
   const cycleIds = Array.isArray(stored)
-    ? CG_FINANCE_CYCLE.filter((item) =>
+    ? FINANCE_CYCLE.filter((item) =>
         stored.some((id) => asString(id) === item.id) && known.has(item.id),
       ).map((item) => item.id)
     : [...fallback.cycleIds];
   const boardStored = value['boardIds'];
   const boardIds = Array.isArray(boardStored)
-    ? CG_FINANCE_BOARD.filter((item) =>
+    ? FINANCE_BOARD.filter((item) =>
         boardStored.some((id) => asString(id) === item.id),
       ).map((item) => item.id)
-    : [...(fallback.boardIds ?? CG_FINANCE_BOARD.map((item) => item.id))];
+    : [...(fallback.boardIds ?? FINANCE_BOARD.map((item) => item.id))];
   const mode = value['mode'] === 'cycle' ? 'cycle' : 'crawl';
   const rise = value['rise'] === 'green' ? 'green' : 'red';
   return {
@@ -1347,7 +1347,7 @@ function normalizeFinanceSettings(raw: unknown): CgFinanceSettings {
   };
 }
 
-function normalizeWeatherSettings(raw: unknown): CgWeatherSettings {
+function normalizeWeatherSettings(raw: unknown): WeatherSettings {
   const value = asRecord(raw);
   const loc = asRecord(value['location']);
   const lat = toOptionalNumber(loc['lat']);
@@ -1365,10 +1365,10 @@ function normalizeWeatherSettings(raw: unknown): CgWeatherSettings {
   };
 }
 
-function normalizeNewsItems(raw: unknown, maxChars: number | null): CgNewsItem[] {
+function normalizeNewsItems(raw: unknown, maxChars: number | null): NewsItem[] {
   if (!Array.isArray(raw)) return [];
   const used = new Set<string>();
-  const items: CgNewsItem[] = [];
+  const items: NewsItem[] = [];
   raw.forEach((row, index) => {
     const value = asRecord(row);
     const text = asString(value['text']).replace(/[\r\n]+/g, '').trim();
@@ -1383,12 +1383,12 @@ function normalizeNewsItems(raw: unknown, maxChars: number | null): CgNewsItem[]
   return items;
 }
 
-function normalizeBreakingSettings(raw: unknown): CgBreakingSettings {
+function normalizeBreakingSettings(raw: unknown): BreakingSettings {
   const value = asRecord(raw);
   return { secondsPerItem: clampBreakingSeconds(value['secondsPerItem']) };
 }
 
-function normalizeTickerSettings(raw: unknown): CgTickerSettings {
+function normalizeTickerSettings(raw: unknown): TickerSettings {
   const value = asRecord(raw);
   return {
     direction: value['direction'] === 'vertical' ? 'vertical' : 'horizontal',
@@ -1403,16 +1403,16 @@ function normalizeTickerSettings(raw: unknown): CgTickerSettings {
 function normalizeNewsPayload(
   raw: unknown,
   kind: 'breaking' | 'ticker',
-): CgLayerPayload {
+): LayerPayload {
   const value = asRecord(raw);
   const style = normalizeSubtitleStyle(value['style']);
-  style.preset = CgSubtitlePreset.Custom;
+  style.preset = SubtitlePreset.Custom;
   const transitionRaw = asRecord(value['transition']);
-  const payload: CgLayerPayload = {
+  const payload: LayerPayload = {
     ...emptyLogoPayload(),
     items: normalizeNewsItems(
       value['items'],
-      kind === 'breaking' ? CG_BREAKING_MAX_CHARS : null,
+      kind === 'breaking' ? BREAKING_MAX_CHARS : null,
     ),
     style,
     background: normalizeBackground(value['background']),
@@ -1425,13 +1425,13 @@ function normalizeNewsPayload(
 
 function normalizeTitlePaint(
   raw: unknown,
-  fallback: CgSubtitleStyle,
-): CgSubtitleStyle {
+  fallback: SubtitleStyle,
+): SubtitleStyle {
   const parsed = normalizeSubtitleStyle(raw);
-  return { ...fallback, ...parsed, preset: CgSubtitlePreset.Custom };
+  return { ...fallback, ...parsed, preset: SubtitlePreset.Custom };
 }
 
-function normalizeTitleLive(raw: unknown): CgTitleLive {
+function normalizeTitleLive(raw: unknown): TitleLive {
   const value = asRecord(raw);
   const base = emptyTitleLive();
   return {
@@ -1442,16 +1442,16 @@ function normalizeTitleLive(raw: unknown): CgTitleLive {
   };
 }
 
-function normalizeTitleItems(raw: unknown): CgTitleItem[] {
+function normalizeTitleItems(raw: unknown): TitleItem[] {
   if (!Array.isArray(raw)) return [];
   const used = new Set<string>();
-  const items: CgTitleItem[] = [];
+  const items: TitleItem[] = [];
   raw.forEach((row, index) => {
     const value = asRecord(row);
     const source = asString(value['source']).trim();
     const variant = migrateTitleVariant(value['variant'], source);
     if (!variant) return;
-    const item: CgTitleItem = {
+    const item: TitleItem = {
       id: '',
       variant,
       index: asString(value['index']).trim(),
@@ -1472,12 +1472,12 @@ function normalizeTitleItems(raw: unknown): CgTitleItem[] {
 }
 
 function normalizeTitleSlots(
-  variant: CgTitleVariant,
+  variant: TitleVariant,
   raw: unknown,
-  fallback: CgTitleVariantLayout,
-): CgTitleVariantLayout['slots'] {
+  fallback: TitleVariantLayout,
+): TitleVariantLayout['slots'] {
   const value = asRecord(raw);
-  const slots: CgTitleVariantLayout['slots'] = {};
+  const slots: TitleVariantLayout['slots'] = {};
   for (const field of titleVariantDef(variant).fields) {
     const base = fallback.slots[field.key];
     if (!base) continue;
@@ -1487,10 +1487,10 @@ function normalizeTitleSlots(
 }
 
 function normalizeTitleVariantLayout(
-  variant: CgTitleVariant,
+  variant: TitleVariant,
   raw: unknown,
-  fallback: CgTitleVariantLayout,
-): CgTitleVariantLayout {
+  fallback: TitleVariantLayout,
+): TitleVariantLayout {
   const value = asRecord(raw);
   const background = normalizeTitleBackground(
     value['background'],
@@ -1504,8 +1504,8 @@ function normalizeTitleVariantLayout(
 
 function normalizeTitleBackground(
   raw: unknown,
-  fallbackLayout: CgLayout,
-): CgTitleVariantLayout['background'] {
+  fallbackLayout: Layout,
+): TitleVariantLayout['background'] {
   const value = asRecord(raw);
   if (Object.keys(value).length === 0) return undefined;
   const imageUrl = asString(value['imageUrl']).trim();
@@ -1520,11 +1520,11 @@ function normalizeTitleBackground(
 
 function normalizeTitleVariants(
   raw: unknown,
-): Record<CgTitleVariant, CgTitleVariantLayout> {
+): Record<TitleVariant, TitleVariantLayout> {
   const value = asRecord(raw);
   const defaults = defaultTitleVariantLayouts();
-  const variants = {} as Record<CgTitleVariant, CgTitleVariantLayout>;
-  for (const variant of CG_TITLE_VARIANTS) {
+  const variants = {} as Record<TitleVariant, TitleVariantLayout>;
+  for (const variant of TITLE_VARIANTS) {
     const legacyKey = legacyTitleLayoutKey(variant.value);
     const stored = value[variant.value] ?? (legacyKey ? value[legacyKey] : undefined);
     variants[variant.value] = normalizeTitleVariantLayout(
@@ -1538,30 +1538,30 @@ function normalizeTitleVariants(
 
 function normalizeTitleStyles(
   raw: unknown,
-): Record<CgTitleStyleKey, CgSubtitleStyle> {
+): Record<TitleStyleKey, SubtitleStyle> {
   const value = asRecord(raw);
   const defaults = defaultTitleStyles();
   return {
-    [CgTitleStyleKey.A]: normalizeTitlePaint(value['a'], defaults[CgTitleStyleKey.A]),
-    [CgTitleStyleKey.B]: normalizeTitlePaint(value['b'], defaults[CgTitleStyleKey.B]),
-    [CgTitleStyleKey.C]: normalizeTitlePaint(value['c'], defaults[CgTitleStyleKey.C]),
+    [TitleStyleKey.A]: normalizeTitlePaint(value['a'], defaults[TitleStyleKey.A]),
+    [TitleStyleKey.B]: normalizeTitlePaint(value['b'], defaults[TitleStyleKey.B]),
+    [TitleStyleKey.C]: normalizeTitlePaint(value['c'], defaults[TitleStyleKey.C]),
   };
 }
 
 function normalizeTitleLiveLayout(
   raw: unknown,
-  story: CgTitleVariantLayout,
-): CgTitleVariantLayout {
+  story: TitleVariantLayout,
+): TitleVariantLayout {
   const value = asRecord(raw);
   if (Object.keys(value).length === 0) return cloneTitleVariantLayout(story);
   return normalizeTitleVariantLayout(
-    CgTitleVariant.StoryLocator,
+    TitleVariant.StoryLocator,
     value,
-    defaultTitleVariantLayouts()[CgTitleVariant.StoryLocator],
+    defaultTitleVariantLayouts()[TitleVariant.StoryLocator],
   );
 }
 
-function normalizeTitleSettings(raw: unknown): CgTitleSettings {
+function normalizeTitleSettings(raw: unknown): TitleSettings {
   const value = asRecord(raw);
   const items = normalizeTitleItems(value['items']);
   const known = new Set(items.map((item) => item.id));
@@ -1578,14 +1578,14 @@ function normalizeTitleSettings(raw: unknown): CgTitleSettings {
     live: normalizeTitleLive(value['live']),
     liveLayout: normalizeTitleLiveLayout(
       value['liveLayout'],
-      variants[CgTitleVariant.StoryLocator],
+      variants[TitleVariant.StoryLocator],
     ),
     styles: normalizeTitleStyles(value['styles']),
     variants,
   };
 }
 
-function normalizeTitlePayload(raw: unknown): CgLayerPayload {
+function normalizeTitlePayload(raw: unknown): LayerPayload {
   const value = asRecord(raw);
   const transitionRaw = asRecord(value['transition']);
   return {
@@ -1596,19 +1596,19 @@ function normalizeTitlePayload(raw: unknown): CgLayerPayload {
 }
 
 export function normalizeLayerPayload(
-  type: CgElementType,
+  type: ElementType,
   raw: unknown,
-): CgLayerPayload {
-  if (type === CgElementType.Subtitle) {
+): LayerPayload {
+  if (type === ElementType.Subtitle) {
     return normalizeSubtitlePayload(raw);
   }
-  if (type === CgElementType.Breaking) return normalizeNewsPayload(raw, 'breaking');
-  if (type === CgElementType.Ticker) return normalizeNewsPayload(raw, 'ticker');
-  if (type === CgElementType.Title) return normalizeTitlePayload(raw);
-  if (type === CgElementType.Finance) {
+  if (type === ElementType.Breaking) return normalizeNewsPayload(raw, 'breaking');
+  if (type === ElementType.Ticker) return normalizeNewsPayload(raw, 'ticker');
+  if (type === ElementType.Title) return normalizeTitlePayload(raw);
+  if (type === ElementType.Finance) {
     const value = asRecord(raw);
     const style = normalizeSubtitleStyle(value['style']);
-    style.preset = CgSubtitlePreset.Custom;
+    style.preset = SubtitlePreset.Custom;
     const transitionRaw = asRecord(value['transition']);
     return {
       ...emptyLogoPayload(),
@@ -1618,16 +1618,16 @@ export function normalizeLayerPayload(
       transition: { duration_ms: normalizeDurationMs(transitionRaw['duration_ms']) },
     };
   }
-  if (type === CgElementType.Clock || type === CgElementType.Weather) {
+  if (type === ElementType.Clock || type === ElementType.Weather) {
     const value = asRecord(raw);
     const style = normalizeSubtitleStyle(value['style']);
-    style.preset = CgSubtitlePreset.Custom;
-    const payload: CgLayerPayload = {
+    style.preset = SubtitlePreset.Custom;
+    const payload: LayerPayload = {
       ...emptyLogoPayload(),
       style,
       background: normalizeBackground(value['background']),
     };
-    if (type === CgElementType.Clock) {
+    if (type === ElementType.Clock) {
       payload.clock = normalizeClockSettings(value['clock']);
     } else {
       payload.weather = normalizeWeatherSettings(value['weather']);
@@ -1638,7 +1638,7 @@ export function normalizeLayerPayload(
 }
 
 export function clockFormatIsKnown(format: string): boolean {
-  return CG_CLOCK_FORMAT_OPTIONS.some((option) => option.value === format);
+  return CLOCK_FORMAT_OPTIONS.some((option) => option.value === format);
 }
 
 /** Offset string DatePipe accepts (`+0800`). Empty time zone = viewer local (no offset). */
@@ -1696,7 +1696,7 @@ export function wallClockToUtcMs(localValue: string, timeZone: string): number |
   return ms;
 }
 
-export function clockInstantMs(settings: CgClockSettings, nowMs: number): number {
+export function clockInstantMs(settings: ClockSettings, nowMs: number): number {
   if (
     settings.mode === 'custom' &&
     settings.customBaseMs != null &&
@@ -1715,7 +1715,7 @@ export function clockInstantMs(settings: CgClockSettings, nowMs: number): number
  * change nothing on air.
  */
 export function layerContentSignature(
-  layer: Pick<CgLayerDraft, 'element_type' | 'layout' | 'look' | 'payload'>,
+  layer: Pick<LayerDraft, 'element_type' | 'layout' | 'look' | 'payload'>,
 ): string {
   const payload: Record<string, unknown> = {
     ...normalizeLayerPayload(layer.element_type, layer.payload),
@@ -1792,7 +1792,7 @@ function stripTitleSignature(payload: Record<string, unknown>): void {
  * type size instead.
  */
 export function anchoredBoxCss(
-  layout: CgLayout,
+  layout: Layout,
   options: { scaleAsTransform: boolean; defaultWidth?: number },
 ): Record<string, string> {
   const len = (value: number): string => logoLength(value, layout.unit);
@@ -1851,7 +1851,7 @@ export function anchoredBoxCss(
 }
 
 /** Logo Place: shared 9-grid placement; Scale is a CSS transform. */
-export function logoLayoutToCss(layout: CgLayout): Record<string, string> {
+export function logoLayoutToCss(layout: Layout): Record<string, string> {
   return anchoredBoxCss(layout, { scaleAsTransform: true });
 }
 
@@ -1859,36 +1859,36 @@ export function logoLayoutToCss(layout: CgLayout): Record<string, string> {
  * Logo length. `px` is authored on the 1920×1080 Stage, which every monitor
  * renders at that size and scales as a whole, so it is used as is.
  */
-export function logoLength(value: number, unit: CgLayoutUnit): string {
-  return unit === CgLayoutUnit.Pixel ? `${value}px` : `${value}%`;
+export function logoLength(value: number, unit: LayoutUnit): string {
+  return unit === LayoutUnit.Pixel ? `${value}px` : `${value}%`;
 }
 
 /** Subtitle Scale is type size, not a CSS transform of the caption box. */
 export function subtitleLayoutToCss(
-  layout: CgLayout,
-  styleOrPreset: CgSubtitleStyle | CgSubtitlePreset = CgSubtitlePreset.News,
+  layout: Layout,
+  styleOrPreset: SubtitleStyle | SubtitlePreset = SubtitlePreset.News,
 ): Record<string, string> {
   const css = anchoredBoxCss(layout, { scaleAsTransform: false });
-  const style: CgSubtitleStyle =
+  const style: SubtitleStyle =
     typeof styleOrPreset === 'string'
       ? { preset: normalizeSubtitlePreset(styleOrPreset) }
       : normalizeSubtitleStyle(styleOrPreset);
-  const isShow = style.preset === CgSubtitlePreset.Show;
+  const isShow = style.preset === SubtitlePreset.Show;
 
   const baseFont =
     style.fontSize != null && style.fontSize > 0
       ? style.fontSize
       : isShow
-        ? CG_SUBTITLE_SHOW_FONT_VH
-        : CG_SUBTITLE_FONT_VH;
+        ? SUBTITLE_SHOW_FONT_VH
+        : SUBTITLE_FONT_VH;
   const scale = Number.isFinite(layout.scale) ? layout.scale : 1;
-  css['--cg-sub-font'] = String(baseFont * scale);
+  css['--ls-sub-font'] = String(baseFont * scale);
 
   // Anchor + X / Y give the Anchor point. Alignment says which part of the
   // shrink-to-fit caption box sits on that point horizontally: left edge,
   // centre or right edge. Vertical placement stays with Anchor. The box is not
   // clamped to the Stage, so it may overflow on purpose.
-  const anchor = layout.anchor || CgAnchor.BottomCenter;
+  const anchor = layout.anchor || Anchor.BottomCenter;
   const sideX = anchorSideX(anchor);
   const sideY = anchorSideY(anchor);
   const isTop = sideY === 'top';
@@ -1919,28 +1919,28 @@ export function subtitleLayoutToCss(
   const boxAlign = isTop ? 'flex-start' : isCenterY ? 'center' : 'flex-end';
   const originY = isTop ? 'top' : isCenterY ? 'center' : 'bottom';
 
-  css['--cg-sub-box-align'] = boxAlign;
-  css['--cg-sub-text-align'] = textAlign;
-  css['--cg-sub-transform-origin'] = `${textAlign} ${originY}`;
+  css['--ls-sub-box-align'] = boxAlign;
+  css['--ls-sub-text-align'] = textAlign;
+  css['--ls-sub-transform-origin'] = `${textAlign} ${originY}`;
 
   // The fading-out cue stays pinned to the same edge as the incoming one.
   const outShiftX = textAlign === 'center' ? '-50%' : '0';
-  css['--cg-sub-outgoing-left'] =
+  css['--ls-sub-outgoing-left'] =
     textAlign === 'left' ? '0' : textAlign === 'center' ? '50%' : 'auto';
-  css['--cg-sub-outgoing-right'] = textAlign === 'right' ? '0' : 'auto';
+  css['--ls-sub-outgoing-right'] = textAlign === 'right' ? '0' : 'auto';
   if (isTop) {
-    css['--cg-sub-outgoing-top'] = '0';
-    css['--cg-sub-outgoing-bottom'] = 'auto';
-    css['--cg-sub-outgoing-transform'] =
+    css['--ls-sub-outgoing-top'] = '0';
+    css['--ls-sub-outgoing-bottom'] = 'auto';
+    css['--ls-sub-outgoing-transform'] =
       outShiftX === '0' ? 'none' : `translateX(${outShiftX})`;
   } else if (isCenterY) {
-    css['--cg-sub-outgoing-top'] = '50%';
-    css['--cg-sub-outgoing-bottom'] = 'auto';
-    css['--cg-sub-outgoing-transform'] = `translate(${outShiftX}, -50%)`;
+    css['--ls-sub-outgoing-top'] = '50%';
+    css['--ls-sub-outgoing-bottom'] = 'auto';
+    css['--ls-sub-outgoing-transform'] = `translate(${outShiftX}, -50%)`;
   } else {
-    css['--cg-sub-outgoing-top'] = 'auto';
-    css['--cg-sub-outgoing-bottom'] = '0';
-    css['--cg-sub-outgoing-transform'] =
+    css['--ls-sub-outgoing-top'] = 'auto';
+    css['--ls-sub-outgoing-bottom'] = '0';
+    css['--ls-sub-outgoing-transform'] =
       outShiftX === '0' ? 'none' : `translateX(${outShiftX})`;
   }
 
@@ -1973,12 +1973,12 @@ export function subtitleLayoutToCss(
  * with the bug defaults (no News / Show preset).
  */
 export function textBoxLayoutToCss(
-  layout: CgLayout,
-  style: CgSubtitleStyle,
+  layout: Layout,
+  style: SubtitleStyle,
   options?: { clamp?: boolean },
 ): Record<string, string> {
   const css = anchoredBoxCss(layout, { scaleAsTransform: false });
-  const anchor = layout.anchor || CgAnchor.TopRight;
+  const anchor = layout.anchor || Anchor.TopRight;
   const sideX = anchorSideX(anchor);
   const sideY = anchorSideY(anchor);
   const textAlign = resolveSubtitleAlign(style, anchor);
@@ -2002,18 +2002,18 @@ export function textBoxLayoutToCss(
       ? 'none'
       : `translate(${shiftX}, ${shiftY})`;
   const isTop = sideY === 'top';
-  css['--cg-sub-box-align'] = isTop
+  css['--ls-sub-box-align'] = isTop
     ? 'flex-start'
     : sideY === 'center'
       ? 'center'
       : 'flex-end';
-  css['--cg-sub-text-align'] = textAlign;
+  css['--ls-sub-text-align'] = textAlign;
   const originY = isTop ? 'top' : sideY === 'center' ? 'center' : 'bottom';
-  css['--cg-sub-transform-origin'] = `${textAlign} ${originY}`;
+  css['--ls-sub-transform-origin'] = `${textAlign} ${originY}`;
   const baseFont =
-    style.fontSize != null && style.fontSize > 0 ? style.fontSize : CG_BUG_FONT_VH;
+    style.fontSize != null && style.fontSize > 0 ? style.fontSize : BUG_FONT_VH;
   const scale = Number.isFinite(layout.scale) ? layout.scale : 1;
-  css['--cg-sub-font'] = String(baseFont * scale);
+  css['--ls-sub-font'] = String(baseFont * scale);
   Object.assign(
     css,
     textPaintToCss({
@@ -2036,8 +2036,8 @@ export function textBoxLayoutToCss(
 
 /** Vertical squash (0–1) so `charCount` rows fit the fixed height. Type size stays put. */
 export function breakingFitScale(
-  layout: CgLayout,
-  style: CgSubtitleStyle,
+  layout: Layout,
+  style: SubtitleStyle,
   charCount: number,
 ): number {
   const chars = Math.max(1, charCount);
@@ -2046,14 +2046,14 @@ export function breakingFitScale(
   const height =
     layout.height != null && Number.isFinite(layout.height)
       ? layout.height
-      : CG_BREAKING_HEIGHT_DEFAULT;
+      : BREAKING_HEIGHT_DEFAULT;
   const boxCqh =
-    layout.unit === CgLayoutUnit.Pixel
-      ? (height / CG_STAGE_REFERENCE_WIDTH_PX) * 100 * (16 / 9)
+    layout.unit === LayoutUnit.Pixel
+      ? (height / STAGE_REFERENCE_WIDTH_PX) * 100 * (16 / 9)
       : height;
   const scale = Number.isFinite(layout.scale) ? layout.scale : 1;
   const font =
-    (style.fontSize != null && style.fontSize > 0 ? style.fontSize : CG_NEWS_FONT_VH) *
+    (style.fontSize != null && style.fontSize > 0 ? style.fontSize : NEWS_FONT_VH) *
     scale;
   const scaleY = style.scaleY != null && style.scaleY > 0 ? style.scaleY : 1;
   const natural = chars * lineHeight * font * scaleY;
@@ -2061,7 +2061,7 @@ export function breakingFitScale(
   return Math.min(1, boxCqh / natural);
 }
 
-function newsPaintCss(style: CgSubtitleStyle): Record<string, string> {
+function newsPaintCss(style: SubtitleStyle): Record<string, string> {
   return textPaintToCss({
     ...style,
     color: style.color || '#ffffff',
@@ -2080,18 +2080,18 @@ function newsPaintCss(style: CgSubtitleStyle): Record<string, string> {
 
 /** Fixed-height Breaking text box. Column width is one em at the Style size. */
 export function breakingWindowCss(
-  layout: CgLayout,
-  style: CgSubtitleStyle,
+  layout: Layout,
+  style: SubtitleStyle,
 ): Record<string, string> {
-  const height = layout.height ?? CG_BREAKING_HEIGHT_DEFAULT;
+  const height = layout.height ?? BREAKING_HEIGHT_DEFAULT;
   const css = anchoredBoxCss({ ...layout, height }, { scaleAsTransform: false });
   css['width'] = 'max-content';
   css['overflow'] = 'hidden';
   const scale = Number.isFinite(layout.scale) ? layout.scale : 1;
   const font =
-    (style.fontSize != null && style.fontSize > 0 ? style.fontSize : CG_NEWS_FONT_VH) *
+    (style.fontSize != null && style.fontSize > 0 ? style.fontSize : NEWS_FONT_VH) *
     scale;
-  css['--cg-brk-font'] = String(font);
+  css['--ls-brk-font'] = String(font);
   Object.assign(css, newsPaintCss(style));
   return css;
 }
@@ -2100,46 +2100,46 @@ export function breakingWindowCss(
  * Ticker text window in stage pixels from the top left.
  * An old percent + anchor layout is converted here so the picture stays put.
  */
-export function tickerLayoutPixels(layout: CgLayout): CgLayout {
+export function tickerLayoutPixels(layout: Layout): Layout {
   const scale = Number.isFinite(layout.scale) ? layout.scale : 1;
-  if (layout.unit === CgLayoutUnit.Pixel) {
+  if (layout.unit === LayoutUnit.Pixel) {
     return {
       ...layout,
       x: Number.isFinite(layout.x) ? layout.x : 0,
-      y: Number.isFinite(layout.y) ? layout.y : CG_TICKER_BOX_Y_DEFAULT,
-      unit: CgLayoutUnit.Pixel,
-      anchor: CgAnchor.TopLeft,
+      y: Number.isFinite(layout.y) ? layout.y : TICKER_BOX_Y_DEFAULT,
+      unit: LayoutUnit.Pixel,
+      anchor: Anchor.TopLeft,
       scale,
-      width: layout.width ?? CG_TICKER_BOX_WIDTH_DEFAULT,
-      height: layout.height ?? CG_TICKER_BOX_HEIGHT_DEFAULT,
+      width: layout.width ?? TICKER_BOX_WIDTH_DEFAULT,
+      height: layout.height ?? TICKER_BOX_HEIGHT_DEFAULT,
     };
   }
-  const width = ((layout.width ?? CG_TICKER_WIDTH_DEFAULT) / 100) * CG_STAGE_REFERENCE_WIDTH_PX;
+  const width = ((layout.width ?? TICKER_WIDTH_DEFAULT) / 100) * STAGE_REFERENCE_WIDTH_PX;
   const height =
-    ((layout.height ?? CG_TICKER_HEIGHT_DEFAULT) / 100) * CG_STAGE_REFERENCE_HEIGHT_PX;
+    ((layout.height ?? TICKER_HEIGHT_DEFAULT) / 100) * STAGE_REFERENCE_HEIGHT_PX;
   const xPct = Number.isFinite(layout.x) ? layout.x : 0;
   const yPct = Number.isFinite(layout.y) ? layout.y : 0;
-  const xPx = (xPct / 100) * CG_STAGE_REFERENCE_WIDTH_PX;
-  const yPx = (yPct / 100) * CG_STAGE_REFERENCE_HEIGHT_PX;
+  const xPx = (xPct / 100) * STAGE_REFERENCE_WIDTH_PX;
+  const yPx = (yPct / 100) * STAGE_REFERENCE_HEIGHT_PX;
   const sideX = anchorSideX(layout.anchor);
   const sideY = anchorSideY(layout.anchor);
   const left =
     sideX === 'right'
-      ? CG_STAGE_REFERENCE_WIDTH_PX - width - xPx
+      ? STAGE_REFERENCE_WIDTH_PX - width - xPx
       : sideX === 'center'
-        ? (CG_STAGE_REFERENCE_WIDTH_PX - width) / 2
+        ? (STAGE_REFERENCE_WIDTH_PX - width) / 2
         : xPx;
   const top =
     sideY === 'bottom'
-      ? CG_STAGE_REFERENCE_HEIGHT_PX - height - yPx
+      ? STAGE_REFERENCE_HEIGHT_PX - height - yPx
       : sideY === 'center'
-        ? (CG_STAGE_REFERENCE_HEIGHT_PX - height) / 2
+        ? (STAGE_REFERENCE_HEIGHT_PX - height) / 2
         : yPx;
   return {
     x: Math.round(left * 10) / 10,
     y: Math.round(top * 10) / 10,
-    unit: CgLayoutUnit.Pixel,
-    anchor: CgAnchor.TopLeft,
+    unit: LayoutUnit.Pixel,
+    anchor: Anchor.TopLeft,
     scale,
     width: Math.round(width * 10) / 10,
     height: Math.round(height * 10) / 10,
@@ -2148,19 +2148,19 @@ export function tickerLayoutPixels(layout: CgLayout): CgLayout {
 
 /** Ticker text window. Fade and gap are CSS variables on the same box. */
 export function tickerWindowCss(
-  layout: CgLayout,
-  style: CgSubtitleStyle,
-  ticker: CgTickerSettings,
+  layout: Layout,
+  style: SubtitleStyle,
+  ticker: TickerSettings,
 ): Record<string, string> {
   const box = tickerLayoutPixels(layout);
   const scale = box.scale;
   const base =
-    style.fontSize != null && style.fontSize > 0 ? style.fontSize : CG_NEWS_FONT_VH;
+    style.fontSize != null && style.fontSize > 0 ? style.fontSize : NEWS_FONT_VH;
   const upright = ticker.direction === 'vertical';
   // Up: the column is one cell wide. X is its left edge, not the centre of a full-width bar.
   const scaleX = style.scaleX != null && style.scaleX > 0 ? style.scaleX : 1;
   const columnPx =
-    ((base * scale * CG_STAGE_REFERENCE_HEIGHT_PX) / 100) * scaleX * 1.5;
+    ((base * scale * STAGE_REFERENCE_HEIGHT_PX) / 100) * scaleX * 1.5;
   const css: Record<string, string> = {
     position: 'absolute',
     left: `${box.x}px`,
@@ -2169,39 +2169,39 @@ export function tickerWindowCss(
     bottom: 'auto',
     width: upright
       ? `${columnPx}px`
-      : `${box.width ?? CG_TICKER_BOX_WIDTH_DEFAULT}px`,
-    height: `${box.height ?? CG_TICKER_BOX_HEIGHT_DEFAULT}px`,
+      : `${box.width ?? TICKER_BOX_WIDTH_DEFAULT}px`,
+    height: `${box.height ?? TICKER_BOX_HEIGHT_DEFAULT}px`,
     transform: 'none',
     overflow: 'hidden',
   };
-  css['--cg-sub-font'] = String(base * scale);
-  css['--cg-ticker-gap'] = String(ticker.gap);
-  css['--cg-ticker-fade-left'] = ticker.fadeLeft ? `${ticker.fadeWidth}%` : '0%';
-  css['--cg-ticker-fade-right'] = ticker.fadeRight ? `${ticker.fadeWidth}%` : '0%';
+  css['--ls-sub-font'] = String(base * scale);
+  css['--ls-ticker-gap'] = String(ticker.gap);
+  css['--ls-ticker-fade-left'] = ticker.fadeLeft ? `${ticker.fadeWidth}%` : '0%';
+  css['--ls-ticker-fade-right'] = ticker.fadeRight ? `${ticker.fadeWidth}%` : '0%';
   Object.assign(css, newsPaintCss(style));
   return css;
 }
 
 /** Text alignment inside the Subtitle box; falls back to Anchor's side. */
 export function resolveSubtitleAlign(
-  style: CgSubtitleStyle,
-  anchor: CgAnchor,
-): CgSubtitleAlign {
+  style: SubtitleStyle,
+  anchor: Anchor,
+): SubtitleAlign {
   return style.textAlign ?? anchorSideX(anchor);
 }
 
-export function cgOutputChannelName(token: string): string {
-  return `${CG_OVERLAY_CHANNEL_PREFIX}${token}`;
+export function outputChannelName(token: string): string {
+  return `${OVERLAY_CHANNEL_PREFIX}${token}`;
 }
 
-export function isOverlayTitleMessage(raw: unknown): raw is CgOverlayTitleMessage {
+export function isOverlayTitleMessage(raw: unknown): raw is OverlayTitleMessage {
   const value = asRecord(raw);
   const seq = value['seq'];
   const layerId = value['layerId'];
   const onAir = value['onAir'];
   const live = asRecord(value['live']);
   return (
-    value['kind'] === CG_OVERLAY_TITLE_KIND &&
+    value['kind'] === OVERLAY_TITLE_KIND &&
     typeof layerId === 'string' &&
     layerId.length > 0 &&
     typeof seq === 'number' &&
@@ -2215,14 +2215,14 @@ export function isOverlayTitleMessage(raw: unknown): raw is CgOverlayTitleMessag
   );
 }
 
-export function isOverlayCueMessage(raw: unknown): raw is CgOverlayCueMessage {
+export function isOverlayCueMessage(raw: unknown): raw is OverlayCueMessage {
   const value = asRecord(raw);
   const index = value['index'];
   const cursor = value['cursor'];
   const seq = value['seq'];
   const layerId = value['layerId'];
   return (
-    value['kind'] === CG_OVERLAY_CUE_KIND &&
+    value['kind'] === OVERLAY_CUE_KIND &&
     typeof layerId === 'string' &&
     layerId.length > 0 &&
     typeof seq === 'number' &&
@@ -2247,10 +2247,10 @@ export function primaryFontFamily(stack: string | undefined): string {
 export function isLatinFontStack(stack: string | undefined): boolean {
   const name = primaryFontFamily(stack).toLowerCase();
   if (!name) return false;
-  if (CG_LATIN_FONT_ALIASES.some((alias) => alias.toLowerCase() === name)) {
+  if (LATIN_FONT_ALIASES.some((alias) => alias.toLowerCase() === name)) {
     return true;
   }
-  return CG_SUBTITLE_FONT_OPTIONS.some(
+  return SUBTITLE_FONT_OPTIONS.some(
     (font) =>
       font.latin === true &&
       primaryFontFamily(font.value).toLowerCase() === name,
@@ -2258,53 +2258,53 @@ export function isLatinFontStack(stack: string | undefined): boolean {
 }
 
 /** CSS variables for fill, stroke, shadow, and Latin tracking. Layout stays separate. */
-export function textPaintToCss(paint: CgTextPaint): Record<string, string> {
+export function textPaintToCss(paint: TextPaint): Record<string, string> {
   const css: Record<string, string> = {};
 
   if (paint.fontFamily) {
-    css['--cg-sub-font-family'] = paint.fontFamily;
+    css['--ls-sub-font-family'] = paint.fontFamily;
   }
   if (paint.fontWeight != null) {
-    css['--cg-sub-font-weight'] = String(paint.fontWeight);
+    css['--ls-sub-font-weight'] = String(paint.fontWeight);
   }
   if (paint.italic) {
-    css['--cg-sub-font-style'] = 'italic';
+    css['--ls-sub-font-style'] = 'italic';
   }
   const decoration = textDecorationLine(paint);
   if (decoration) {
-    css['--cg-sub-decoration'] = decoration;
+    css['--ls-sub-decoration'] = decoration;
   }
   if (paint.color) {
-    css['--cg-sub-color'] = paint.color;
+    css['--ls-sub-color'] = paint.color;
   }
   if (paint.gradientTo) {
     const from = paint.color || '#ffffff';
     const angle =
       paint.gradientAngle != null && Number.isFinite(paint.gradientAngle)
         ? paint.gradientAngle
-        : CG_TEXT_GRADIENT_ANGLE;
-    css['--cg-sub-fill-image'] =
+        : TEXT_GRADIENT_ANGLE;
+    css['--ls-sub-fill-image'] =
       `linear-gradient(${angle}deg, ${from}, ${paint.gradientTo})`;
   }
-  css['--cg-sub-latin-track'] = isLatinFontStack(paint.fontFamily) ? '1' : '0.4';
+  css['--ls-sub-latin-track'] = isLatinFontStack(paint.fontFamily) ? '1' : '0.4';
 
   if (paint.letterSpacing != null) {
-    css['--cg-sub-letter-spacing'] = `${paint.letterSpacing}em`;
+    css['--ls-sub-letter-spacing'] = `${paint.letterSpacing}em`;
   }
   if (paint.lineHeight != null) {
-    css['--cg-sub-line-height'] = String(paint.lineHeight);
+    css['--ls-sub-line-height'] = String(paint.lineHeight);
   }
   if (paint.scaleX != null) {
-    css['--cg-sub-scale-x'] = String(paint.scaleX);
+    css['--ls-sub-scale-x'] = String(paint.scaleX);
   }
   if (paint.scaleY != null) {
-    css['--cg-sub-scale-y'] = String(paint.scaleY);
+    css['--ls-sub-scale-y'] = String(paint.scaleY);
   }
   if (paint.borderWidth != null) {
-    css['--cg-sub-stroke-width'] = `${paint.borderWidth}em`;
+    css['--ls-sub-stroke-width'] = `${paint.borderWidth}em`;
   }
   if (paint.borderColor) {
-    css['--cg-sub-stroke-color'] = paint.borderColor;
+    css['--ls-sub-stroke-color'] = paint.borderColor;
   }
 
   const shadowDist = paint.shadowDistance;
@@ -2320,16 +2320,16 @@ export function textPaintToCss(paint: CgTextPaint): Record<string, string> {
     const rad = (shadowAngle * Math.PI) / 180;
     const dx = Math.round(Math.cos(rad) * shadowDist * 10) / 10;
     const dy = Math.round(Math.sin(rad) * shadowDist * 10) / 10;
-    css['--cg-sub-filter'] =
+    css['--ls-sub-filter'] =
       `drop-shadow(${dx}px ${dy}px ${shadowRad}px ${shadowCol})`;
   } else if (shadowDist === 0) {
-    css['--cg-sub-filter'] = 'none';
+    css['--ls-sub-filter'] = 'none';
   }
 
   return css;
 }
 
-function textDecorationLine(paint: CgTextPaint): string {
+function textDecorationLine(paint: TextPaint): string {
   const lines: string[] = [];
   if (paint.underline) lines.push('underline');
   if (paint.strike) lines.push('line-through');
@@ -2337,7 +2337,7 @@ function textDecorationLine(paint: CgTextPaint): string {
 }
 
 /** One host serves the Panel and the overlay: /o/:token on the same origin. */
-export function buildCgOverlayUrl(token: string, location: Location): string {
+export function buildOverlayUrl(token: string, location: Location): string {
   return `${location.origin}/o/${token}`;
 }
 
@@ -2349,28 +2349,28 @@ export function isLocalDevHost(hostname: string): boolean {
   );
 }
 
-export function readPackageEditMode(packageId: string | null): CgPackageEditMode {
+export function readPackageEditMode(packageId: string | null): PackageEditMode {
   if (!packageId || typeof localStorage === 'undefined') {
-    return CG_DEFAULT_PACKAGE_EDIT_MODE;
+    return DEFAULT_PACKAGE_EDIT_MODE;
   }
   try {
-    const raw = localStorage.getItem(`${CG_EDIT_MODE_STORAGE_PREFIX}${packageId}`);
-    if (raw === CgPackageEditMode.Direct || raw === CgPackageEditMode.Studio) {
+    const raw = localStorage.getItem(`${EDIT_MODE_STORAGE_PREFIX}${packageId}`);
+    if (raw === PackageEditMode.Direct || raw === PackageEditMode.Studio) {
       return raw;
     }
   } catch {
     /* private mode / quota */
   }
-  return CG_DEFAULT_PACKAGE_EDIT_MODE;
+  return DEFAULT_PACKAGE_EDIT_MODE;
 }
 
 export function writePackageEditMode(
   packageId: string | null,
-  mode: CgPackageEditMode,
+  mode: PackageEditMode,
 ): void {
   if (!packageId || typeof localStorage === 'undefined') return;
   try {
-    localStorage.setItem(`${CG_EDIT_MODE_STORAGE_PREFIX}${packageId}`, mode);
+    localStorage.setItem(`${EDIT_MODE_STORAGE_PREFIX}${packageId}`, mode);
   } catch {
     /* private mode / quota */
   }
@@ -2389,21 +2389,21 @@ export function isLocalFilesystemPath(value: string): boolean {
   );
 }
 
-export function layerSummary(layers: Pick<CgLayer, 'element_type'>[]): string {
+export function layerSummary(layers: Pick<Layer, 'element_type'>[]): string {
   if (layers.length === 0) return 'No layers';
   const labels = layers.map((layer) => elementLabel(layer.element_type));
   return labels.join(' · ');
 }
 
 export function packageHasUnsavedIdentity(
-  pkg: Pick<Partial<CgPackage>, 'name'>,
+  pkg: Pick<Partial<Package>, 'name'>,
 ): boolean {
   return !pkg.name?.trim();
 }
 
-function parseElementType(raw: unknown): CgElementType | null {
-  return Object.values(CgElementType).includes(raw as CgElementType)
-    ? (raw as CgElementType)
+function parseElementType(raw: unknown): ElementType | null {
+  return Object.values(ElementType).includes(raw as ElementType)
+    ? (raw as ElementType)
     : null;
 }
 
@@ -2414,41 +2414,34 @@ function asRecord(raw: unknown): Record<string, unknown> {
   return {};
 }
 
-export function setCgDesktopViewport(doc: Document, lock: boolean): void {
+export function setDesktopViewport(doc: Document, lock: boolean): void {
   const metas = doc.getElementsByTagName('meta');
   for (let i = 0; i < metas.length; i++) {
     const meta = metas.item(i);
     if (meta?.getAttribute('name') === 'viewport') {
       meta.setAttribute(
         'content',
-        lock ? CG_DESKTOP_VIEWPORT : CG_PAGE_VIEWPORT,
+        lock ? DESKTOP_VIEWPORT : PAGE_VIEWPORT,
       );
       return;
     }
   }
 }
 
-/** Jaxfr CG admin (`/cg`, `/cg/list`, Panel, Layer desk). Not overlay `/cg-live`. */
-export function isCgAdminPath(path: string): boolean {
-  return path === '/cg' || path.startsWith('/cg/');
+/** Admin routes (`/panel`, Panel, Layer desk). Not the overlay `/o/:token`. */
+export function isAdminPath(path: string): boolean {
+  return path === '/panel' || path.startsWith('/panel/');
 }
 
-/** Panel / Layer desk only — list keeps the normal AppToolbar. */
-export function isCgPanelPath(path: string): boolean {
-  return (
-    path === '/cg/new' ||
-    path.startsWith('/cg/new/') ||
-    path.startsWith('/cg/edit/')
-  );
+/** Panel / Layer desk only. The package list keeps the normal chrome. */
+export function isPanelPath(path: string): boolean {
+  return path.startsWith('/panel/');
 }
 
-export function isSameCgPackageUrl(fromUrl: string, toUrl: string): boolean {
+export function isSamePackageUrl(fromUrl: string, toUrl: string): boolean {
   const path = (url: string) => url.split('?')[0].replace(/\/+$/, '') || '/';
-  const from = path(fromUrl);
-  const to = path(toUrl);
-  if (from.startsWith('/cg/new') && to.startsWith('/cg/new')) return true;
-  const fromId = from.match(/^\/cg\/edit\/([^/]+)/)?.[1];
-  const toId = to.match(/^\/cg\/edit\/([^/]+)/)?.[1];
+  const fromId = path(fromUrl).match(/^\/panel\/([^/]+)/)?.[1];
+  const toId = path(toUrl).match(/^\/panel\/([^/]+)/)?.[1];
   return !!fromId && fromId === toId;
 }
 
@@ -2467,18 +2460,18 @@ function toOptionalNumber(raw: unknown): number | null {
   return Number.isFinite(value) ? value : null;
 }
 
-function asTextWeight(raw: unknown): CgTextWeight | null {
+function asTextWeight(raw: unknown): TextWeight | null {
   const value = toOptionalNumber(raw);
   if (
-    value === CG_TEXT_WEIGHT_REGULAR ||
-    value === CG_TEXT_WEIGHT_MEDIUM ||
-    value === CG_TEXT_WEIGHT_BOLD
+    value === TEXT_WEIGHT_REGULAR ||
+    value === TEXT_WEIGHT_MEDIUM ||
+    value === TEXT_WEIGHT_BOLD
   ) {
     return value;
   }
   return null;
 }
 
-function isAnchor(raw: unknown): raw is CgAnchor {
-  return Object.values(CgAnchor).includes(raw as CgAnchor);
+function isAnchor(raw: unknown): raw is Anchor {
+  return Object.values(Anchor).includes(raw as Anchor);
 }

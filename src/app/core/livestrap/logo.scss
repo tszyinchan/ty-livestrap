@@ -1,0 +1,33 @@
+:host {
+  display: contents;
+}
+
+.logo-box {
+  pointer-events: none;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &.natural img {
+    width: auto;
+  }
+
+  &.off {
+    opacity: 0;
+  }
+
+  /* Desk placement guide — yellow rim, red outer shadow, square. Screen px,
+     not Stage px, so it stays visible on a scaled-down monitor. */
+  &.outline {
+    outline: calc(3px / var(--ls-stage-scale, 1)) solid #ffe600;
+    outline-offset: 0;
+    border-radius: 0;
+    box-shadow: 0 0 0 calc(3px / var(--ls-stage-scale, 1)) #ff1a1a;
+  }
+}

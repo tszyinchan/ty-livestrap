@@ -8,11 +8,11 @@
  * `，` `。` `、` stay themselves so `vert` can sit them in the top-right of the cell.
  */
 
-export type CgNewsGlyphMode = 'upright' | 'rotate' | 'corner';
+export type NewsGlyphMode = 'upright' | 'rotate' | 'corner';
 
-export interface CgNewsGlyph {
+export interface NewsGlyph {
   text: string;
-  mode: CgNewsGlyphMode;
+  mode: NewsGlyphMode;
 }
 
 const HALF_TO_FULL: Record<string, string> = {
@@ -116,11 +116,11 @@ function latinWordMask(chars: readonly string[]): boolean[] {
   return mask;
 }
 
-export function cgNewsHorizontalText(text: string): string {
+export function newsHorizontalText(text: string): string {
   return expandAsciiMarks(text);
 }
 
-export function cgNewsVerticalGlyphs(text: string): CgNewsGlyph[] {
+export function newsVerticalGlyphs(text: string): NewsGlyph[] {
   const chars = [...expandAsciiMarks(text)];
   const mapped: string[] = [];
   for (let index = 0; index < chars.length; index += 1) {

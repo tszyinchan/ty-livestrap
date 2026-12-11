@@ -1,0 +1,138 @@
+:host {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ticker-window {
+  box-sizing: border-box;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--ls-ticker-fade-left, 0%),
+    #000 calc(100% - var(--ls-ticker-fade-right, 0%)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--ls-ticker-fade-left, 0%),
+    #000 calc(100% - var(--ls-ticker-fade-right, 0%)),
+    transparent 100%
+  );
+}
+
+.ticker-window.up {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--ls-ticker-fade-left, 0%),
+    #000 calc(100% - var(--ls-ticker-fade-right, 0%)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--ls-ticker-fade-left, 0%),
+    #000 calc(100% - var(--ls-ticker-fade-right, 0%)),
+    transparent 100%
+  );
+}
+
+.ticker-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* One hidden copy per playable line: widths for the shared belt layout. */
+.ticker-item.up {
+  height: auto;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.ticker-item.ticker-measure {
+  visibility: hidden;
+  will-change: auto;
+}
+
+.ticker-text {
+  position: relative;
+  /* Size lives here, not on the positioned item, so the em gap follows it. */
+  font-size: calc(var(--ls-sub-font, 3.2) * var(--ls-uh, 10.8px));
+  padding-right: calc(var(--ls-ticker-gap, 4) * 1em);
+  color: var(--ls-sub-color, #fff);
+  font-family: var(
+    --ls-sub-font-family,
+    '華康中黑體',
+    'Microsoft JhengHei',
+    'Segoe UI',
+    sans-serif
+  );
+  font-weight: var(--ls-sub-font-weight, 700);
+  font-style: var(--ls-sub-font-style, normal);
+  letter-spacing: var(--ls-sub-letter-spacing, 0.04em);
+  line-height: var(--ls-sub-line-height, 1);
+  filter: var(--ls-sub-filter, none);
+  transform: scale(var(--ls-sub-scale-x, 1), var(--ls-sub-scale-y, 1));
+  transform-origin: left center;
+  white-space: nowrap;
+}
+
+.ticker-text.upright {
+  width: 1em;
+  padding-right: 0;
+  padding-bottom: calc(var(--ls-ticker-gap, 4) * 1em);
+  line-height: 1;
+  letter-spacing: 0;
+  margin-left: 0.15em;
+  transform-origin: left top;
+}
+
+.ticker-text.upright .ticker-paint {
+  display: block;
+  width: 1em;
+}
+
+.ticker-paint {
+  white-space: nowrap;
+}
+
+.ticker-stroke {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ls-sub-stroke-color, #000);
+  -webkit-text-stroke: var(--ls-sub-stroke-width, 0.08em) var(--ls-sub-stroke-color, #000);
+}
+
+.ticker-fill {
+  position: relative;
+  color: var(--ls-sub-color, #fff);
+  text-decoration-line: var(--ls-sub-decoration, none);
+  text-decoration-thickness: 0.08em;
+  background-image: var(--ls-sub-fill-image, none);
+  background-repeat: no-repeat;
+}
+
+.ticker-fill.is-gradient {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ticker-text .latin {
+  letter-spacing: calc(
+    var(--ls-sub-letter-spacing, 0.04em) * var(--ls-sub-latin-track, 0.4)
+  );
+}
