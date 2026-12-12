@@ -1,0 +1,61 @@
+.page {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  margin: 8vh auto 0;
+}
+
+.lead {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.status {
+  margin: 0 0 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.block {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--aero-border);
+
+  &:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+    justify-items: stretch;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+  }
+}
+
+.hint {
+  margin: 0 0 8px;
+  color: var(--aero-text-muted);
+  line-height: 1.45;
+}
+
+.invite {
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+  justify-items: start;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}

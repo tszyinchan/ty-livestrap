@@ -1,0 +1,75 @@
+<div class="options">
+  <div class="providers">
+    <button appBtn type="button" [disabled]="auth.busy()" (click)="signInWith(AuthProvider.GitHub)">
+      Continue with GitHub
+    </button>
+    <button appBtn type="button" [disabled]="auth.busy()" (click)="signInWith(AuthProvider.Google)">
+      Continue with Google
+    </button>
+    @if (emailEnabled) {
+      <button
+        appBtn
+        type="button"
+        [disabled]="auth.busy()"
+        [attr.aria-expanded]="emailOpen()"
+        (click)="emailOpen.set(!emailOpen())"
+      >
+        Email me a code
+      </button>
+    }
+  </div>
+
+  @if (emailEnabled && emailOpen()) {
+    <form class="email" (ngSubmit)="codeSent() ? verifyCode() : sendCode()">
+      @if (!codeSent()) {
+        <label class="field">
+          <span>Email address</span>
+          <input
+            appInput
+            type="email"
+            name="email"
+            autocomplete="email"
+            required
+            [(ngModel)]="email"
+            [invalid]="emailInvalid()"
+          />
+          @if (emailInvalid()) {
+            <span class="error">Enter a real email address, for example name@example.com.</span>
+          }
+        </label>
+        <button appBtn variant="primary" type="submit" [disabled]="auth.busy() || !email().trim()" [loading]="auth.busy()">
+          Send code
+        </button>
+      } @else {
+        <p class="hint">We sent a 6-digit code to {{ email() }}.</p>
+        <label class="field">
+          <span>Code</span>
+          <input
+            appInput
+            name="code"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            required
+            [(ngModel)]="code"
+          />
+        </label>
+        <div class="row">
+          <button appBtn variant="primary" type="submit" [disabled]="auth.busy() || code().trim().length < 6" [loading]="auth.busy()">
+            Verify
+          </button>
+          <button appBtn type="button" [disabled]="auth.busy()" (click)="restartEmail()">
+            Use another email
+          </button>
+        </div>
+      }
+    </form>
+  }
+
+  @if (offerExistingAccount()) {
+    <label class="existing">
+      <input type="checkbox" [checked]="existingAccount()" (change)="existingAccount.set(!existingAccount())" />
+      <span>I already have a LiveStrap account (leave this guest session)</span>
+    </label>
+  }
+</div>

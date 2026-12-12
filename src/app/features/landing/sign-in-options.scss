@@ -1,0 +1,46 @@
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.providers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.email {
+  display: grid;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: var(--aero-font-size-sm);
+  color: var(--aero-text-muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.error {
+  color: var(--aero-danger);
+}
+
+.hint {
+  margin: 0;
+  color: var(--aero-text-muted);
+}
+
+.existing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--aero-font-size-sm);
+  color: var(--aero-text-muted);
+}

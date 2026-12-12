@@ -1,0 +1,87 @@
+<div class="page">
+  <app-window title="LiveStrap">
+    <p class="lead">
+      Broadcast-style lower thirds, subtitles and tickers for OBS. Build a package in the Panel, add
+      its link to OBS as a Browser Source, and cue it live.
+    </p>
+
+    @if (!auth.ready()) {
+      <app-spinner />
+    } @else if (auth.isSignedIn()) {
+      <p class="status">
+        @if (auth.isGuest()) {
+          You are using a <strong>guest session</strong> with limits.
+        } @else if (auth.hasAccess()) {
+          Signed in as <strong>{{ auth.email() ?? 'a registered user' }}</strong>. All elements are
+          unlocked.
+        } @else {
+          Signed in as <strong>{{ auth.email() ?? 'a registered user' }}</strong>. The same limits as
+          a guest apply until you enter an invite code.
+        }
+      </p>
+      <div class="actions">
+        <a appBtn variant="primary" routerLink="/panel">Open Panel</a>
+        <button appBtn type="button" (click)="signOut()">Sign out</button>
+      </div>
+    }
+  </app-window>
+
+  @if (auth.ready()) {
+    @if (!auth.isSignedIn()) {
+      <app-window title="Get started">
+        <div class="block">
+          <h3>Try it as a guest</h3>
+          <p class="hint">No account. A few basic elements, small limits.</p>
+          <button
+            appBtn
+            variant="primary"
+            type="button"
+            [disabled]="auth.busy()"
+            [loading]="auth.busy()"
+            (click)="startAsGuest()"
+          >
+            Try as guest
+          </button>
+        </div>
+        <div class="block">
+          <h3>Register</h3>
+          <p class="hint">Sign in to keep your work and unlock everything with an invite code.</p>
+          <app-sign-in-options />
+        </div>
+      </app-window>
+    } @else if (auth.isGuest()) {
+      <app-window title="Register">
+        <p class="hint">
+          Link an account to keep what you built. Your guest work moves to the new account. You will
+          need an invite code to unlock every element.
+        </p>
+        <app-sign-in-options [offerExistingAccount]="true" />
+      </app-window>
+    } @else if (!auth.hasAccess()) {
+      <app-window title="Invite code">
+        <form class="invite" (ngSubmit)="redeem()">
+          <label class="field">
+            <span>Enter your invite code to unlock every element.</span>
+            <input
+              appInput
+              name="inviteCode"
+              autocomplete="off"
+              spellcheck="false"
+              required
+              [(ngModel)]="inviteCode"
+            />
+          </label>
+          <button
+            appBtn
+            variant="primary"
+            type="submit"
+            [disabled]="auth.busy() || !inviteCode().trim()"
+            [loading]="auth.busy()"
+          >
+            Unlock
+          </button>
+        </form>
+      </app-window>
+    }
+  }
+</div>

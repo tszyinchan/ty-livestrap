@@ -1,4 +1,15 @@
-import { Routes } from '@angular/router';
+import { EnvironmentInjector, inject, runInInjectionContext } from '@angular/core';
+import { CanActivateFn, Routes } from '@angular/router';
+
+/**
+ * Loads the guard (and Supabase with it) only when a guarded route is visited,
+ * so the initial bundle stays small.
+ */
+const lazyAuthGuard: CanActivateFn = async () => {
+  const injector = inject(EnvironmentInjector);
+  const { authGuard } = await import('./core/auth/auth.guard');
+  return runInInjectionContext(injector, () => authGuard());
+};
 
 /**
  * Route map (see docs/PROJECT-PLAN.md section 7).
@@ -18,6 +29,8 @@ export const routes: Routes = [
       },
       {
         path: 'panel',
+        // Guests and registered users. Visitors without a session go to the landing page.
+        canActivate: [lazyAuthGuard],
         children: [
           {
             path: '',

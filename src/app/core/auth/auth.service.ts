@@ -101,13 +101,20 @@ export class AuthService {
 
   /**
    * Redirects to the provider. A guest keeps the same account and data
-   * (`linkIdentity`); anyone else just signs in.
+   * (`linkIdentity`); anyone else just signs in. `replaceGuest` signs the
+   * guest out first, for people who already have an account: the guest
+   * data stays behind.
    */
-  async signInWithProvider(provider: AuthProvider): Promise<boolean> {
+  async signInWithProvider(provider: AuthProvider, replaceGuest = false): Promise<boolean> {
     this.busy.set(true);
     try {
+      const link = this.isGuest() && !replaceGuest;
+      if (replaceGuest) {
+        const { error: signOutError } = await this.supabase.auth.signOut();
+        if (signOutError) throw signOutError;
+      }
       const options = { redirectTo: `${this.document.location.origin}/` };
-      const { error } = this.isGuest()
+      const { error } = link
         ? await this.supabase.auth.linkIdentity({ provider, options })
         : await this.supabase.auth.signInWithOAuth({ provider, options });
       if (error) throw error;
@@ -121,9 +128,13 @@ export class AuthService {
   }
 
   /** Sends a 6-digit code. A guest attaches the email to the same account. */
-  async sendEmailCode(email: string): Promise<boolean> {
+  async sendEmailCode(email: string, replaceGuest = false): Promise<boolean> {
     this.busy.set(true);
     try {
+      if (replaceGuest) {
+        const { error: signOutError } = await this.supabase.auth.signOut();
+        if (signOutError) throw signOutError;
+      }
       const { error } = this.isGuest()
         ? await this.supabase.auth.updateUser({ email })
         : await this.supabase.auth.signInWithOtp({

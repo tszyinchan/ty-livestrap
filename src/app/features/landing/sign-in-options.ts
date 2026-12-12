@@ -1,0 +1,80 @@
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AuthProvider } from '../../core/auth/auth.model';
+import { AuthService } from '../../core/auth/auth.service';
+import { environment } from '../../../environments/environment';
+import { Button } from '../../ui/button/button';
+import { ConfirmService } from '../../ui/confirm-dialog/confirm.service';
+import { TextInput } from '../../ui/input/input';
+
+/**
+ * GitHub, Google and (when enabled) email-code sign-in.
+ * A guest keeps the same account and data; "I already have an account" signs
+ * the guest out first.
+ */
+@Component({
+  selector: 'app-sign-in-options',
+  imports: [FormsModule, Button, TextInput],
+  templateUrl: './sign-in-options.html',
+  styleUrl: './sign-in-options.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SignInOptions {
+  protected readonly auth = inject(AuthService);
+  private readonly confirmService = inject(ConfirmService);
+
+  /** Show the "I already have an account" link (guests only). */
+  readonly offerExistingAccount = input(false);
+
+  protected readonly AuthProvider = AuthProvider;
+  protected readonly emailEnabled = environment.emailSignIn === true;
+
+  protected readonly email = signal('');
+  protected readonly emailInvalid = signal(false);
+  protected readonly code = signal('');
+  protected readonly emailOpen = signal(false);
+  protected readonly codeSent = signal(false);
+  /** Next provider click replaces the guest (existing account). */
+  protected readonly existingAccount = signal(false);
+
+  /** True when the visitor may continue. Asks first if this leaves a guest session. */
+  private async confirmLeavingGuest(): Promise<boolean> {
+    if (!this.existingAccount()) return true;
+    return this.confirmService.confirm({
+      title: 'Switch to your account',
+      message:
+        'You will leave this guest session. Anything you made as a guest stays with the guest and will not move to your account.',
+      confirmLabel: 'Continue',
+    });
+  }
+
+  protected async signInWith(provider: AuthProvider): Promise<void> {
+    if (!(await this.confirmLeavingGuest())) return;
+    await this.auth.signInWithProvider(provider, this.existingAccount());
+  }
+
+  protected async sendCode(): Promise<void> {
+    const email = this.email().trim();
+    // Supabase rejects domains whose final part is shorter than 2 letters.
+    this.emailInvalid.set(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+    if (this.emailInvalid()) return;
+    if (!(await this.confirmLeavingGuest())) return;
+    if (await this.auth.sendEmailCode(email, this.existingAccount())) {
+      this.codeSent.set(true);
+    }
+  }
+
+  protected async verifyCode(): Promise<void> {
+    const ok = await this.auth.verifyEmailCode(this.email().trim(), this.code());
+    if (ok) {
+      this.code.set('');
+      this.codeSent.set(false);
+      this.emailOpen.set(false);
+    }
+  }
+
+  protected restartEmail(): void {
+    this.codeSent.set(false);
+    this.code.set('');
+  }
+}

@@ -10,5 +10,6 @@ import { Environment } from './environment.model';
  */
 export const environment: Environment = {
   supabaseUrl: 'http://127.0.0.1:54321',
-  supabaseKey: 'LOCAL_PUBLISHABLE_KEY_PLACEHOLDER',
+  supabaseKey: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH',
+  emailSignIn: true,
 };

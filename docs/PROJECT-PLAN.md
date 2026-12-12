@@ -77,7 +77,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - [x] Phase 1: skeleton (Angular 22, ESLint, .gitignore, supabase init, English .cursor/rules, LICENSE, NOTICE, README draft, this plan)
 - [x] Phase 2: backend baseline (core_* and livestrap_* migrations, RLS, RPCs, guest limits, redeem_invite_code, bucket), tested locally
 - [x] Phase 3: Aero design tokens + kitchen-sink page + UI primitives
-- [ ] Phase 4: port CG code to English, restructure routes (in progress: 4a domain, 4b services and auth, 4c renderers and overlay done; see section 15)
+- [ ] Phase 4: port CG code to English, restructure routes (in progress: 4a domain, 4b services and auth, 4c renderers and overlay, 4d landing and sign-in done; see section 15)
 - [ ] Phase 5: parity check (adapt cg.regression.md) including a real OBS Browser Source test
 - [ ] Phase 6: public readiness (limits, cleanup, Turnstile, demo content, Finance decision, fonts, landing page, deploy to Cloudflare, keepalive)
 - [ ] Phase 7: portfolio integration (English README, GIF/video, architecture notes)
@@ -135,3 +135,7 @@ Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, 
 - Known leftovers, not refactored (Phase 8): `NgZone.run` calls inside `LivestrapService` (harmless in a zoneless app), 2300-line `livestrap.util.ts`.
 - Renderers: the 15 element components (Stage, Program, OutputFrame, MixPreview, LayerView, Logo, Clock, Subtitle, TextBox, Title, Breaking, Ticker, Weather, Finance, NewsGlyphs) are ported flat into `core/livestrap/`. `CgTitle` is `TitleElement` (avoids Angular's `Title` service). `ChangeDetectionStrategy.OnPush` was added to each (they already use signal inputs and signal state); `standalone: true` dropped (default).
 - Overlay (`features/overlay`): ported as is. It adds a class to `<html>` so its SCSS can make page and body transparent (documented DOM exception in the file). Verified in the build output: the overlay chunk contains no Aero CSS and the global stylesheet is empty. The old `mode-light/mode-dark` selector is replaced by a plain `color-scheme: light` on the overlay root (LiveStrap has one theme).
+- Landing (`features/landing`): states are signed out (Try as guest, or register), guest (link GitHub / Google / email code; a checkbox switches to an existing account and signs the guest out after a confirm), registered without product (invite code form), registered with product. Registered users without the product have the same database limits as guests, so the page says so. `authGuard` on `/panel` lets any session through and sends visitors without one to `/`; it is loaded lazily so Supabase stays out of the initial bundle.
+- Local email templates (`supabase/templates/`, confirmation, magic link, email change) print the 6-digit code (`{{ .Token }}`) and keep the confirm link. The hosted project does not send email yet.
+- Local email templates (`supabase/templates/`, confirmation, magic link, email change) print the 6-digit code and keep the confirm link. The hosted project does not send email yet.
+- `environment.emailSignIn` (optional, true only in the local file) shows the email-code option. Hosted builds omit it until SMTP exists (Phase 6).
