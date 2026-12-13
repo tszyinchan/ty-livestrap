@@ -27,6 +27,10 @@ const ICON_PATHS: Record<IconName, readonly string[]> = {
     'M7 18.5h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18.5z',
     'M9.5 14l2 2 3.5-4',
   ],
+  copy: ['M8 8h11v13H8z', 'M5 16V3h11'],
+  clipboard: ['M8 5h8v3H8z', 'M8 6H6v15h12V6h-2'],
+  'chevron-up': ['M6 15l6-6 6 6'],
+  pencil: ['M4 20l4.5-1L19 8.5 15.5 5 5 15.5z', 'M13.5 7l3.5 3.5'],
 };
 
 @Component({

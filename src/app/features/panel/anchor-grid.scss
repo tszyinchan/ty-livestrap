@@ -1,0 +1,41 @@
+:host {
+  display: inline-block;
+}
+
+.ls-anchor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 28px);
+  grid-auto-rows: 28px;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--aero-border-strong);
+  border-radius: 6px;
+  background: var(--aero-surface-raised);
+  box-shadow: var(--aero-shadow-pop);
+}
+
+.ls-anchor-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--aero-text-muted);
+  cursor: pointer;
+
+
+  &:hover:not(.on) {
+    color: var(--aero-text);
+  }
+
+  &.on {
+    background: var(--aero-accent);
+    box-shadow: none;
+    color: var(--aero-text-on-accent);
+  }
+}

@@ -1,0 +1,646 @@
+<div class="vb-tabs vb-big" role="tablist" aria-label="Title desk">
+  @for (option of bigTabs; track option.value) {
+    <button
+      type="button"
+      class="vb-tab"
+      role="tab"
+      [class.active]="tab() === option.value"
+      [attr.aria-selected]="tab() === option.value"
+      (click)="setTab(option.value)"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>
+
+<div class="vb-panel vb-big-panel" role="tabpanel">
+  @switch (tab()) {
+    @case ('content') {
+      <div class="ls-content" [class.monitor-collapsed]="monitorCollapsed()">
+        <div class="ls-content-left">
+          <div class="ls-monitor-slot">
+            <ng-content select="[titleMonitor]" />
+          </div>
+          <button appBtn
+            type="button"
+             class="ls-monitor-toggle"
+           
+            (click)="toggleMonitor()"
+          >
+            {{ monitorCollapsed() ? 'Show monitor' : 'Hide monitor' }}
+          </button>
+
+          <section class="ls-sec ls-live">
+            <div class="ls-sec-head">
+              <h3 class="ls-block-title">Live bar — type straight to air</h3>
+              <span class="ls-onair-switch">
+                <span class="ls-outline-label">On air</span>
+                <button
+                  type="button"
+                  class="ls-switch"
+                  [class.on]="title().live.on"
+                  role="switch"
+                  [attr.aria-checked]="title().live.on"
+                  aria-label="Live bar on"
+                  (click)="toggleLive()"
+                >
+                  <span class="ls-switch-thumb"></span>
+                </button>
+              </span>
+            </div>
+            <p class="ls-hint">
+              On sends the Live text to air. Push updates the text only, without Take.<br />
+              The title on the right is the text currently on air. Clear blanks that field immediately.<br />
+              The field suggests this layer’s recent Push text. Choosing one still needs Push.<br />
+              Turning Live on takes Story + locator queue items off air.<br />
+              Live placement is under Item style → Live.
+            </p>
+            <label class="ls-field">
+              <span class="ls-live-label">
+                <span class="ls-live-name">Headline (Primary)</span>
+                <span class="ls-live-air" [class.empty]="!title().live.a.trim()" [title]="title().live.a">
+                  {{ title().live.a.trim() || '—' }}
+                </span>
+              </span>
+              <div class="ls-inline">
+                <input
+                  type="text"
+                  [(ngModel)]="liveA"
+                  [attr.list]="liveHistoryListId('a')"
+                  autocomplete="off"
+                  aria-label="Live headline"
+                  (keydown.enter)="pushLive('a', $event)"
+                />
+                <datalist [id]="liveHistoryListId('a')">
+                  @for (line of liveHistoryA(); track line) {
+                    <option [value]="line"></option>
+                  }
+                </datalist>
+                <button appBtn
+                 
+                  type="button"
+                  
+                  (click)="clearLive('a')"
+                >
+                  Clear
+                </button>
+                <button appBtn type="button"  (click)="pushLive('a')">
+                  Push
+                </button>
+              </div>
+            </label>
+            <label class="ls-field">
+              <span class="ls-live-label">
+                <span class="ls-live-name">Subhead (Secondary)</span>
+                <span class="ls-live-air" [class.empty]="!title().live.b.trim()" [title]="title().live.b">
+                  {{ title().live.b.trim() || '—' }}
+                </span>
+              </span>
+              <div class="ls-inline">
+                <input
+                  type="text"
+                  [(ngModel)]="liveB"
+                  [attr.list]="liveHistoryListId('b')"
+                  autocomplete="off"
+                  aria-label="Live subhead"
+                  (keydown.enter)="pushLive('b', $event)"
+                />
+                <datalist [id]="liveHistoryListId('b')">
+                  @for (line of liveHistoryB(); track line) {
+                    <option [value]="line"></option>
+                  }
+                </datalist>
+                <button appBtn
+                 
+                  type="button"
+                  
+                  (click)="clearLive('b')"
+                >
+                  Clear
+                </button>
+                <button appBtn type="button"  (click)="pushLive('b')">
+                  Push
+                </button>
+              </div>
+            </label>
+            <label class="ls-field">
+              <span class="ls-live-label">
+                <span class="ls-live-name">Locator (Secondary)</span>
+                <span
+                  class="ls-live-air"
+                  [class.empty]="!title().live.source.trim()"
+                  [title]="title().live.source"
+                >
+                  {{ title().live.source.trim() || '—' }}
+                </span>
+              </span>
+              <div class="ls-inline">
+                <input
+                  type="text"
+                  [(ngModel)]="liveSource"
+                  [attr.list]="liveHistoryListId('source')"
+                  autocomplete="off"
+                  aria-label="Live locator"
+                  (keydown.enter)="pushLive('source', $event)"
+                />
+                <datalist [id]="liveHistoryListId('source')">
+                  @for (line of liveHistorySource(); track line) {
+                    <option [value]="line"></option>
+                  }
+                </datalist>
+                <button appBtn
+                 
+                  type="button"
+                  
+                  (click)="clearLive('source')"
+                >
+                  Clear
+                </button>
+                <button appBtn
+                 
+                  type="button"
+                  
+                  (click)="pushLive('source')"
+                >
+                  Push
+                </button>
+              </div>
+            </label>
+          </section>
+        </div>
+
+        <div class="ls-content-right">
+          <section class="ls-sec">
+            <div class="ls-sec-head">
+              <h3 class="ls-block-title">Queue — prepared items</h3>
+              <span class="ls-hint">The switch takes a line to air. Two lines of the same template stack in one place.</span>
+            </div>
+            <div
+              class="ls-title-list"
+              cdkDropList
+              cdkDropListLockAxis="y"
+              (cdkDropListDropped)="onDrop($event)"
+              role="list"
+              aria-label="Title queue"
+            >
+              @for (item of title().items; track item.id) {
+                <div
+                  class="ls-title-row"
+                  cdkDrag
+                  role="listitem"
+                  [class.on]="isOn(item)"
+                  [class.editing]="editingId === item.id"
+                >
+                  <button
+                    type="button"
+                    class="ls-drag"
+                    cdkDragHandle
+                    aria-label="Reorder"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <app-icon name="grip" size="sm" />
+                  </button>
+                  <button
+                    type="button"
+                    class="ls-switch"
+                    [class.on]="isOn(item)"
+                    role="switch"
+                    [attr.aria-checked]="isOn(item)"
+                    [attr.aria-label]="'On air ' + summary(item)"
+                    (click)="toggleItem(item)"
+                  >
+                    <span class="ls-switch-thumb"></span>
+                  </button>
+                  <span class="ls-title-text">{{ summary(item) }}</span>
+                  @if (editingId === item.id) {
+                    <span class="ls-editing-tag">Editing</span>
+                  }
+                  <button appBtn type="button"  (click)="beginEdit(item, $event)">
+                    Edit
+                  </button>
+                  <button appBtn type="button"  (click)="removeItem(item, $event)">
+                    Delete
+                  </button>
+                </div>
+              }
+            </div>
+            <div class="ls-inline">
+              <button appBtn
+               
+                type="button"
+                
+                [disabled]="title().items.length === 0"
+                (click)="clearAll()"
+              >
+                Clear all
+              </button>
+            </div>
+          </section>
+
+          <section class="ls-sec">
+            <h3 class="ls-block-title">
+              {{ editingId ? 'Edit item' : 'New item' }}
+            </h3>
+            <div class="vb-tabs vb-small" role="tablist" aria-label="Template">
+              @for (option of variants; track option.value) {
+                <button
+                  type="button"
+                  class="vb-tab"
+                  role="tab"
+                  [class.active]="variant === option.value"
+                  [attr.aria-selected]="variant === option.value"
+                  (click)="onComposerVariant(option.value)"
+                >
+                  {{ option.label }}
+                </button>
+              }
+            </div>
+            <div class="vb-panel vb-small-panel">
+              @for (field of composerFields(); track field.key) {
+                <label class="ls-field">
+                  <span>{{ field.label }}</span>
+                  <input
+                    type="text"
+                    [(ngModel)]="fields[field.key]"
+                    [attr.aria-label]="field.label"
+                    (keydown.enter)="pushItem($event)"
+                  />
+                </label>
+              }
+              <div class="ls-inline">
+                <button appBtn type="button"  (click)="pushItem()">
+                  {{ editingId ? 'Update' : 'Push' }}
+                </button>
+                @if (editingId) {
+                  <button appBtn type="button"  (click)="cancelEdit()">
+                    Cancel
+                  </button>
+                }
+              </div>
+              <p class="ls-hint">
+                Push adds a row. Turn a row on to show it.<br />
+                The tabs switch the template. The row you are editing stays highlighted.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    }
+
+    @case ('text') {
+      <div class="vb-tabs vb-small" role="tablist" aria-label="Text slot">
+        @for (option of styleOptions; track option.value) {
+          <button
+            type="button"
+            class="vb-tab"
+            role="tab"
+            [class.active]="styleTab === option.value"
+            [attr.aria-selected]="styleTab === option.value"
+            (click)="onStyleTab(option.value)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+      <div class="vb-panel vb-small-panel">
+        <section class="ls-sec">
+          <h3 class="ls-block-title">Mapping</h3>
+          <ul class="ls-map">
+            @for (row of styleMapping; track row.key) {
+              <li [class.current]="row.key === styleTab">
+                <strong>{{ row.label }}</strong> → {{ row.uses }}
+              </li>
+            }
+          </ul>
+          <p class="ls-hint">
+            Name, Title, Role, Label, Source and Index follow the current mapping. The slot for each word is the heading under Item style.
+          </p>
+          <p class="ls-brief">{{ otherStylesBrief() }}</p>
+        </section>
+
+        <section class="ls-sec">
+          <h3 class="ls-block-title">
+            Text style — editing {{ styleMap(styleTab).label }}（{{ styleMap(styleTab).hint }}）
+          </h3>
+          @for (slot of [styleTab]; track slot) {
+            <app-text-style-editor
+              sizeUnit="px"
+              [paint]="styleOf(slot)"
+              (changed)="saveContent()"
+            />
+          }
+        </section>
+
+        <section class="ls-sec">
+          <h3 class="ls-block-title">Three slots (read only)</h3>
+          <div class="ls-compare-wrap">
+            <table class="ls-compare">
+              <thead>
+                <tr>
+                  <th></th>
+                  @for (row of styleMapping; track row.key) {
+                    <th [class.current]="row.key === styleTab">{{ row.label }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (label of styleCompareRows; track label) {
+                  <tr>
+                    <th scope="row">{{ label }}</th>
+                    @for (row of styleMapping; track row.key) {
+                      <td [class.current]="row.key === styleTab">{{ styleCell(row.key, label) }}</td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    }
+
+    @case ('item') {
+      <div class="vb-tabs vb-small" role="tablist" aria-label="Template">
+        @for (option of placeOptions; track option.value) {
+          <button
+            type="button"
+            class="vb-tab"
+            role="tab"
+            [class.active]="placeVariant === option.value"
+            [attr.aria-selected]="placeVariant === option.value"
+            (click)="onPlaceVariant(option.value)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+      <div class="vb-panel vb-small-panel">
+        @if (placeVariant === liveKey || placeVariant === storyKey) {
+          <p class="ls-note">Live is a separate copy of Story + locator (same numbers, stored on its own).</p>
+        }
+
+        <section class="ls-sec">
+          <h3 class="ls-block-title">Background</h3>
+          <div class="ls-inline">
+            <button appBtn type="button"  (click)="bgFile.click()">
+              Choose local image
+            </button>
+            <input #bgFile class="ls-file-input" type="file" [accept]="logoAccept" (change)="onBackgroundFile($event)" />
+            @if (place().background?.fileName) {
+              <span class="ls-file-name">{{ place().background?.fileName }}</span>
+            }
+            @if (hasBackground()) {
+              <button appBtn type="button"  (click)="clearBackground()">
+                Clear
+              </button>
+            }
+          </div>
+          <input
+            class="ls-source-url"
+            type="text"
+            [ngModel]="place().background?.imageUrl ?? ''"
+            (ngModelChange)="onBackgroundUrl($event)"
+            placeholder="Optional image URL"
+            aria-label="Background image URL"
+          />
+        </section>
+
+        <section class="ls-sec">
+          <h3 class="ls-block-title">Background place</h3>
+          <div class="ls-place-row">
+            <app-anchor-grid
+              label="Background anchor"
+              [value]="bgLayout().anchor"
+              (picked)="onBgAnchor($event)"
+            />
+            <div class="ls-fields">
+              @if (bgIgnores('x')) {
+                <label class="ls-field">
+                  <span>{{ bgAxisLabel('x') }}</span>
+                  <input type="text" value="—" disabled aria-label="Background X is ignored when centered" />
+                </label>
+              } @else {
+                <label class="ls-field">
+                  <span>{{ bgAxisLabel('x') }}</span>
+                  <input
+                    type="number"
+                    appWheel
+                    step="1"
+                    [ngModel]="bgPx('x')"
+                    (ngModelChange)="setBgPx('x', $event)"
+                    (appWheelChange)="setBgPx('x', $event)"
+                    [attr.aria-label]="bgAxisLabel('x')"
+                  />
+                </label>
+              }
+              @if (bgIgnores('y')) {
+                <label class="ls-field">
+                  <span>{{ bgAxisLabel('y') }}</span>
+                  <input type="text" value="—" disabled aria-label="Background Y is ignored when centered" />
+                </label>
+              } @else {
+                <label class="ls-field">
+                  <span>{{ bgAxisLabel('y') }}</span>
+                  <input
+                    type="number"
+                    appWheel
+                    step="1"
+                    [ngModel]="bgPx('y')"
+                    (ngModelChange)="setBgPx('y', $event)"
+                    (appWheelChange)="setBgPx('y', $event)"
+                    [attr.aria-label]="bgAxisLabel('y')"
+                  />
+                </label>
+              }
+              <label class="ls-field">
+                <span>Scale</span>
+                <input
+                  type="number"
+                  appWheel
+                  step="0.05"
+                  min="0.05"
+                  max="8"
+                  [ngModel]="bgLayout().scale"
+                  (ngModelChange)="setBgScale($event)"
+                  (appWheelChange)="setBgScale($event)"
+                />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="ls-sec">
+          <h3 class="ls-block-title">Text — slot for each word</h3>
+          <div class="ls-words">
+            @for (field of placeFields(); track field.key) {
+              <div class="ls-word">
+                <h4 class="ls-word-title">
+                  {{ field.label }} slot — {{ fieldStyleLabel(field.styleKey) }} ({{ placeLabel() }})
+                </h4>
+                <div class="ls-place-row">
+                  <app-anchor-grid
+                    [label]="field.label + ' anchor'"
+                    [value]="elementSlot(field.key).anchor"
+                    (picked)="onSlotAnchor(field.key, $event)"
+                  />
+                  <div class="ls-fields">
+                    @if (slotIgnores(field.key, 'x')) {
+                      <label class="ls-field">
+                        <span>{{ slotAxisLabel(field.key, 'x') }}</span>
+                        <input type="text" value="—" disabled [attr.aria-label]="field.label + ' X is ignored when centered'" />
+                      </label>
+                    } @else {
+                      <label class="ls-field">
+                        <span>{{ slotAxisLabel(field.key, 'x') }}</span>
+                        <input
+                          type="number"
+                          appWheel
+                          step="1"
+                          [min]="slotXMin"
+                          [max]="slotXMax"
+                          [ngModel]="elementSlot(field.key).x"
+                          (ngModelChange)="setSlotNumber(field.key, 'x', $event)"
+                          (appWheelChange)="setSlotNumber(field.key, 'x', $event)"
+                          [attr.aria-label]="field.label + ' X'"
+                        />
+                      </label>
+                    }
+                    @if (slotIgnores(field.key, 'y')) {
+                      <label class="ls-field">
+                        <span>{{ slotAxisLabel(field.key, 'y') }}</span>
+                        <input type="text" value="—" disabled [attr.aria-label]="field.label + ' Y is ignored when centered'" />
+                      </label>
+                    } @else {
+                      <label class="ls-field">
+                        <span>{{ slotAxisLabel(field.key, 'y') }}</span>
+                        <input
+                          type="number"
+                          appWheel
+                          step="1"
+                          [min]="slotYMin"
+                          [max]="slotYMax"
+                          [ngModel]="elementSlot(field.key).y"
+                          (ngModelChange)="setSlotNumber(field.key, 'y', $event)"
+                          (appWheelChange)="setSlotNumber(field.key, 'y', $event)"
+                          [attr.aria-label]="field.label + ' Y'"
+                        />
+                      </label>
+                    }
+                    <label class="ls-field">
+                      <span>Width (px)</span>
+                      <input
+                        type="number"
+                        appWheel
+                        step="1"
+                        [min]="slotWidthMin"
+                        [max]="slotWidthMax"
+                        [ngModel]="elementSlot(field.key).width"
+                        (ngModelChange)="setSlotNumber(field.key, 'width', $event)"
+                        (appWheelChange)="setSlotNumber(field.key, 'width', $event)"
+                        [attr.aria-label]="field.label + ' width'"
+                      />
+                    </label>
+                  </div>
+                </div>
+                <app-segmented [label]="field.label + ' align'" [options]="[{ value: 'left', label: 'Left' }, { value: 'center', label: 'Center' }, { value: 'right', label: 'Right' }]" [value]="elementSlot(field.key).align" (valueChange)="setSlotAlign(field.key, $event)" />
+              </div>
+            }
+          </div>
+          <p class="ls-hint">
+            X, Y and Width are pixels on a 1920-wide stage. Width is the text box. Align places the text inside it. Text that is too long only squeezes inside the box.
+          </p>
+        </section>
+
+        <section class="ls-sec">
+          <h3 class="ls-block-title">Outline + Fade</h3>
+          <div class="ls-inline ls-fade-row">
+            <span class="ls-outline-row">
+              <button
+                type="button"
+                class="ls-switch"
+                [class.on]="outline()"
+                role="switch"
+                [attr.aria-checked]="outline()"
+                aria-label="Outline"
+                (click)="toggleOutline()"
+              >
+                <span class="ls-switch-thumb"></span>
+              </button>
+              <span class="ls-outline-label">Outline</span>
+            </span>
+            <app-segmented label="Fade or cut" [options]="[{ value: 'fade', label: 'Fade' }, { value: 'cut', label: 'Cut' }]" [value]="isCut() ? 'cut' : 'fade'" (valueChange)="onAppear($event)" />
+            @if (!isCut()) {
+              <label class="ls-field ls-ms-field">
+                <span>ms</span>
+                <input
+                  type="number"
+                  appWheel
+                  [min]="cutMs"
+                  [max]="maxDurationMs"
+                  [appWheelMin]="wheelMinMs"
+                  [appWheelFine]="10"
+                  [appWheelCoarse]="500"
+                  step="50"
+                  [ngModel]="cueMs()"
+                  (ngModelChange)="onCueMs($event)"
+                  (appWheelChange)="onCueMs($event)"
+                />
+              </label>
+            }
+          </div>
+          <p class="ls-hint">Fade is this Title’s own in and out, not Package Appear.</p>
+        </section>
+
+        <section class="ls-sec">
+          <h3 class="ls-block-title">All templates (read only)</h3>
+          <div class="ls-overview">
+            @for (card of overview(); track card.value) {
+              <div class="ls-overview-card" [class.current]="card.value === placeVariant">
+                <h4 class="ls-word-title">{{ card.label }}</h4>
+                <table class="ls-compare">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Anchor</th>
+                      <th>X</th>
+                      <th>Y</th>
+                      <th>Width / Scale</th>
+                      <th>Align</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Background</th>
+                      <td>{{ card.bgAnchor }}</td>
+                      <td>{{ card.bgX }}</td>
+                      <td>{{ card.bgY }}</td>
+                      <td>×{{ card.bgScale }}</td>
+                      <td>—</td>
+                    </tr>
+                    @for (word of card.words; track word.label) {
+                      <tr>
+                        <th scope="row">{{ word.label }}</th>
+                        <td>{{ word.anchor }}</td>
+                        <td>{{ word.x }}</td>
+                        <td>{{ word.y }}</td>
+                        <td>{{ word.width }}</td>
+                        <td>{{ word.align }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </div>
+          <p class="ls-hint">Every value is px (background position is converted from the stored percent).</p>
+        </section>
+      </div>
+    }
+
+    @case ('settings') {
+      <div class="ls-settings">
+        <ng-content select="[titleSettings]" />
+      </div>
+    }
+  }
+</div>

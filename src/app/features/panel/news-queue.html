@@ -1,0 +1,209 @@
+<section class="ls-news">
+  <div class="ls-news-sec ls-news-queue">
+    <div class="ls-news-head">
+      <h3 class="ls-news-title">Queue</h3>
+      <button appBtn
+       
+        type="button"
+        
+        [disabled]="items().length === 0"
+        (click)="clearAll()"
+      >
+        Clear all
+      </button>
+    </div>
+    @if (notice()) {
+      <p class="ls-news-notice">{{ notice() }}</p>
+    }
+    <div
+      class="ls-news-list"
+      cdkDropList
+      cdkDropListLockAxis="y"
+      (cdkDropListDropped)="onDrop($event)"
+      role="list"
+      aria-label="News lines"
+    >
+      @for (item of items(); track item.id; let index = $index) {
+        <div
+          class="ls-news-row"
+          cdkDrag
+          role="listitem"
+          tabindex="0"
+          [class.selected]="item.id === selectedId()"
+          [class.off]="!item.enabled"
+          (click)="selectedId.set(item.id)"
+          (keydown.enter)="selectedId.set(item.id)"
+          (keydown.space)="$event.preventDefault(); selectedId.set(item.id)"
+        >
+          <button
+            type="button"
+            class="ls-drag"
+            cdkDragHandle
+            aria-label="Reorder"
+            (click)="$event.stopPropagation()"
+          >
+            <app-icon name="grip" size="sm" />
+          </button>
+          <span class="ls-news-n">{{ index + 1 }}</span>
+          @if (editingId() === item.id) {
+            <input
+              class="ls-news-edit"
+              type="text"
+              [(ngModel)]="editText"
+              (click)="$event.stopPropagation()"
+              (keydown.enter)="commitEdit('now', $event)"
+              (keydown.escape)="cancelEdit($event)"
+              aria-label="Edit news line"
+            />
+            @if (onAir()) {
+              <button appBtn type="button"  (click)="commitEdit('now', $event)">
+                Apply now
+              </button>
+              <button appBtn type="button"  (click)="commitEdit('next', $event)">
+                Next pass
+              </button>
+            } @else {
+              <button appBtn type="button"  (click)="commitEdit('now', $event)">
+                Save
+              </button>
+            }
+            <button appBtn type="button"  (click)="cancelEdit($event)">
+              Cancel
+            </button>
+          } @else {
+            <span class="ls-news-text">{{ item.text }}</span>
+            @if (maxChars() !== null && isTight(item.text)) {
+              <span class="ls-news-tight">Small</span>
+            }
+            <button
+              type="button"
+              class="ls-switch"
+              [class.on]="item.enabled"
+              role="switch"
+              [attr.aria-checked]="item.enabled"
+              aria-label="Enabled"
+              title="Enabled"
+              (click)="toggleEnabled(item, $event)"
+            >
+              <span class="ls-switch-thumb"></span>
+            </button>
+            <button appBtn iconOnly
+             
+              type="button"
+              
+              aria-label="Move up"
+              [disabled]="index === 0"
+              (click)="move(index, -1, $event)"
+            >
+              <app-icon name="chevron-up" size="sm" />
+            </button>
+            <button appBtn iconOnly
+             
+              type="button"
+              
+              aria-label="Move down"
+              [disabled]="index === items().length - 1"
+              (click)="move(index, 1, $event)"
+            >
+              <app-icon name="chevron-down" size="sm" />
+            </button>
+            <button appBtn iconOnly
+             
+              type="button"
+              
+              aria-label="Edit"
+              (click)="beginEdit(item, $event)"
+            >
+              <app-icon name="pencil" size="sm" />
+            </button>
+            <button appBtn iconOnly
+             
+              type="button"
+              
+              aria-label="Delete"
+              (click)="remove(item, $event)"
+            >
+              <app-icon name="trash" size="sm" />
+            </button>
+          }
+        </div>
+      } @empty {
+        <p class="ls-news-empty">No lines yet.</p>
+      }
+    </div>
+  </div>
+
+  <div class="ls-news-sec ls-news-compose">
+    <h3 class="ls-news-title">Add content</h3>
+    <div class="ls-news-add">
+      <input
+        type="text"
+        [(ngModel)]="lineText"
+        (keydown.enter)="addLine($event)"
+        placeholder="One news line"
+        aria-label="News line"
+      />
+      @if (maxChars(); as max) {
+        <span
+          class="ls-news-count"
+          [class.over]="charCount(lineText) > max"
+          [class.tight]="isTight(lineText)"
+        >
+          {{ charCount(lineText.trim()) }}/{{ max }}
+        </span>
+      }
+      <app-segmented label="Insert position" [options]="insertOptions" [value]="insertAt" (valueChange)="onInsert($event)" />
+      <button appBtn
+       
+        type="button"
+        
+        [disabled]="!lineText.trim()"
+        (click)="addLine()"
+      >
+        Add
+      </button>
+    </div>
+
+    <textarea
+      rows="3"
+      [(ngModel)]="bulkText"
+      placeholder="One news line per row"
+      aria-label="Several news lines"
+    ></textarea>
+    <div class="ls-news-bulk">
+      <button appBtn
+       
+        type="button"
+        
+        [disabled]="!bulkText.trim()"
+        (click)="appendBulk()"
+      >
+        Append
+      </button>
+      <button appBtn
+       
+        type="button"
+        
+        [disabled]="!bulkText.trim()"
+        (click)="replaceAll()"
+      >
+        Replace all
+      </button>
+      <button appBtn type="button"  (click)="fileInput.click()">
+        Load .txt
+      </button>
+      <input
+        #fileInput
+        class="ls-file"
+        type="file"
+        accept=".txt,text/plain"
+        (change)="onFile($event)"
+      />
+    </div>
+    @if (maxChars()) {
+      <p class="ls-news-hint">
+        Up to {{ maxChars() }} characters. {{ warnAt }} or more will be small on air.
+      </p>
+    }
+  </div>
+</section>

@@ -23,7 +23,11 @@ export type IconName =
   | 'sliders'
   | 'maximize'
   | 'grip'
-  | 'cloud-check';
+  | 'cloud-check'
+  | 'copy'
+  | 'clipboard'
+  | 'chevron-up'
+  | 'pencil';
 
 export interface SegmentedOption<T extends string | number> {
   value: T;

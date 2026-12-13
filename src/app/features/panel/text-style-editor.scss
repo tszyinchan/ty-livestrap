@@ -1,0 +1,90 @@
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+
+.ls-sub-styling {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ls-style-row,
+.ls-spacing-row,
+.ls-border-row,
+.ls-gradient-row,
+.ls-color-row,
+.ls-scale-row,
+.ls-shadow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+
+.ls-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--aero-text-muted);
+
+  input,
+  select {
+    box-sizing: border-box;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--aero-border);
+    border-radius: 4px;
+    background: var(--aero-surface-raised);
+    color: var(--aero-text);
+    font: 13px var(--aero-font);
+  }
+
+  input[type='number'] {
+    width: 72px;
+  }
+
+  input[type='text']:not(.ls-color-hex) {
+    width: 220px;
+  }
+
+  select {
+    width: 220px;
+    max-width: 100%;
+  }
+}
+
+.ls-text-paint-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ls-color-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+
+  input[type='color'].ls-color-swatch {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--aero-border);
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  input[type='text'].ls-color-hex {
+    width: 84px;
+    flex: none;
+  }
+}
+

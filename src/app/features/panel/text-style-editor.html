@@ -1,0 +1,180 @@
+<section class="ls-sub-styling">
+  <div class="ls-style-row">
+    <label class="ls-field ls-font-field">
+      <span>Font</span>
+      <select
+        [appWheelSelect]="fontWheelValues"
+        [ngModel]="selectedFontValue()"
+        (ngModelChange)="onFontSelect($event)"
+        (appWheelChange)="onFontSelect($event)"
+      >
+        <option value="">Default (DFHei / JhengHei)</option>
+        @for (group of fontGroups; track group.id) {
+          <optgroup [label]="group.label">
+            @for (font of fontsInGroup(group.id); track font.value) {
+              <option [value]="font.value">{{ font.label }}</option>
+            }
+          </optgroup>
+        }
+        <option value="__custom__">Other… (installed on OBS PC)</option>
+      </select>
+    </label>
+    @if (sizeUnit() === 'px') {
+      <label class="ls-field">
+        <span>Size (px)</span>
+        <input
+          type="number"
+          appWheel
+          step="1"
+          [min]="sizePxMin"
+          [max]="sizePxMax"
+          [ngModel]="sizePx()"
+          (ngModelChange)="setSizePx($event)"
+          (appWheelChange)="setSizePx($event)"
+        />
+      </label>
+    } @else {
+      <label class="ls-field">
+        <span>Size (vh)</span>
+        <input
+          type="number"
+          appWheel
+          step="0.1"
+          min="1"
+          max="20"
+          [ngModel]="val('fontSize', 3.5)"
+          (ngModelChange)="paint().fontSize = $event; touch()"
+          (appWheelChange)="paint().fontSize = $event; touch()"
+        />
+      </label>
+    }
+  </div>
+  @if (isCustomFont()) {
+    <label class="ls-field">
+      <span>Other font name</span>
+      <input
+        type="text"
+        [ngModel]="paint().fontFamily ?? ''"
+        (ngModelChange)="paint().fontFamily = $event; touch()"
+        placeholder="e.g. GenYoGothic, sans-serif"
+      />
+    </label>
+  }
+  <div class="ls-text-paint-row">
+    <div class="ls-text-paint" role="group" aria-label="Text style">
+        <button type="button" appBtn [class.selected]="toggles().includes('bold')" (click)="togglePaint('bold')" aria-label="Bold" title="Bold">B</button>
+        <button type="button" appBtn [class.selected]="toggles().includes('italic')" (click)="togglePaint('italic')" aria-label="Italic" title="Italic"><span class="ls-em">I</span></button>
+        <button type="button" appBtn [class.selected]="toggles().includes('underline')" (click)="togglePaint('underline')" aria-label="Underline" title="Underline"><span class="ls-ul">U</span></button>
+        <button type="button" appBtn [class.selected]="toggles().includes('strike')" (click)="togglePaint('strike')" aria-label="Strikethrough" title="Strikethrough"><span class="ls-st">S</span></button>
+      </div>
+    <app-segmented label="Fill" [options]="[{ value: 'solid', label: 'Solid' }, { value: 'gradient', label: 'Gradient' }]" [value]="gradientOn() ? 'gradient' : 'solid'" (valueChange)="onFill($event)" />
+  </div>
+  <div class="ls-fields ls-spacing-row">
+    <label class="ls-field">
+      <span>Tracking (em)</span>
+      <input type="number" appWheel step="0.01" min="-0.2" max="1"
+        [ngModel]="val('letterSpacing', 0.02)"
+        (ngModelChange)="paint().letterSpacing = $event; touch()"
+        (appWheelChange)="paint().letterSpacing = $event; touch()" />
+    </label>
+    <label class="ls-field">
+      <span>Leading (ratio)</span>
+      <input type="number" appWheel step="0.05" min="0.8" max="3"
+        [ngModel]="val('lineHeight', 1.1)"
+        (ngModelChange)="paint().lineHeight = $event; touch()"
+        (appWheelChange)="paint().lineHeight = $event; touch()" />
+    </label>
+    <label class="ls-field">
+      <span>Scale X</span>
+      <input type="number" appWheel step="0.05" min="0.5" max="2.5"
+        [ngModel]="val('scaleX', 1)"
+        (ngModelChange)="paint().scaleX = $event; touch()"
+        (appWheelChange)="paint().scaleX = $event; touch()" />
+    </label>
+    <label class="ls-field">
+      <span>Scale Y</span>
+      <input type="number" appWheel step="0.05" min="0.5" max="2.5"
+        [ngModel]="val('scaleY', 1)"
+        (ngModelChange)="paint().scaleY = $event; touch()"
+        (appWheelChange)="paint().scaleY = $event; touch()" />
+    </label>
+  </div>
+  <div class="ls-fields ls-color-row">
+    <label class="ls-field">
+      <span>{{ gradientOn() ? 'Start' : 'Text color' }}</span>
+      <div class="ls-color-input-wrap">
+        <input type="color" class="ls-color-swatch" [ngModel]="val('color', '#ffffff')"
+          (ngModelChange)="paint().color = $event; touch()" />
+        <input type="text" class="ls-color-hex" [ngModel]="val('color', '#ffffff')"
+          (ngModelChange)="paint().color = $event; touch()" />
+      </div>
+    </label>
+    @if (gradientOn()) {
+      <label class="ls-field">
+        <span>End color</span>
+        <div class="ls-color-input-wrap">
+          <input type="color" class="ls-color-swatch" [ngModel]="paint().gradientTo || textGradientTo"
+            (ngModelChange)="onGradientTo($event)" />
+          <input type="text" class="ls-color-hex" [ngModel]="paint().gradientTo || textGradientTo"
+            (ngModelChange)="onGradientTo($event)" />
+        </div>
+      </label>
+      <label class="ls-field">
+        <span>Angle</span>
+        <input type="number" appWheel appWheelWrap [appWheelFine]="1" [appWheelCoarse]="45"
+          step="15" min="0" max="360"
+          [ngModel]="paint().gradientAngle ?? textGradientAngle"
+          (ngModelChange)="paint().gradientAngle = $event; touch()"
+          (appWheelChange)="paint().gradientAngle = $event; touch()" />
+      </label>
+    }
+    <label class="ls-field">
+      <span>Stroke (em)</span>
+      <input type="number" appWheel step="0.01" min="0" max="0.4"
+        [ngModel]="val('borderWidth', 0.08)"
+        (ngModelChange)="paint().borderWidth = $event; touch()"
+        (appWheelChange)="paint().borderWidth = $event; touch()" />
+    </label>
+    <label class="ls-field">
+      <span>Stroke Color</span>
+      <div class="ls-color-input-wrap">
+        <input type="color" class="ls-color-swatch" [ngModel]="val('borderColor', '#000000')"
+          (ngModelChange)="paint().borderColor = $event; touch()" />
+        <input type="text" class="ls-color-hex" [ngModel]="val('borderColor', '#000000')"
+          (ngModelChange)="paint().borderColor = $event; touch()" />
+      </div>
+    </label>
+  </div>
+  <div class="ls-fields ls-shadow-row">
+    <label class="ls-field">
+      <span>Shadow Angle</span>
+      <input type="number" appWheel appWheelWrap [appWheelFine]="1" [appWheelCoarse]="45"
+        step="15" min="0" max="360" [ngModel]="val('shadowAngle', 135)"
+        (ngModelChange)="paint().shadowAngle = $event; touch()"
+        (appWheelChange)="paint().shadowAngle = $event; touch()" />
+    </label>
+    <label class="ls-field">
+      <span>Distance</span>
+      <input type="number" appWheel step="0.5" min="0" max="15"
+        [ngModel]="val('shadowDistance', 0)"
+        (ngModelChange)="paint().shadowDistance = $event; touch()"
+        (appWheelChange)="paint().shadowDistance = $event; touch()" />
+    </label>
+    <label class="ls-field">
+      <span>Radius</span>
+      <input type="number" appWheel step="0.5" min="0" max="15"
+        [ngModel]="val('shadowRadius', 2)"
+        (ngModelChange)="paint().shadowRadius = $event; touch()"
+        (appWheelChange)="paint().shadowRadius = $event; touch()" />
+    </label>
+    <label class="ls-field">
+      <span>Shadow Color</span>
+      <div class="ls-color-input-wrap">
+        <input type="color" class="ls-color-swatch" [ngModel]="val('shadowColor', '#000000')"
+          (ngModelChange)="paint().shadowColor = $event; touch()" />
+        <input type="text" class="ls-color-hex" [ngModel]="val('shadowColor', '#000000')"
+          (ngModelChange)="paint().shadowColor = $event; touch()" />
+      </div>
+    </label>
+  </div>
+</section>

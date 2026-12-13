@@ -1,0 +1,415 @@
+
+// Shared Layer desk chrome: VB.NET TabControl tabs, one panel with divider-line
+// sections, content / style page grids, and the compact controls. Used by the
+// generic Layer desk (`ls-layer-edit`) and the Title desk (`ls-title-desk`).
+// The including component's host must be a size container (`container-type:
+// inline-size`) so the page grids can switch on the desk width, not the window.
+
+$ls-control-height: 28px;
+$vb-border: var(--aero-border);
+$vb-active-bg: var(--aero-surface-raised);
+$vb-inactive-bg: color-mix(in srgb, var(--aero-surface-raised) 86%, var(--aero-text));
+
+/// Width at which the desk goes from stacked (960 screen) to side by side (1920).
+$ls-desk-wide: 1120px;
+/// Layer monitor on the content page (16:9). 480 when narrow, a little smaller
+/// when wide so the content page fits one 1080 screen without scrolling.
+$ls-desk-monitor-wide: 448px;
+$ls-desk-monitor-narrow: 480px;
+
+@mixin desk-ui {
+  // ---- VB.NET TabControl style (big 40px / small 30px) ----
+
+  .vb-tabs {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 0 6px;
+  }
+
+  .vb-tab {
+    box-sizing: border-box;
+    flex: none;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid $vb-border;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: $vb-inactive-bg;
+    color: var(--aero-text-muted);
+    font: 13px var(--aero-font);
+    cursor: pointer;
+
+    &:hover:not(.active) {
+      color: var(--aero-text);
+    }
+
+    &.active {
+      position: relative;
+      z-index: 2;
+      margin-bottom: -1px;
+      padding-bottom: 1px;
+      background: $vb-active-bg;
+      color: var(--aero-text);
+      font-weight: 600;
+    }
+  }
+
+  .vb-big .vb-tab {
+    height: 32px;
+
+    &.active {
+      height: 40px;
+    }
+  }
+
+  .vb-small {
+    padding: 0;
+  }
+
+  .vb-small .vb-tab {
+    height: 24px;
+    padding: 0 12px;
+    font-size: 12px;
+
+    &.active {
+      height: 30px;
+    }
+  }
+
+  .vb-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid $vb-border;
+    border-radius: 0 4px 4px 4px;
+    background: $vb-active-bg;
+  }
+
+  .vb-big-panel {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  // ---- Sections: one panel, divider lines between sections (no boxes) ----
+
+  .ls-sec {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .vb-small-panel > .ls-sec + .ls-sec {
+    padding-top: 12px;
+    border-top: 1px solid $vb-border;
+  }
+
+  .ls-sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+
+  .ls-block-title,
+  .ls-word-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--aero-text);
+  }
+
+  .ls-hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--aero-text-muted);
+  }
+
+  .ls-note {
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--aero-text);
+    background: color-mix(in srgb, var(--aero-accent) 12%, transparent);
+  }
+
+  // ---- Content page: monitor → live control (left) | Queue → add (right) ----
+
+  .ls-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .ls-content-left,
+  .ls-content-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .ls-content-left > .ls-sec + .ls-sec,
+  .ls-content-right > .ls-sec + .ls-sec,
+  .ls-content-left > .ls-live {
+    padding-top: 12px;
+    border-top: 1px solid $vb-border;
+  }
+
+  .ls-monitor-slot {
+    width: 100%;
+    max-width: $ls-desk-monitor-narrow;
+  }
+
+  .ls-monitor-toggle {
+    align-self: flex-start;
+  }
+
+  @container (min-width: #{$ls-desk-wide}) {
+    .ls-content {
+      grid-template-columns: $ls-desk-monitor-wide minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .ls-content-left,
+    .ls-content-right {
+      padding-right: 0;
+    }
+
+    .ls-content-right {
+      padding-left: 16px;
+      border-left: 1px solid $vb-border;
+    }
+
+    .ls-monitor-slot {
+      max-width: $ls-desk-monitor-wide;
+    }
+
+    .ls-monitor-toggle {
+      display: none;
+    }
+  }
+
+  @container (max-width: #{$ls-desk-wide - 1px}) {
+    .ls-content.monitor-collapsed .ls-monitor-slot {
+      display: none;
+    }
+  }
+
+  // ---- Style page: ① Place | ② Style | 3. Layer transition ----
+
+  .ls-style-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .ls-style-page > .ls-sec + .ls-sec {
+    padding-top: 12px;
+    border-top: 1px solid $vb-border;
+  }
+
+  @container (min-width: #{$ls-desk-wide}) {
+    .ls-style-page {
+      grid-template-columns: max-content minmax(0, 1fr) minmax(200px, max-content);
+      align-items: start;
+      gap: 0 16px;
+    }
+
+    .ls-style-page > .ls-sec + .ls-sec {
+      padding-top: 0;
+      padding-left: 16px;
+      border-top: 0;
+      border-left: 1px solid $vb-border;
+    }
+  }
+
+  .ls-place-blocks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 24px;
+  }
+
+  .ls-place-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ls-place-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 16px;
+  }
+
+  // ---- Settings page ----
+
+  .ls-settings {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  // ---- Shared controls ----
+
+  .ls-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ls-inline input[type='text'] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ls-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .ls-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--aero-text-muted);
+    min-width: 0;
+
+    input,
+    select {
+      box-sizing: border-box;
+      height: $ls-control-height;
+      min-height: $ls-control-height;
+      padding: 0 8px;
+      border: 1px solid var(--aero-border);
+      border-radius: 4px;
+      background: var(--aero-surface-raised);
+      color: var(--aero-text);
+      font: 13px var(--aero-font);
+    }
+
+    input[type='number'] {
+      width: 96px;
+    }
+
+    input[type='text'],
+    select {
+      width: 100%;
+    }
+
+    input:disabled {
+      opacity: 0.55;
+    }
+  }
+
+  .ls-source-url {
+    box-sizing: border-box;
+    width: 100%;
+    height: $ls-control-height;
+    padding: 0 8px;
+    border: 1px solid var(--aero-border);
+    border-radius: 4px;
+    background: var(--aero-surface-raised);
+    color: var(--aero-text);
+    font: 13px var(--aero-font);
+  }
+
+  .ls-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .ls-file-name {
+    font-size: 12px;
+    color: var(--aero-text-muted);
+  }
+
+  .ls-switch {
+    width: 44px;
+    height: 24px;
+    border: 0;
+    border-radius: 12px;
+    padding: 0;
+    background: var(--aero-border);
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .ls-switch.on {
+    background: var(--aero-accent);
+  }
+
+  .ls-switch-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--aero-text-on-accent);
+  }
+
+  .ls-switch.on .ls-switch-thumb {
+    transform: translateX(20px);
+  }
+
+  .ls-outline-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ls-outline-label {
+    font-size: 13px;
+    color: var(--aero-text);
+  }
+
+  .ls-drag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--aero-text-muted);
+    cursor: grab;
+  }
+
+
+
+
+
+
+
+}

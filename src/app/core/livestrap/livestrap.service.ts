@@ -1175,6 +1175,15 @@ export class LivestrapService {
    * returns its public URL — never embed image bytes in `payload.imageUrl`
    * (see livestrap.constants.ts LOGO_BUCKET for why: the overlay polls forever). */
   async uploadLogoImage(layerToken: string, file: File): Promise<string | null> {
+    // Members only. The bucket policy is the real check; this avoids a raw
+    // "row-level security" error for a guest.
+    if (!this.auth.hasAccess()) {
+      this.notification.handleError(
+        'Logo upload failed',
+        'Uploading an image needs a member account. Guests can use built-in images only.',
+      );
+      return null;
+    }
     const ext = file.type === 'image/webp' ? 'webp' : 'png';
     const folder = layerToken.replace(/[^a-zA-Z0-9_-]/g, '') || 'logo';
     const path = `${folder}/${Date.now()}.${ext}`;
