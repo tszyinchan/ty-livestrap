@@ -1,39 +1,80 @@
 # LiveStrap
 
-A broadcast-style Character Generator (CG) for OBS: lower thirds, subtitles, clock, weather, tickers and titles.
-An operator edits in a web Panel, and OBS shows a transparent Browser Source overlay.
+A broadcast-style character generator for OBS. An operator builds a package in the Panel. OBS shows it through a transparent Browser Source.
 
-> Status: early development (Phase 1, project skeleton). Nothing here is usable yet.
+LiveStrap is a personal, noncommercial portfolio project.
 
-LiveStrap is a personal-interest showcase project, not a commercial product.
+## Routes
 
-## Planned features
+| URL | What it is |
+|---|---|
+| `/` | Landing. Try as a guest, or sign in and unlock the product with an invite code |
+| `/panel` | Package list |
+| `/panel/new`, `/panel/:id` | Panel. Preview, Take, and the live On air iframe |
+| `/panel/:id/layer/:layerId` | Layer desk, inside the Panel |
+| `/o/:token` | Overlay for OBS. No sign-in, no chrome, transparent page |
 
-- Panel for editing packages, elements and layers, with a fixed 1920x1080 Stage preview
-- Transparent overlay route for OBS Browser Source (`/o/:token`)
-- Realtime sync between Panel and overlay
-- Custom Windows Vista/7 "Aero" glass UI, with no UI component library
+On air in the Panel is that same overlay, scaled down from 1920×1080. The database is the source of truth. The Panel publishes a Realtime broadcast. The overlay also polls a small state RPC every 30 seconds.
 
-## Tech stack
+## Stack
 
-- Angular 22 (standalone components, signals, SCSS) and `@angular/cdk` for behavior only
-- Supabase (Postgres, Auth, Realtime, Storage)
-- Cloudflare Workers with static assets
+- Angular 22 (standalone components, signals, zoneless, SCSS)
+- `@angular/cdk` for dialog, focus, and drag-and-drop. No Angular Material and no Tailwind
+- Aero, a Win7-style glass theme, on Panel routes only
+- Supabase (Postgres, Auth, Realtime, Storage bucket `livestrap-logo`)
+- Cloudflare Workers with static assets (`wrangler.jsonc`)
 
-## Development
+Guest limits (elements, package count, layer count, text length, no image upload) are enforced in the database. A member is a signed-in user with `core_product_access` for `livestrap`.
 
-Requirements: Node `^22.22.3`, `^24.15.0` or `>=26`, and npm.
+## Local development
+
+Requirements: Node `^22.22.3`, `^24.15.0` or `>=26`, npm, and Docker Desktop for the local Supabase stack.
 
 ```bash
 npm install
-npm start      # dev server at http://localhost:4200
+npx supabase start
+npm start
+```
+
+The app is at http://localhost:4200. Local Auth is at http://127.0.0.1:54321. Mail catcher for email codes is at http://127.0.0.1:54324.
+
+Seeded local accounts (password `local-dev-only-123`, not a production secret):
+
+- `dev-member@livestrap.test` has product access
+- `dev-guest@livestrap.test` does not
+- Invite code `LOCAL-DEV-INVITE-0001`
+
+The landing page can also start an anonymous guest. Image upload and Finance need a member.
+
+```bash
 npm run lint
 npm run build
+npx supabase db reset   # reapplies migrations and seed; wipes the local database
+npx supabase stop
 ```
+
+`/dev/kitchen-sink` is on only when `environment.devTools` is set. The hosted build does not set it.
+
+## Deploy
+
+`npm run build`, then `npx wrangler deploy`. The Worker serves `dist/livestrap/browser` and falls back to the SPA. A daily cron pings Supabase so a quiet project does not pause. Set Worker variables `SUPABASE_URL` and `SUPABASE_KEY` to the project URL and the publishable key. Never put a secret or `service_role` key in the repo or in those variables.
+
+The hosted build overwrites `src/environments/environment.ts` from `SUPABASE_URL` and `SUPABASE_KEY`. The command is in that file's header.
+
+## Still for a real launch
+
+These need you, not another code pass:
+
+- Run `docs/panel.regression.md`, including one OBS Browser Source at 1920×1080
+- Point `livestrap.tychan.net` at Cloudflare without changing the tychan.net MX records
+- Create the Cloudflare Worker variables above, and enable `pg_cron` on the hosted project if you want the 14-day guest cleanup to run by itself
+- Add a Turnstile site key before anonymous sign-in is public
+- Record a short GIF for the portfolio page
 
 ## Documentation
 
 - [Project plan and decisions](docs/PROJECT-PLAN.md)
+- [Panel regression script](docs/panel.regression.md)
 
 ## License
 

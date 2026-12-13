@@ -1,10 +1,18 @@
 {
-  // Cloudflare Workers with static assets (not Pages). Deployment is set up in Phase 6.
+  // Cloudflare Workers with static assets (not Pages).
+  // `npm run build` first. Then `npx wrangler deploy`.
+  // The daily cron needs Worker variables SUPABASE_URL and SUPABASE_KEY
+  // (the publishable key only). Without them the cron no-ops and the site still serves.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "livestrap",
   "compatibility_date": "2026-12-10",
+  "main": "workers/keepalive.js",
   "assets": {
     "directory": "dist/livestrap/browser",
-    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
   },
+  "triggers": {
+    "crons": ["0 8 * * *"]
+  }
 }

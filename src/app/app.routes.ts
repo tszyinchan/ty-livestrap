@@ -1,5 +1,6 @@
 import { EnvironmentInjector, inject, runInInjectionContext } from '@angular/core';
-import { CanActivateFn, Routes } from '@angular/router';
+import { CanActivateFn, Router, Routes } from '@angular/router';
+import { environment } from '../environments/environment';
 
 /**
  * Loads the guard (and Supabase with it) only when a guarded route is visited,
@@ -35,8 +36,11 @@ export const routes: Routes = [
           import('./features/panel/panel.routes').then((m) => m.PANEL_ROUTES),
       },
       {
-        // Dev-only page for judging the Aero look and testing blur performance.
+        // Local only. Hosted builds omit environment.devTools and send this path home.
         path: 'dev/kitchen-sink',
+        canActivate: [
+          () => (environment.devTools ? true : inject(Router).createUrlTree(['/'])),
+        ],
         loadComponent: () => import('./features/dev/kitchen-sink').then((m) => m.KitchenSink),
       },
     ],

@@ -9,4 +9,9 @@ export interface Environment {
    * Supabase project. Leave it out on hosted builds until SMTP exists.
    */
   readonly emailSignIn?: boolean;
+  /**
+   * Shows the Aero kitchen-sink page. Set only in the local environment file.
+   * Hosted builds omit it, so `/dev/kitchen-sink` redirects home.
+   */
+  readonly devTools?: boolean;
 }
