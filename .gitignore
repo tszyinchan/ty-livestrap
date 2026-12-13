@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Phase 5 run notes (docs/panel.regression.md)
+docs/regression-runs/
+
 # Secrets and local environment (never commit)
 .env
 .env.*

@@ -77,8 +77,8 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - [x] Phase 1: skeleton (Angular 22, ESLint, .gitignore, supabase init, English .cursor/rules, LICENSE, NOTICE, README draft, this plan)
 - [x] Phase 2: backend baseline (core_* and livestrap_* migrations, RLS, RPCs, guest limits, redeem_invite_code, bucket), tested locally
 - [x] Phase 3: Aero design tokens + kitchen-sink page + UI primitives
-- [ ] Phase 4: port CG code to English, restructure routes (in progress: 4a–4e done; 4f Layer desk done; see section 15)
-- [ ] Phase 5: parity check (adapt cg.regression.md) including a real OBS Browser Source test
+- [x] Phase 4: port CG code to English, restructure routes (4a–4f done; see section 15). Locked-behavior rules from Jaxfr `cg.mdc` are not ported yet
+- [ ] Phase 5: parity check (`docs/panel.regression.md` is the English script; the owner still runs it, including a real OBS Browser Source)
 - [ ] Phase 6: public readiness (limits, cleanup, Turnstile, demo content, Finance decision, fonts, landing page, deploy to Cloudflare, keepalive)
 - [ ] Phase 7: portfolio integration (English README, GIF/video, architecture notes)
 - [ ] Phase 8 (optional): split large files, unit tests for pure util functions
@@ -140,4 +140,5 @@ Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, 
 - Local email templates (`supabase/templates/`, confirmation, magic link, email change) print the 6-digit code and keep the confirm link. The hosted project does not send email yet.
 - `environment.emailSignIn` (optional, true only in the local file) shows the email-code option. Hosted builds omit it until SMTP exists (Phase 6).
 - Panel (`features/panel`): `/panel` list, `/panel/new` and `/panel/:id` edit (Layer desk is a child route that renders in the Panel desk outlet). Material is replaced with Aero primitives (`appBtn`, `app-segmented`, `app-icon`, `appInput`, `ConfirmService`, CDK Dialog for the On air enlarge). Compact layer-card visibility switch stays local CSS (it was never Material). Unsaved-changes guard lives in `core/guards`. Demo copy uses fictional package names (not real broadcaster branding).
-- Layer desk (`/panel/:id/layer/:layerId`, also under `/panel/new`): ported with the Title desk, news queue, text style editor and anchor grid. Shared desk chrome is `_desk-ui.scss`. Bold / italic / underline / strike stay independent toggles (Segmented is single-select). Component style budget error is 12 kB because that shared chrome is inlined into the desk components.
+- Layer desk (`/panel/:id/layer/:layerId`, also under `/panel/new`): ported with the Title desk, news queue, text style editor and anchor grid. Shared desk chrome is `_desk-ui.scss`. Bold / italic / underline / strike stay independent toggles (Segmented is single-select). Component style budget error is 12 kB because that shared chrome is inlined into the desk components. A guest who uploads an image is told that upload needs a member account; the bucket policy is unchanged.
+- Phase 5 script: `docs/panel.regression.md` (English, LiveStrap routes, fictional package names, local member account). Scene ids follow the Jaxfr script. The owner runs it, including OBS. Run notes go in `docs/regression-runs/` (gitignored).
