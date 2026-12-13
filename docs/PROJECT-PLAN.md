@@ -77,7 +77,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - [x] Phase 1: skeleton (Angular 22, ESLint, .gitignore, supabase init, English .cursor/rules, LICENSE, NOTICE, README draft, this plan)
 - [x] Phase 2: backend baseline (core_* and livestrap_* migrations, RLS, RPCs, guest limits, redeem_invite_code, bucket), tested locally
 - [x] Phase 3: Aero design tokens + kitchen-sink page + UI primitives
-- [ ] Phase 4: port CG code to English, restructure routes (in progress: 4a domain, 4b services and auth, 4c renderers and overlay, 4d landing and sign-in done; see section 15)
+- [ ] Phase 4: port CG code to English, restructure routes (in progress: 4a–4d done; 4e package list + Panel edit done; Layer desk next; see section 15)
 - [ ] Phase 5: parity check (adapt cg.regression.md) including a real OBS Browser Source test
 - [ ] Phase 6: public readiness (limits, cleanup, Turnstile, demo content, Finance decision, fonts, landing page, deploy to Cloudflare, keepalive)
 - [ ] Phase 7: portfolio integration (English README, GIF/video, architecture notes)
@@ -139,3 +139,4 @@ Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, 
 - Local email templates (`supabase/templates/`, confirmation, magic link, email change) print the 6-digit code (`{{ .Token }}`) and keep the confirm link. The hosted project does not send email yet.
 - Local email templates (`supabase/templates/`, confirmation, magic link, email change) print the 6-digit code and keep the confirm link. The hosted project does not send email yet.
 - `environment.emailSignIn` (optional, true only in the local file) shows the email-code option. Hosted builds omit it until SMTP exists (Phase 6).
+- Panel (`features/panel`): `/panel` list, `/panel/new` and `/panel/:id` edit (Layer desk is a child route that renders in the Panel desk outlet). Material is replaced with Aero primitives (`appBtn`, `app-segmented`, `app-icon`, `appInput`, `ConfirmService`, CDK Dialog for the On air enlarge). Compact layer-card visibility switch stays local CSS (it was never Material). Unsaved-changes guard lives in `core/guards`. Demo copy uses fictional package names (not real broadcaster branding). Layer desk port is next.

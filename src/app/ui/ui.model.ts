@@ -14,7 +14,16 @@ export type IconName =
   | 'check-circle'
   | 'alert'
   | 'play'
-  | 'trash';
+  | 'trash'
+  | 'arrow-left'
+  | 'arrow-right'
+  | 'chevron-right'
+  | 'search'
+  | 'refresh'
+  | 'sliders'
+  | 'maximize'
+  | 'grip'
+  | 'cloud-check';
 
 export interface SegmentedOption<T extends string | number> {
   value: T;

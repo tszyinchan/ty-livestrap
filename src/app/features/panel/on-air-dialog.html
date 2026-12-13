@@ -1,0 +1,29 @@
+<div class="on-air-dialog">
+  <header class="on-air-head">
+    <h2 class="on-air-title">On air</h2>
+    @if (data.packageName) {
+      <span class="on-air-name">{{ data.packageName }}</span>
+    }
+    <app-segmented
+      label="On air backdrop"
+      [options]="backdropOptions"
+      [value]="livestrap.packageBackdrop()"
+      (valueChange)="livestrap.packageBackdrop.set($event)"
+    />
+    <button
+      appBtn
+      type="button"
+      iconOnly
+      title="Close"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <app-icon name="close" size="sm" />
+    </button>
+  </header>
+  <app-livestrap-output-frame
+    [token]="data.token"
+    [backdrop]="livestrap.packageBackdrop()"
+    [wide]="true"
+  />
+</div>

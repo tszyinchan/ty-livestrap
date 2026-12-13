@@ -31,27 +31,8 @@ export const routes: Routes = [
         path: 'panel',
         // Guests and registered users. Visitors without a session go to the landing page.
         canActivate: [lazyAuthGuard],
-        children: [
-          {
-            path: '',
-            pathMatch: 'full',
-            loadComponent: () => import('./features/panel/panel-list').then((m) => m.PanelList),
-          },
-          {
-            path: ':id',
-            children: [
-              {
-                path: '',
-                pathMatch: 'full',
-                loadComponent: () => import('./features/panel/panel-edit').then((m) => m.PanelEdit),
-              },
-              {
-                path: 'layer/:layerId',
-                loadComponent: () => import('./features/panel/layer-desk').then((m) => m.LayerDesk),
-              },
-            ],
-          },
-        ],
+        loadChildren: () =>
+          import('./features/panel/panel.routes').then((m) => m.PANEL_ROUTES),
       },
       {
         // Dev-only page for judging the Aero look and testing blur performance.

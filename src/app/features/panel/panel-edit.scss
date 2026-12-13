@@ -1,0 +1,526 @@
+/// Width at which the monitor bar goes from stacked (960 screen) to side by side (1920).
+$ls-panel-wide: 1120px;
+
+:host {
+  display: block;
+  height: calc(100vh - 48px);
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.ls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--aero-surface);
+  color: var(--aero-text);
+  font-family: var(--aero-font);
+  border: 1px solid var(--aero-glass-border);
+  border-radius: var(--aero-radius-lg);
+  box-shadow: var(--aero-shadow-window);
+
+  --ls-mon-w: 144px;
+}
+
+// ---- Monitor bar + Package settings ----
+
+// One row: [Package + mode] [Preview · Take · Program] [status] [settings groups].
+// Wide screens keep it on one row; narrow screens wrap the groups under the monitors.
+.ls-topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 10px 16px;
+  background: var(--aero-surface-raised);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--aero-text) 6%, transparent);
+
+  --ls-take-w: 92px;
+}
+
+@container (min-width: #{$ls-panel-wide}) {
+  .ls-panel {
+    --ls-mon-w: 160px;
+  }
+
+  .ls-topbar {
+    gap: 8px 16px;
+  }
+
+  .ls-settings-btn,
+  .ls-settings-scrim {
+    display: none;
+  }
+}
+
+.ls-title-col {
+  display: flex;
+  flex: 0 0 260px;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ls-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ls-title-label {
+  flex-shrink: 0;
+  font: 600 15px / 1.2 var(--aero-font);
+  color: var(--aero-text);
+}
+
+// Preview · Take · Program in both modes (Direct only disables Take), so the bar
+// never changes width when the mode switches and the monitors are always there.
+.ls-monitor-bar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.ls-mon {
+  flex: 0 0 var(--ls-mon-w);
+  width: var(--ls-mon-w);
+  min-width: 0;
+}
+
+.ls-take {
+  display: flex;
+  flex: 0 0 var(--ls-take-w);
+  width: var(--ls-take-w);
+  align-items: center;
+  justify-content: center;
+}
+
+// Take is the one hero control on the bar: tall, same height as the monitors.
+.ls-take-btn {
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  padding: 0 10px 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+// Fixed slot so Unsaved / Taking… / On air ×N never nudge what sits beside it.
+.ls-sync-slot {
+  display: inline-flex;
+  flex: 0 0 104px;
+  align-items: center;
+}
+
+// Settings: each control sits under its small label, all on one line.
+.ls-pkg-settings {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 14px;
+  min-width: 0;
+}
+
+// Half window: the settings float in a glass card under the bar, opened by the icon.
+.ls-settings-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+@container (max-width: #{$ls-panel-wide - 1px}) {
+  .ls-settings-btn {
+    margin-left: auto;
+  }
+
+  .ls-pkg-settings {
+    display: none;
+    position: absolute;
+    top: calc(100% - 2px);
+    right: 16px;
+    z-index: 20;
+    flex: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 12px;
+    width: min(340px, calc(100% - 32px));
+    padding: 14px 16px;
+    box-sizing: border-box;
+    border: 1px solid var(--aero-border);
+    border-radius: var(--aero-radius-md);
+    background: var(--aero-surface-raised);
+    box-shadow: var(--aero-shadow-pop);
+  }
+
+  .ls-pkg-settings.open {
+    display: flex;
+  }
+
+  .ls-group-appear {
+    min-width: 0;
+  }
+
+  .ls-kicker-gap {
+    display: none;
+  }
+}
+
+.ls-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.ls-group-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// Appear reserves room for the ms box, so Fade / Cut does not move Look and the rest.
+.ls-group-appear {
+  min-width: 164px;
+}
+
+.ls-kicker-gap {
+  visibility: hidden;
+}
+
+.ls-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--aero-text-muted);
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.ls-back:hover {
+  color: var(--aero-text);
+  background: color-mix(in srgb, var(--aero-text-muted) 14%, transparent);
+}
+
+.ls-name {
+  flex: 1 1 140px;
+  min-width: 100px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.ls-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  font-size: 12px;
+  line-height: 28px;
+  color: var(--aero-text-muted);
+}
+
+.ls-sync.unsaved {
+  color: var(--aero-danger);
+}
+
+.ls-sync.ok {
+  color: var(--aero-accent-strong);
+}
+
+.ls-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--aero-text-muted);
+}
+
+.ls-duration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.ls-duration span {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--aero-text-muted);
+}
+
+.ls-duration input {
+  width: 64px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 1px solid var(--aero-border);
+  border-top-color: var(--aero-border-strong);
+  border-radius: var(--aero-radius-sm);
+  background: var(--aero-surface-raised);
+  box-shadow: inset 0 1px 2px rgb(20 50 90 / 0.18);
+  color: var(--aero-text);
+  font: 13px var(--aero-font);
+}
+
+.ls-duration input:focus {
+  outline: none;
+  border-color: var(--aero-accent-strong);
+  box-shadow: var(--aero-focus-ring);
+}
+
+// ---- Layers strip ----
+
+.ls-layers-strip {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--aero-surface) 88%, var(--aero-surface-raised));
+  border-top: 1px solid var(--aero-border);
+  border-bottom: 1px solid var(--aero-border);
+}
+
+.ls-strip-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.ls-strip {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 0;
+}
+
+// Each card's monitor matches the bar monitors (--ls-mon-w).
+.ls-card {
+  display: flex;
+  flex: 0 0 var(--ls-mon-w);
+  flex-direction: column;
+  width: var(--ls-mon-w);
+  min-width: var(--ls-mon-w);
+  max-width: var(--ls-mon-w);
+  border: 1px solid var(--aero-border);
+  border-radius: var(--aero-radius-sm);
+  background: var(--aero-surface-raised);
+  cursor: pointer;
+}
+
+.ls-card.cdk-drag-placeholder {
+  opacity: 0.4;
+}
+
+.ls-card:hover {
+  border-color: var(--aero-text-muted);
+}
+
+.ls-card.selected {
+  border-color: var(--aero-accent);
+}
+
+.ls-card.off .ls-card-stage {
+  opacity: 0.38;
+}
+
+.ls-card-monitor {
+  position: relative;
+}
+
+.ls-card-stage {
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.ls-card-stage app-mix-preview {
+  display: block;
+  width: 100%;
+}
+
+.ls-card-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  min-height: 32px;
+  border-top: 1px solid var(--aero-border);
+}
+
+.ls-card-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 12px var(--aero-font);
+  color: var(--aero-text);
+}
+
+// Reuses .ls-card + monitor + bar for the exact same outer box as tiles.
+.ls-card.ls-add-slot {
+  position: relative;
+  cursor: default;
+  border-color: transparent;
+  background: transparent;
+}
+
+.ls-card.ls-add-slot:hover {
+  border-color: transparent;
+}
+
+.ls-add-slot .ls-card-monitor,
+.ls-add-slot .ls-card-bar {
+  visibility: hidden;
+}
+
+// Same 16:9 host as app-stage inside a tile.
+.ls-add-stage-spacer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+// Cover the shell's 1px border so the dotted outer edge matches sibling cards.
+.ls-add-card {
+  position: absolute;
+  inset: -1px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 2px dotted var(--aero-border-strong);
+  border-radius: var(--aero-radius-sm);
+  background: var(--aero-surface-raised);
+}
+
+.ls-add-select {
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  max-height: 28px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 1px solid var(--aero-border);
+  border-radius: var(--aero-radius-sm);
+  background: var(--aero-surface-raised);
+  color: var(--aero-text);
+  font: 12px var(--aero-font);
+}
+
+.ls-add-select:focus {
+  outline: none;
+  border-color: var(--aero-accent-strong);
+  box-shadow: var(--aero-focus-ring);
+}
+
+.ls-add-btn {
+  align-self: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  color: var(--aero-border-strong);
+}
+
+.ls-drag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--aero-text-muted);
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.ls-switch {
+  width: 36px;
+  height: 20px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0;
+  background: var(--aero-border);
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ls-switch.on {
+  background: var(--aero-accent);
+}
+
+.ls-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--aero-text-on-accent);
+}
+
+.ls-switch.on .ls-switch-thumb {
+  transform: translateX(16px);
+}
+
+// ---- Layer panel (router outlet) ----
+
+// Leftover viewport after the monitor bar and the layers strip. The desk fills
+// that box; its tab panel scrolls when the controls do not fit.
+.ls-desk {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px 16px 16px;
+}
+
+.ls-desk > app-layer-desk {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ls-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--aero-text-muted);
+}

@@ -15,6 +15,18 @@ const ICON_PATHS: Record<IconName, readonly string[]> = {
   alert: ['M12 3.5l9.5 16.5h-19z', 'M12 10v4.5', 'M12 17.5h.01'],
   play: ['M7 4.5v15l12-7.5z'],
   trash: ['M4 7h16', 'M9 7V4.5h6V7', 'M6.5 7l1 13h9l1-13', 'M10 11v6', 'M14 11v6'],
+  'arrow-left': ['M19 12H5', 'M11 6l-6 6 6 6'],
+  'arrow-right': ['M5 12h14', 'M13 6l6 6-6 6'],
+  'chevron-right': ['M9 6l6 6-6 6'],
+  search: ['M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z', 'M15.5 15.5L20 20'],
+  refresh: ['M19.5 12a7.5 7.5 0 1 1-2.2-5.3', 'M19.5 4.5v4h-4'],
+  sliders: ['M4 7h9', 'M17 7h3', 'M15 5v4', 'M4 17h3', 'M11 17h9', 'M9 15v4'],
+  maximize: ['M14 4h6v6', 'M20 4l-7 7', 'M10 20H4v-6', 'M4 20l7-7'],
+  grip: ['M9 6h.01', 'M15 6h.01', 'M9 12h.01', 'M15 12h.01', 'M9 18h.01', 'M15 18h.01'],
+  'cloud-check': [
+    'M7 18.5h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18.5z',
+    'M9.5 14l2 2 3.5-4',
+  ],
 };
 
 @Component({

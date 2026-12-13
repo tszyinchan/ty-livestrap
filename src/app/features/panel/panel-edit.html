@@ -1,0 +1,314 @@
+<div class="ls-panel">
+  @if (item(); as pkg) {
+    <!-- One monitor bar row: Package + mode | Preview, Take, Program | settings. -->
+    <header class="ls-topbar">
+      <div class="ls-title-col">
+        <div class="ls-title-row">
+          <a
+            class="ls-back"
+            [routerLink]="returnUrl"
+            title="Back to package list"
+            aria-label="Back to package list"
+          >
+            <app-icon name="arrow-left" size="sm" />
+          </a>
+          <span class="ls-title-label">Package:</span>
+          <input
+            class="ls-name"
+            appInput
+            [(ngModel)]="pkg.name"
+            placeholder="Station One, City Desk, Live show…"
+            aria-label="Package name"
+          />
+        </div>
+        <div class="ls-title-row">
+          <app-segmented
+            label="Edit mode"
+            [options]="editModeOptions"
+            [value]="editMode()"
+            (valueChange)="setEditMode($event)"
+          />
+          <span class="ls-sync-slot">
+            @if (syncStatus() === 'unsaved') {
+              <span class="ls-sync unsaved">
+                <app-icon name="alert" size="sm" />
+                Unsaved
+              </span>
+            } @else if (syncStatus() === 'loading') {
+              <span class="ls-sync">{{ packageId ? 'Taking…' : 'Creating…' }}</span>
+            } @else if (syncStatus() === 'up-to-date') {
+              <span class="ls-sync ok">
+                <app-icon name="cloud-check" size="sm" />
+                On air
+                @if (onAirLayerCount() > 0) {
+                  ×{{ onAirLayerCount() }}
+                }
+              </span>
+            }
+          </span>
+        </div>
+      </div>
+
+      <!-- Both monitors in both modes. Direct auto-saves, so Take stays but is disabled. -->
+      <div class="ls-monitor-bar">
+        <div class="ls-mon" title="Preview">
+          <app-mix-preview
+            [wide]="true"
+            [layers]="layers()"
+            [packageLook]="pendingLook()"
+            [durationMs]="packageDurationMs()"
+            [backdrop]="packageBackdrop()"
+          />
+        </div>
+        <div class="ls-take">
+          <button
+            appBtn
+            variant="primary"
+            type="button"
+            class="ls-take-btn"
+            [disabled]="isTakeDisabled()"
+            [attr.title]="isDirectMode() && packageId ? 'Direct mode saves by itself' : null"
+            (click)="onSave()"
+          >
+            {{ packageId ? 'Take' : 'Create' }}
+            @if (packageId) {
+              <app-icon name="arrow-right" size="sm" />
+            }
+          </button>
+        </div>
+        <div class="ls-mon" title="Program">
+          <app-livestrap-output-frame
+            [wide]="true"
+            [token]="onAirToken()"
+            [backdrop]="packageBackdrop()"
+          />
+        </div>
+      </div>
+
+      <!-- Half window: settings collapse into a floating panel behind this icon. -->
+      <button
+        type="button"
+        class="ls-settings-btn"
+        appBtn
+        iconOnly
+        aria-haspopup="dialog"
+        aria-label="Package settings"
+        title="Package settings"
+        [attr.aria-expanded]="settingsOpen()"
+        (click)="toggleSettings()"
+      >
+        <app-icon name="sliders" size="sm" />
+      </button>
+      @if (settingsOpen()) {
+        <button
+          type="button"
+          class="ls-settings-scrim"
+          aria-label="Close package settings"
+          (click)="closeSettings()"
+        ></button>
+      }
+
+      <div class="ls-pkg-settings" [class.open]="settingsOpen()">
+        <div class="ls-group">
+          <span class="ls-kicker">Channel／Source</span>
+          <app-segmented
+            label="Package role"
+            [options]="roleOptions"
+            [value]="pkg.role!"
+            (valueChange)="setRole($event)"
+          />
+        </div>
+        <div class="ls-group ls-group-appear">
+          <span class="ls-kicker">Appear</span>
+          <div class="ls-group-row">
+            <app-segmented
+              label="Package appear"
+              [options]="appearOptions"
+              [value]="isCut() ? 'cut' : 'fade'"
+              (valueChange)="onAppear($event)"
+            />
+            @if (!isCut()) {
+              <label class="ls-field ls-duration">
+                <input
+                  type="number"
+                  appWheel
+                  [min]="cutMs"
+                  [max]="maxDurationMs"
+                  [appWheelMin]="wheelMinMs"
+                  [appWheelFine]="10"
+                  [appWheelCoarse]="500"
+                  step="50"
+                  [(ngModel)]="pkg.duration_ms"
+                  (ngModelChange)="onDurationMsChange($event)"
+                  (appWheelChange)="onDurationMsChange($event)"
+                  aria-label="Appear fade ms"
+                />
+                <span>ms</span>
+              </label>
+            }
+          </div>
+        </div>
+        <div class="ls-group">
+          <span class="ls-kicker">Look</span>
+          <app-segmented
+            label="Package look"
+            [options]="lookOptions"
+            [value]="pkg.look!"
+            (valueChange)="onLook($event)"
+          />
+        </div>
+        <div class="ls-group">
+          <span class="ls-kicker">Monitor</span>
+          <div class="ls-group-row">
+            <app-segmented
+              label="Stage backdrop"
+              [options]="backdropOptions"
+              [value]="packageBackdrop()"
+              (valueChange)="packageBackdrop.set($event)"
+            />
+            <button
+              appBtn
+              type="button"
+              iconOnly
+              [disabled]="!onAirToken()"
+              title="Enlarge Program"
+              aria-label="Enlarge Program"
+              (click)="openOnAirDialog()"
+            >
+              <app-icon name="maximize" size="sm" />
+            </button>
+          </div>
+        </div>
+        <div class="ls-group">
+          <span class="ls-kicker ls-kicker-gap" aria-hidden="true">&nbsp;</span>
+          <div class="ls-group-row">
+            <button
+              appBtn
+              type="button"
+              [disabled]="!packageOutputUrl()"
+              title="Copy OBS URL"
+              (click)="copyPackageOutput()"
+            >
+              Copy OBS
+            </button>
+            @if (packageId) {
+              <button appBtn variant="danger" type="button" (click)="onDelete()">
+                Delete package
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Layers strip: always visible between the monitor bar and the layer panel. -->
+    <section class="ls-layers-strip">
+      <div class="ls-strip-row">
+        <div
+          class="ls-strip"
+          cdkDropList
+          cdkDropListOrientation="horizontal"
+          [cdkDropListData]="layers()"
+          (cdkDropListDropped)="onLayerDrop($event)"
+        >
+          @for (layer of layers(); track layer.clientId) {
+            <article
+              class="ls-card"
+              cdkDrag
+              tabindex="0"
+              role="button"
+              [class.off]="!layer.visible"
+              [class.selected]="layer.clientId === selectedLayerId()"
+              [attr.aria-pressed]="layer.clientId === selectedLayerId()"
+              (cdkDragStarted)="onLayerDragStarted()"
+              (click)="openLayer(layer)"
+              (keydown.enter)="openLayer(layer)"
+              (keydown.space)="$event.preventDefault(); openLayer(layer)"
+            >
+              <div class="ls-card-monitor">
+                <div class="ls-card-stage">
+                  <app-mix-preview
+                    [wide]="true"
+                    [forceVisible]="true"
+                    [layers]="[layer]"
+                    [packageLook]="pendingLook()"
+                    [backdrop]="packageBackdrop()"
+                  />
+                </div>
+              </div>
+              <div class="ls-card-bar">
+                <button
+                  type="button"
+                  class="ls-drag"
+                  cdkDragHandle
+                  (click)="$event.stopPropagation()"
+                  aria-label="Reorder layer"
+                >
+                  <app-icon name="grip" size="sm" />
+                </button>
+                <button
+                  type="button"
+                  class="ls-switch"
+                  [class.on]="layer.visible"
+                  role="switch"
+                  [attr.aria-checked]="layer.visible"
+                  [attr.aria-label]="'Show ' + layerDisplayName(layer)"
+                  (click)="toggleVisible(layer, $event)"
+                >
+                  <span class="ls-switch-thumb"></span>
+                </button>
+                <span class="ls-card-name" [title]="layerDisplayName(layer)">
+                  {{ layerDisplayName(layer) }}
+                </span>
+              </div>
+            </article>
+          }
+        </div>
+        <!-- Same .ls-card shell as tiles so outer height matches; controls overlay it. -->
+        <article class="ls-card ls-add-slot">
+          <div class="ls-card-monitor" aria-hidden="true">
+            <div class="ls-card-stage">
+              <div class="ls-add-stage-spacer"></div>
+            </div>
+          </div>
+          <div class="ls-card-bar" aria-hidden="true">
+            <span class="ls-drag"></span>
+          </div>
+          <div class="ls-add-card">
+            <select
+              class="ls-add-select"
+              [appWheelSelect]="addTypeValues"
+              [ngModel]="addType()"
+              (ngModelChange)="setAddType($event)"
+              (appWheelChange)="setAddType($event)"
+              aria-label="Layer type"
+            >
+              @for (el of catalog; track el.type) {
+                <option [value]="el.type" [disabled]="!el.shipped">
+                  {{ el.label }}
+                </option>
+              }
+            </select>
+            <button
+              appBtn
+              type="button"
+              class="ls-add-btn"
+              iconOnly
+              aria-label="Add layer"
+              (click)="addElement(addType())"
+            >
+              <app-icon name="plus" size="lg" />
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ls-desk">
+      <router-outlet />
+      @if (!selectedLayerId()) {
+        <p class="ls-hint">Select a layer to edit it here.</p>
+      }
+    </section>
+  }
+</div>

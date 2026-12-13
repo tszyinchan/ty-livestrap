@@ -1,0 +1,41 @@
+.on-air-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--aero-surface);
+  color: var(--aero-text);
+  font-family: var(--aero-font);
+  border: 1px solid var(--aero-glass-border);
+  border-radius: var(--aero-radius-lg);
+  box-shadow: var(--aero-shadow-window);
+}
+
+.on-air-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+
+.on-air-title {
+  margin: 0;
+  flex-shrink: 0;
+  font: 600 17px / 1.2 var(--aero-font);
+  letter-spacing: 0.01em;
+  color: var(--aero-text);
+}
+
+.on-air-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--aero-text-muted);
+}
+
+.on-air-head button[appBtn] {
+  margin-left: auto;
+}

@@ -1,0 +1,88 @@
+<app-window title="Packages">
+  <div windowActions class="list-actions">
+    <button
+      appBtn
+      type="button"
+      [disabled]="livestrap.loading()"
+      (click)="refresh()"
+    >
+      <app-icon name="refresh" size="sm" />
+      Refresh
+    </button>
+    <button
+      appBtn
+      variant="primary"
+      type="button"
+      [disabled]="livestrap.loading()"
+      (click)="newPackage()"
+    >
+      <app-icon name="plus" size="sm" />
+      New package
+    </button>
+  </div>
+
+  <div class="standard-list-view">
+    <div class="list-search-container">
+      <label class="list-search">
+        <app-icon name="search" size="sm" />
+        <input
+          appInput
+          type="search"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          placeholder="Search packages by name…"
+          aria-label="Search packages by name"
+        />
+        @if (searchQuery()) {
+          <button
+            appBtn
+            type="button"
+            iconOnly
+            aria-label="Clear search"
+            (click)="searchQuery.set('')"
+          >
+            <app-icon name="close" size="sm" />
+          </button>
+        }
+      </label>
+    </div>
+
+    <div class="list-container">
+      @for (item of listVm(); track item.id) {
+        <a class="item-link" [routerLink]="['/panel', item.id]">
+          <div class="item-content">
+            <div class="item-info-group">
+              <span class="main-text">{{ item.name }}</span>
+              <span class="sub-text">{{ item.layerSummary || 'No layers' }}</span>
+            </div>
+            <div class="item-status-group">
+              <span class="status-tag" [class.source]="item.role === Source">
+                {{ item.roleLabel }}
+              </span>
+              <app-icon name="chevron-right" size="sm" />
+            </div>
+          </div>
+        </a>
+      } @empty {
+        @if (!livestrap.loading()) {
+          <div class="empty-placeholder">
+            @if (searchQuery()) {
+              No packages found matching your criteria.
+            } @else {
+              No packages yet. Make Station One, City Desk, or any other package —
+              they pick Elements from the same catalog.
+            }
+          </div>
+        }
+      }
+    </div>
+
+    <footer class="list-footer" [hidden]="livestrap.loading() || listVm().length === 0">
+      <div class="divider"></div>
+      <span class="count-text">TOTAL {{ listVm().length }} ITEMS</span>
+      @if (livestrap.loading()) {
+        <app-spinner size="sm" />
+      }
+    </footer>
+  </div>
+</app-window>
