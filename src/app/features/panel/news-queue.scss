@@ -1,3 +1,4 @@
+@use './desk-ui' as desk;
 
 :host {
   display: flex;
@@ -184,38 +185,7 @@
   cursor: grab;
 }
 
-.ls-switch {
-  width: 44px;
-  height: 24px;
-  border: 0;
-  border-radius: 12px;
-  padding: 0;
-  background: var(--aero-border);
-  position: relative;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.ls-switch.on {
-  background: var(--aero-accent);
-}
-
-.ls-switch-thumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--aero-text-on-accent);
-}
-
-.ls-switch.on .ls-switch-thumb {
-  transform: translateX(20px);
-}
-
-
-
+@include desk.compact-switch(44px, 24px, 20px);
 
 
 .cdk-drag-placeholder {

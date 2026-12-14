@@ -65,10 +65,9 @@ The hosted build overwrites `src/environments/environment.ts` from `SUPABASE_URL
 
 These need you, not another code pass:
 
-- Run `docs/panel.regression.md`, including one OBS Browser Source at 1920×1080
 - Point `livestrap.tychan.net` at Cloudflare without changing the tychan.net MX records
-- Create the Cloudflare Worker variables above, and enable `pg_cron` on the hosted project if you want the 14-day guest cleanup to run by itself
-- Add a Turnstile site key before anonymous sign-in is public
+- Create the Cloudflare Worker variables above, and enable `pg_cron` on the hosted project before `supabase db push` if you want the 14-day guest cleanup to schedule itself
+- Leave Auth captcha off. The client does not send a Turnstile token yet
 - Record a short GIF for the portfolio page
 
 ## Documentation

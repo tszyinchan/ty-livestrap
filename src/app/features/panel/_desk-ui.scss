@@ -1,14 +1,65 @@
+@use 'sass:math';
+@use '../../ui/aero/mixins' as aero;
 
-// Shared Layer desk chrome: VB.NET TabControl tabs, one panel with divider-line
-// sections, content / style page grids, and the compact controls. Used by the
-// generic Layer desk (`ls-layer-edit`) and the Title desk (`ls-title-desk`).
+// Shared Layer desk chrome: Windows tab control, one panel with divider-line sections,
+// content / style page grids, and the compact controls. Used by the generic
+// Layer desk (`ls-layer-edit`) and the Title desk (`ls-title-desk`).
 // The including component's host must be a size container (`container-type:
 // inline-size`) so the page grids can switch on the desk width, not the window.
 
 $ls-control-height: 28px;
 $vb-border: var(--aero-border);
 $vb-active-bg: var(--aero-surface-raised);
-$vb-inactive-bg: color-mix(in srgb, var(--aero-surface-raised) 86%, var(--aero-text));
+
+// Glossy pill used by the layer strip, the desk, and the news queue.
+// The thumb is 4px shorter than the track, so a 1px border still leaves a 1px gap.
+@mixin compact-switch($width, $height, $thumb) {
+  $inset: math.div($height - $thumb - 2px, 2);
+  $travel: $width - $height;
+
+  .ls-switch {
+    box-sizing: border-box;
+    width: $width;
+    height: $height;
+    padding: 0;
+    border: 1px solid #707070;
+    border-radius: math.div($height, 2);
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+    appearance: none;
+    @include aero.gloss(#dcdcdc, #cfcfcf, #c2c2c2, #d6d6d6);
+  }
+
+  .ls-switch.on {
+    border-color: #1d4f86;
+    @include aero.gloss(#78b7f0, #4b97e0, #2f7fd1, #2a6fb8);
+  }
+
+  .ls-switch-thumb {
+    position: absolute;
+    top: $inset;
+    left: $inset;
+    box-sizing: border-box;
+    width: $thumb;
+    height: $thumb;
+    border: 1px solid #6d6d6d;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffffff 0%, #e4e4e4 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95);
+    transition: transform 0.15s;
+  }
+
+  .ls-switch.on .ls-switch-thumb {
+    transform: translateX($travel);
+  }
+
+  @include aero.reduced-motion {
+    .ls-switch-thumb {
+      transition: none;
+    }
+  }
+}
 
 /// Width at which the desk goes from stacked (960 screen) to side by side (1920).
 $ls-desk-wide: 1120px;
@@ -18,7 +69,8 @@ $ls-desk-monitor-wide: 448px;
 $ls-desk-monitor-narrow: 480px;
 
 @mixin desk-ui {
-  // ---- VB.NET TabControl style (big 40px / small 30px) ----
+  // ---- Windows tab control. The active tab is taller, with a rounded top.
+  // Inactive tabs are shorter, square, and keep the bottom rule.
 
   .vb-tabs {
     position: relative;
@@ -26,43 +78,52 @@ $ls-desk-monitor-narrow: 480px;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 2px;
+    gap: 0;
     padding: 0 6px;
   }
 
   .vb-tab {
     box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex: none;
-    margin: 0;
-    padding: 0 16px;
-    border: 1px solid $vb-border;
-    border-bottom: 0;
-    border-radius: 4px 4px 0 0;
-    background: $vb-inactive-bg;
-    color: var(--aero-text-muted);
+    margin: 0 0 -1px;
+    padding: 0 14px;
+    border: 1px solid #8d8d8d;
+    border-radius: 0;
+    color: var(--aero-text);
     font: 13px var(--aero-font);
+    line-height: 1.3;
     cursor: pointer;
+    appearance: none;
+    @include aero.gloss(#f6f6f6, #ececec, #dcdcdc, #cdcdcd);
+
+    & + & {
+      margin-left: -1px;
+    }
 
     &:hover:not(.active) {
-      color: var(--aero-text);
+      border-color: #3c7fb1;
+      @include aero.gloss(#eaf6fd, #d9f0fc, #bee6fd, #a7d9f5);
     }
 
     &.active {
       position: relative;
       z-index: 2;
-      margin-bottom: -1px;
-      padding-bottom: 1px;
-      background: $vb-active-bg;
+      border-radius: 3px 3px 0 0;
+      border-bottom-color: var(--aero-surface-raised);
+      background: var(--aero-surface-raised);
+      box-shadow: none;
       color: var(--aero-text);
-      font-weight: 600;
     }
   }
 
   .vb-big .vb-tab {
-    height: 32px;
+    height: 26px;
 
     &.active {
-      height: 40px;
+      height: 32px;
     }
   }
 
@@ -71,12 +132,12 @@ $ls-desk-monitor-narrow: 480px;
   }
 
   .vb-small .vb-tab {
-    height: 24px;
-    padding: 0 12px;
+    height: 22px;
+    padding: 0 10px;
     font-size: 12px;
 
     &.active {
-      height: 30px;
+      height: 26px;
     }
   }
 
@@ -88,8 +149,8 @@ $ls-desk-monitor-narrow: 480px;
     min-width: 0;
     box-sizing: border-box;
     padding: 12px;
-    border: 1px solid $vb-border;
-    border-radius: 0 4px 4px 4px;
+    border: 1px solid #8d8d8d;
+    border-radius: 0 2px 2px 2px;
     background: $vb-active-bg;
   }
 
@@ -352,35 +413,7 @@ $ls-desk-monitor-narrow: 480px;
     color: var(--aero-text-muted);
   }
 
-  .ls-switch {
-    width: 44px;
-    height: 24px;
-    border: 0;
-    border-radius: 12px;
-    padding: 0;
-    background: var(--aero-border);
-    position: relative;
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-
-  .ls-switch.on {
-    background: var(--aero-accent);
-  }
-
-  .ls-switch-thumb {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: var(--aero-text-on-accent);
-  }
-
-  .ls-switch.on .ls-switch-thumb {
-    transform: translateX(20px);
-  }
+  @include compact-switch(44px, 24px, 20px);
 
   .ls-outline-row {
     display: inline-flex;

@@ -1,3 +1,5 @@
+@use './desk-ui' as desk;
+
 /// Width at which the monitor bar goes from stacked (960 screen) to side by side (1920).
 $ls-panel-wide: 1120px;
 
@@ -482,35 +484,7 @@ $ls-panel-wide: 1120px;
   flex-shrink: 0;
 }
 
-.ls-switch {
-  width: 36px;
-  height: 20px;
-  border: 0;
-  border-radius: 10px;
-  padding: 0;
-  background: var(--aero-border);
-  position: relative;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.ls-switch.on {
-  background: var(--aero-accent);
-}
-
-.ls-switch-thumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--aero-text-on-accent);
-}
-
-.ls-switch.on .ls-switch-thumb {
-  transform: translateX(16px);
-}
+@include desk.compact-switch(36px, 20px, 16px);
 
 // ---- Layer panel (router outlet) ----
 

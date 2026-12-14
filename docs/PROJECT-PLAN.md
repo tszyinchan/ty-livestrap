@@ -78,8 +78,8 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - [x] Phase 2: backend baseline (core_* and livestrap_* migrations, RLS, RPCs, guest limits, redeem_invite_code, bucket), tested locally
 - [x] Phase 3: Aero design tokens + kitchen-sink page + UI primitives
 - [x] Phase 4: port CG code to English, restructure routes (4a–4f done; locked behavior is in `.cursor/rules/livestrap.mdc` and `panel-ui.mdc`; see section 15)
-- [ ] Phase 5: parity check (`docs/panel.regression.md`; the owner runs it, including a real OBS Browser Source)
-- [ ] Phase 6: public readiness (code in section 16; deploy, DNS, Turnstile, and the regression run are still the owner's)
+- [x] Phase 5: parity check (`docs/panel.regression.md`; the owner ran it, including a real OBS Browser Source)
+- [ ] Phase 6: public readiness (code in section 16; deploy, DNS, and hosted checks are still the owner's)
 - [x] Phase 7: English README and architecture notes. A portfolio GIF is still for the owner to record
 - [ ] Phase 8 (optional): split large files, unit tests for pure util functions
 - [ ] Later: retire CG from Jaxfr only after I have used LiveStrap for real (hide launcher tile first, back up, then remove)
@@ -150,5 +150,6 @@ Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, 
 - `/dev/kitchen-sink` loads only when `environment.devTools` is true. The local file sets it. The hosted build command does not, so that path redirects to `/`.
 - Stale guests: `livestrap_cleanup_stale_guests` deletes anonymous `auth.users` whose last sign-in is older than 14 days. Packages cascade. The client cannot call it. The migration schedules it with `pg_cron` when that extension exists, daily at 04:15 UTC. Local Docker usually has no `pg_cron`; the function is still there.
 - Keepalive: `workers/keepalive.js` serves the static build and, once a day, reads one row from `livestrap_guest_limit` so the hosted project does not pause. `SUPABASE_URL` and `SUPABASE_KEY` are Worker variables (publishable key only).
-- Not done until the owner does them: `npx wrangler deploy`, DNS for `livestrap.tychan.net` without touching the tychan.net MX records, a Turnstile site key for anonymous sign-in, enabling `pg_cron` on the hosted project, and the regression run in `docs/panel.regression.md` including OBS.
+- Not done until the owner does them: `npx wrangler deploy`, DNS for `livestrap.tychan.net` without touching the tychan.net MX records, and enabling `pg_cron` on the hosted project before `supabase db push` (otherwise schedule the cleanup by hand). The Phase 5 regression, including OBS, is done.
+- Turnstile stays off for this launch. `signInAnonymously` sends no captcha token. Turning captcha on in the Auth dashboard rejects every guest sign-in until the client is wired.
 - Email one-time code stays off on the hosted project until SMTP exists. Whether to ship it at launch is still open.
