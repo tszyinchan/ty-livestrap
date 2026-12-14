@@ -19,7 +19,8 @@ const layerDeskRoute = {
 };
 
 /**
- * `/panel` (package list), `/panel/new`, `/panel/:id`, `/panel/:id/layer/:layerId`.
+ * `/panel` (package list), `/panel/:id`, `/panel/:id/layer/:layerId`.
+ * A new package is named and saved from the list, then opened here.
  * The Layer desk is a child of the Panel, so it renders inside the Panel's desk area.
  */
 export const PANEL_ROUTES: Routes = [
@@ -30,9 +31,8 @@ export const PANEL_ROUTES: Routes = [
   },
   {
     path: 'new',
-    loadComponent: () => import('./panel-edit').then((m) => m.PanelEdit),
-    canDeactivate: [packageUnsavedGuard],
-    children: [layerDeskRoute],
+    redirectTo: '/panel',
+    pathMatch: 'full',
   },
   {
     path: ':id',

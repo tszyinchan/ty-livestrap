@@ -189,6 +189,12 @@ export class PanelEdit implements OnInit, OnDestroy, DoCheck, HasUnsavedChanges 
     return this.livestrap.isDirectEditMode();
   }
 
+  nameTaken(): boolean {
+    const item = this.item();
+    if (!item) return false;
+    return this.livestrap.isPackageNameTaken(item.name ?? '', item.id);
+  }
+
   isStudioMode(): boolean {
     return this.editMode() === PackageEditMode.Studio;
   }
@@ -230,6 +236,9 @@ export class PanelEdit implements OnInit, OnDestroy, DoCheck, HasUnsavedChanges 
           this.router.navigateByUrl(this.returnUrl);
           return;
         }
+        // A check may have run against the previous draft while this load
+        // was in flight. The loaded row is the saved mix.
+        this.isDirty.set(false);
         this.dropMissingLayerRoute();
       });
       return;

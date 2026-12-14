@@ -252,6 +252,19 @@ export class LivestrapService {
     }
   }
 
+  /**
+   * Another of this user's packages already uses the name.
+   * Comparison ignores case and surrounding spaces. Soft-deleted rows are
+   * not in the loaded list, so they do not count.
+   */
+  isPackageNameTaken(name: string, exceptId?: string): boolean {
+    const nameKey = name.trim().toLowerCase();
+    if (!nameKey) return false;
+    return this.packages().some(
+      (row) => row.id !== exceptId && row.name.trim().toLowerCase() === nameKey,
+    );
+  }
+
   async savePackage(
     pkg: Partial<Package>,
     drafts: LayerDraft[],
@@ -281,6 +294,10 @@ export class LivestrapService {
         'Save package failed',
         new Error('Not signed in'),
       );
+      return null;
+    }
+
+    if (this.isPackageNameTaken(packagePayload.name ?? '', pkg.id)) {
       return null;
     }
 

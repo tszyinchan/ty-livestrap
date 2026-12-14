@@ -14,7 +14,7 @@ The product name is LiveStrap. These words stay, in code, UI, and the database. 
 
 | Surface | Name |
 |---|---|
-| Routes | `/panel`, `/panel/new`, `/panel/:id`, `/panel/:id/layer/:layerId` |
+| Routes | `/panel`, `/panel/:id`, `/panel/:id/layer/:layerId`. `/panel/new` redirects to the list |
 | Overlay | `/o/:token` on the same host. No shell, no auth, no Aero CSS |
 | Code | `src/app/core/livestrap/`, `src/app/features/panel/`, `src/app/features/overlay/` |
 
@@ -30,7 +30,7 @@ The product name is LiveStrap. These words stay, in code, UI, and the database. 
 | Stage | The 16:9 canvas (tiles, Preview, On air, overlay) |
 | On air | What OBS has |
 | Pending | The unsaved mix. Studio only. Take promotes it |
-| Direct | Edits go to Program. Both monitors stay. Take is disabled after Create. Mix auto-saves |
+| Direct | Edits go to Program. Both monitors stay. Take is disabled. Mix auto-saves |
 | Studio | Preview, then Take to Program |
 
 Channel / Source stay on `role`. Clock is not Timer. Overlay is the public page, not a product noun. No page-transition animations. Playback fades (Appear, cue) may animate. UI copy is sentence case. Studio mode is not the Alpha / Dim backdrop.

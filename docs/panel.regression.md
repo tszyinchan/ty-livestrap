@@ -30,7 +30,7 @@ Package names in this script are fictional. Do not use real broadcaster branding
 | # | Do | Expect |
 |---|---|---|
 | A1 | Open `/panel` | Package list inside a window titled Packages. Search, Refresh, and New package are on that window. There is no app side nav |
-| A2 | New package. Mode stays Studio. Name = PKG_A. Create | Create succeeds. Status becomes On air. Copy OBS is enabled. URL is `/panel/:id` |
+| A2 | New package. Enter PKG_A and confirm | The package is saved immediately and the Panel opens at `/panel/:id` in Studio. Status is On air. Copy OBS is enabled. Take is enabled. There is no Create step |
 | A3 | New again. Name = PKG_B. Role = Source. Create | Both packages exist |
 | A3b | Open the list | Only packages owned by this user |
 | A3c | Change the address to another user's `/panel/:id`. Skip if you have no other id | Load fails, a toast shows, and the app returns to `/panel`. That package's name and layers are not shown |

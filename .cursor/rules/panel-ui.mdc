@@ -12,7 +12,7 @@ Vocabulary and ownership: `livestrap.mdc`.
 
 Top to bottom, no side navigation:
 
-1. **Monitor bar.** One row in both modes: Back, package name, Studio/Direct, sync status, Preview, Take, Program. Direct keeps both monitors and disables Take once the package exists (the first save is still Create). Settings sit on the right, label above each control: Channel/Source, Appear (room reserved for the ms field), Look, Alpha/Dim, Enlarge Program, Copy OBS, Delete package. Nothing in the bar moves when the mode or Fade/Cut changes. Below 1120px the settings hide behind the sliders button and open as a floating card. Esc or the scrim closes it. The monitors stay.
+1. **Monitor bar.** One row in both modes: Back, package name, Studio/Direct, sync status, Preview, Take, Program. Direct keeps both monitors and disables Take. A package is created from the list, so the Panel always opens an existing package. Settings sit on the right, label above each control: Channel/Source, Appear (room reserved for the ms field), Look, Alpha/Dim, Enlarge Program, Copy OBS, Delete package. Nothing in the bar moves when the mode or Fade/Cut changes. Below 1120px the settings hide behind the sliders button and open as a floating card. Esc or the scrim closes it. The monitors stay.
 2. **Layer strip.** Always visible. One card per layer, the same width as the bar monitors. The bar under the picture is drag handle, visibility switch, name. Drag the handle to reorder. No heading, no status dot, no overflow menu. A dotted card of the same outer size holds the type dropdown and a larger plus button. Click the selected card again to close the desk.
 3. **Desk.** The router outlet. The package owns Copy OBS and Delete package. The layer owns copy-to-package, the layer OBS URL, and Delete layer, on the Settings tab only.
 
@@ -25,7 +25,7 @@ Stored per package in `localStorage` under `livestrap-package-edit-mode:{id}`.
 | Mode | Monitors | Mix | Take |
 |---|---|---|---|
 | Studio (default) | Preview and On air | Waits for Take: name, role, Appear, Package Look, layer existence, On/Off, z-order | Required |
-| Direct | Preview and On air | Auto-saves after about 450ms | Disabled once the package exists. Switching to Direct while dirty saves immediately |
+| Direct | Preview and On air | Auto-saves after about 450ms | Disabled. A package is saved from the list before the Panel opens, so Take is never Create |
 
 Layer content is never gated by Take. Hide, Take, edit, show, Take is the safe mix workflow.
 
@@ -44,7 +44,7 @@ Either-choice groups use `app-segmented` (role, Fade/Cut, Color/B&W, Alpha/Dim, 
 
 ## Desktop
 
-`/panel/new` and `/panel/:id` lock the viewport to a desktop width while they are open, and restore it on leave. The list stays responsive. The overlay stays `width=device-width`. Below 1120px the settings collapse, tabs wrap, and the content page can hide its monitor.
+`/panel/:id` locks the viewport to a desktop width while it is open, and restores it on leave. The list stays responsive. The overlay stays `width=device-width`. Below 1120px the settings collapse, tabs wrap, and the content page can hide its monitor.
 
 ## Desk
 

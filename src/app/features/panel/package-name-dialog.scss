@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  width: min(420px, calc(100vw - 32px));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.field span {
+  font-size: var(--aero-font-size-sm);
+  color: var(--aero-text-muted);
+}
+
+.field .error {
+  min-height: calc(var(--aero-font-size-sm) * 1.3);
+  color: var(--aero-danger);
+  font-size: var(--aero-font-size-sm);
+  line-height: 1.3;
+  visibility: hidden;
+}
+
+.field .error.show {
+  visibility: visible;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

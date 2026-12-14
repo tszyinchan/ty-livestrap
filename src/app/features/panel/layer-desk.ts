@@ -876,7 +876,7 @@ export class LayerDesk implements OnInit {
       await this.router.navigate(
         id
           ? ['/panel', id, 'layer', copy.clientId]
-          : ['/panel/new', 'layer', copy.clientId],
+          : ['/panel'],
       );
       return;
     }
@@ -1281,6 +1281,6 @@ export class LayerDesk implements OnInit {
     // Absolute path — relative `..` under /cg lazy routes can miss the
     // package URL and hit app `**` → /login.
     const id = this.packageId;
-    void this.router.navigate(id ? ['/panel', id] : ['/panel/new']);
+    void this.router.navigate(id ? ['/panel', id] : ['/panel']);
   }
 }

@@ -13,13 +13,22 @@
             <app-icon name="arrow-left" size="sm" />
           </a>
           <span class="ls-title-label">Package:</span>
-          <input
-            class="ls-name"
-            appInput
-            [(ngModel)]="pkg.name"
-            placeholder="Station One, City Desk, Live show…"
-            aria-label="Package name"
-          />
+          <div class="ls-name-field">
+            <input
+              class="ls-name"
+              appInput
+              [(ngModel)]="pkg.name"
+              [invalid]="nameTaken()"
+              placeholder="Station One, City Desk, Live show…"
+              aria-label="Package name"
+              [attr.aria-describedby]="nameTaken() ? 'panel-package-name-error' : null"
+            />
+            @if (nameTaken()) {
+              <span id="panel-package-name-error" class="ls-name-error">
+                You already have a package with this name.
+              </span>
+            }
+          </div>
         </div>
         <div class="ls-title-row">
           <app-segmented

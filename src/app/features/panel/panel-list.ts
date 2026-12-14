@@ -16,6 +16,7 @@ import { Icon } from '../../ui/icon/icon';
 import { TextInput } from '../../ui/input/input';
 import { Spinner } from '../../ui/spinner/spinner';
 import { Window } from '../../ui/window/window';
+import { PackageNameDialog } from './package-name-dialog';
 
 @Component({
   selector: 'app-panel-list',
@@ -27,6 +28,7 @@ import { Window } from '../../ui/window/window';
 export class PanelList implements OnInit {
   readonly livestrap = inject(LivestrapService);
   private readonly router = inject(Router);
+  private readonly packageNames = inject(PackageNameDialog);
 
   readonly Source = PackageRole.Source;
   readonly searchQuery = signal('');
@@ -56,7 +58,20 @@ export class PanelList implements OnInit {
     void this.livestrap.fetchAllPackages(true);
   }
 
-  newPackage(): void {
-    void this.router.navigate(['/panel/new']);
+  async newPackage(): Promise<void> {
+    const name = await this.packageNames.ask();
+    if (!name) return;
+    this.livestrap.clearDraft();
+    this.livestrap.beginNewDraft();
+    const item = this.livestrap.draftItem();
+    if (!item) return;
+    item.name = name;
+    const saved = await this.livestrap.savePackage(item, this.livestrap.draftLayers());
+    if (!saved) return;
+    // The in-memory draft was marked clean before the name was filled in, so
+    // the Panel would treat that saved package as unsaved. Drop it and let
+    // the Panel load the row it just wrote.
+    this.livestrap.clearDraft();
+    await this.router.navigate(['/panel', saved.packageId]);
   }
 }
