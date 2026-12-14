@@ -1,12 +1,12 @@
 # LiveStrap — Panel regression script
 
-Adapted from the Jaxfr CG script for Phase 5. Update this file when Panel, Layer desk, or overlay behavior changes. A change is not done until the affected rows match the app.
+Adapted from the Jaxfr CG script for Phase 5. The same script in Traditional Chinese is `docs/panel.regression.zh-Hant.md`. Update both when Panel, Layer desk, or overlay behavior changes. A change is not done until the affected rows match the app.
 
 | | |
 |---|---|
 | Routes | `/panel`, `/panel/new`, `/panel/:id`, `/panel/:id/layer/:layerId` |
 | Overlay | `{origin}/o/:token` on the same host. No auth, no Aero CSS, transparent page |
-| Account | Local member `dev-member@livestrap.test` (has `livestrap` access). Not a guest |
+| Account | A member on the Supabase project this app is pointed at. Not a guest. The Docker seed user `dev-member@livestrap.test` exists only on the local stack |
 | Result log | `docs/regression-runs/YYYY-MM-DD.md` (gitignored) |
 
 Run the scenes in order, then CLEANUP. On a failure, record it and stop editing code until the row is understood. A screenshot is not a pass. The owner runs `ng serve` in a visible terminal. The browser pass uses a tab the owner can see.
@@ -20,9 +20,9 @@ Package names in this script are fictional. Do not use real broadcaster branding
 
 ## Before you start
 
-- [ ] `http://localhost:4200` opens
-- [ ] Local Supabase is up (`npx supabase status`). Migrations are the `core_*` and `livestrap_*` files, not the old Jaxfr SQL scripts
-- [ ] Signed in as the local member. The landing page says all elements are unlocked. A guest session fails image upload and Finance on purpose
+- [ ] `http://localhost:4200` opens (`npm start`)
+- [ ] The app is talking to a Supabase project whose tables already exist. That is either the hosted project (same habit as Jaxfr) or the local Docker stack. You do not need both
+- [ ] Signed in as a member. The landing page says all elements are unlocked. A guest session fails image upload and Finance on purpose
 - [ ] `/panel` has no package whose name starts with `[TEST]`
 
 ## A — Two packages
