@@ -35,15 +35,6 @@
   @include aero.focus-ring;
 }
 
-:host([disabled]),
-:host([aria-disabled='true']) {
-  border-color: #adb2b5;
-  color: #6d7378;
-  cursor: default;
-  pointer-events: none;
-  @include aero.gloss(#f4f4f4, #f4f4f4, #f4f4f4, #f4f4f4);
-}
-
 :host([data-variant='primary']) {
   border-color: #1d4f86;
   color: var(--aero-text-on-accent);
@@ -79,4 +70,16 @@
 :host(.icon-only) {
   width: 28px;
   padding: 3px;
+}
+
+// After the variant blocks on purpose: those rules share the same specificity,
+// so a disabled primary button would otherwise stay blue.
+:host([disabled]),
+:host([aria-disabled='true']) {
+  border-color: #adb2b5;
+  color: #6d7378;
+  text-shadow: none;
+  cursor: default;
+  pointer-events: none;
+  @include aero.gloss(#f4f4f4, #f4f4f4, #f4f4f4, #f4f4f4);
 }
