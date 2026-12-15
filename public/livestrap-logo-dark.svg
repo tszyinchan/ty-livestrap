@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 160" role="img" aria-labelledby="title desc">
+  <title id="title">LiveStrap</title>
+  <desc id="desc">LiveStrap logo for dark backgrounds: light blue rounded strap outline with a play triangle, next to a white LiveStrap wordmark.</desc>
+  <rect x="12" y="34" width="176" height="92" rx="46" fill="none" stroke="#6cb0ff" stroke-width="15"/>
+  <path d="M118 58 L118 102 L156 80 Z" fill="#6cb0ff"/>
+  <text x="216" y="104" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="74" font-weight="560" letter-spacing="-1.5" fill="#f5f7fa">LiveStrap</text>
+</svg>
