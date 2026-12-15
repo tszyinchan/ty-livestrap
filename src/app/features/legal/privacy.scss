@@ -1,0 +1,161 @@
+// Same light page as the landing. It paints over the AeroShell padding.
+
+:host {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% + 48px);
+  margin: -24px;
+  min-height: 100vh;
+  background: #fafafa;
+  color: #17181c;
+  color-scheme: light;
+  font-family:
+    'Segoe UI',
+    'Segoe UI Variable',
+    system-ui,
+    -apple-system,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.narrow {
+  width: min(720px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+h2 {
+  margin-top: 40px;
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+h3 {
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+p + p {
+  margin-top: 12px;
+}
+
+.nav {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  color: #17181c;
+  text-decoration: none;
+}
+
+.logo {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.logo-footer {
+  height: 28px;
+}
+
+.doc {
+  padding: 48px 0 8px;
+}
+
+.updated {
+  margin-top: 12px;
+  margin-bottom: 20px;
+  color: #5f6368;
+  font-size: 14px;
+}
+
+.host {
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  margin-top: 64px;
+  padding: 28px 0 40px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.text-link {
+  color: #1f6fe0;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.brand:focus-visible,
+.text-link:focus-visible {
+  outline: 2px solid #1f6fe0;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  h1 {
+    font-size: 32px;
+  }
+
+  .doc {
+    padding-top: 32px;
+  }
+
+  .logo {
+    height: 32px;
+  }
+}

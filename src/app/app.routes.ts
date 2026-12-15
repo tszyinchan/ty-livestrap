@@ -29,6 +29,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/landing/landing').then((m) => m.Landing),
       },
       {
+        path: 'privacy',
+        loadComponent: () => import('./features/legal/privacy').then((m) => m.Privacy),
+      },
+      {
         path: 'panel',
         // Guests and registered users. Visitors without a session go to the landing page.
         canActivate: [lazyAuthGuard],
