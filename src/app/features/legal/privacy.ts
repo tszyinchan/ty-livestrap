@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
-const PAGE_TITLE = 'Privacy and terms - LiveStrap';
+const PAGE_TITLE = 'Privacy - LiveStrap';
 
 /**
- * Public privacy and terms page. The Google OAuth branding screen links here.
- * It sits inside AeroShell and paints over the shell, like the landing page.
+ * Public privacy page. The Google OAuth branding screen links here.
+ * Terms live at /terms. This page sits inside AeroShell and paints over the
+ * shell, like the landing page.
  */
 @Component({
   selector: 'app-privacy',

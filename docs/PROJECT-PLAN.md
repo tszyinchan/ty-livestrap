@@ -51,7 +51,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - Not building now: admin panel (create invite codes in the Supabase table editor), cross-subdomain SSO, shared UI package, profile table.
 
 ## 7. App structure and URLs
-- One host. `/` landing + live demo, `/privacy`, `/panel` (list), `/panel/:id`, `/panel/:id/layer/:layerId`, `/o/:token` (overlay).
+- One host. `/` landing + live demo, `/privacy`, `/terms`, `/panel` (list), `/panel/:id`, `/panel/:id/layer/:layerId`, `/o/:token` (overlay).
 - The overlay is a separate lazy route: no shell, no auth guard, no UI styles, transparent background, runs inside OBS (CEF). It must never load Aero CSS.
 - Port the Panel behavior locked in Jaxfr cg.mdc without simplifying it: vocabulary (Package, Element, Layer, Panel, Output, Stage, On air, Pending, Direct, Studio mode), fixed 1920x1080 Stage scaled by ResizeObserver, On air = the real overlay in an iframe, shared wall-clock playback for Breaking and Ticker, content rev + 30s state poll + Realtime broadcast/Presence, publish-only-what-changed rules, token model (one /o/:token space).
 
@@ -153,4 +153,4 @@ Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, 
 - Not done until the owner does them: `npx wrangler deploy`, DNS for `livestrap.tychan.net` without touching the tychan.net MX records, and enabling `pg_cron` on the hosted project before `supabase db push` (otherwise schedule the cleanup by hand). The Phase 5 regression, including OBS, is done.
 - Turnstile stays off for this launch. `signInAnonymously` sends no captcha token. Turning captcha on in the Auth dashboard rejects every guest sign-in until the client is wired.
 - Email one-time code stays off on the hosted project until SMTP exists. Whether to ship it at launch is still open.
-- Privacy and terms live at `/privacy` (`features/legal`), linked from the landing footer. The page is English and is the URL for the Google OAuth branding screen (`https://livestrap.tychan.net/privacy`). It describes accounts, packages, public logo files, and the overlay token, and it limits the operator's liability for the free hosted service. A later product gets its own page.
+- Privacy is at `/privacy` and terms are at `/terms` (`features/legal`), linked from the landing footer and from each other. Both pages are English. The Google OAuth branding screen uses `https://livestrap.tychan.net/privacy` and `https://livestrap.tychan.net/terms`. Privacy describes accounts, packages, public logo files, and the overlay token. Terms limit the operator's liability for the free hosted service to the fullest extent the law allows. A later product gets its own pages.

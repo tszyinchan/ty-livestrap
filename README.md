@@ -9,7 +9,8 @@ LiveStrap is a personal, noncommercial portfolio project.
 | URL | What it is |
 |---|---|
 | `/` | Landing. Try as a guest, or sign in and unlock the product with an invite code |
-| `/privacy` | Privacy and terms |
+| `/privacy` | Privacy |
+| `/terms` | Terms |
 | `/panel` | Package list |
 | `/panel/new`, `/panel/:id` | Panel. Preview, Take, and the live On air iframe |
 | `/panel/:id/layer/:layerId` | Layer desk, inside the Panel |

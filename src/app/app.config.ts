@@ -8,7 +8,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
-      // Forward navigations (footer Privacy, and the rest) open at the top.
+      // Forward navigations (footer Privacy and Terms, and the rest) open at the top.
       // Back and forward restore the position you left.
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
     ),
