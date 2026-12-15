@@ -1,87 +1,435 @@
-<div class="page">
-  <app-window title="LiveStrap">
-    <p class="lead">
-      Broadcast-style lower thirds, subtitles and tickers for OBS. Build a package in the Panel, add
-      its link to OBS as a Browser Source, and cue it live.
-    </p>
-
-    @if (!auth.ready()) {
-      <app-spinner />
-    } @else if (auth.isSignedIn()) {
-      <p class="status">
-        @if (auth.isGuest()) {
-          You are using a <strong>guest session</strong> with limits.
-        } @else if (auth.hasAccess()) {
-          Signed in as <strong>{{ auth.email() ?? 'a registered user' }}</strong>. All elements are
-          unlocked.
-        } @else {
-          Signed in as <strong>{{ auth.email() ?? 'a registered user' }}</strong>. The same limits as
-          a guest apply until you enter an invite code.
-        }
-      </p>
-      <div class="actions">
-        <a appBtn variant="primary" routerLink="/panel">Open Panel</a>
-        <button appBtn type="button" (click)="signOut()">Sign out</button>
+<div class="page" id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img class="logo" src="livestrap-logo.svg" alt="LiveStrap" />
+      </a>
+      <div class="nav-right">
+        <nav class="nav-anchors" aria-label="On this page">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-auth">
+          @if (!auth.ready()) {
+            <span class="pending">Checking session</span>
+          } @else if (auth.isSignedIn()) {
+            <a class="btn btn-black btn-small" routerLink="/panel">Open Panel</a>
+            <button
+              class="btn btn-white btn-small"
+              type="button"
+              [disabled]="auth.busy()"
+              (click)="signOut()"
+            >
+              Sign out
+            </button>
+          } @else {
+            <a class="text-link" href="#sign-in">Sign in</a>
+            <button
+              class="btn btn-black btn-small"
+              type="button"
+              [disabled]="auth.busy()"
+              [attr.aria-busy]="auth.busy()"
+              (click)="startAsGuest()"
+            >
+              Try as guest
+            </button>
+          }
+        </div>
       </div>
-    }
-  </app-window>
+    </div>
+  </header>
 
-  @if (auth.ready()) {
-    @if (!auth.isSignedIn()) {
-      <app-window title="Get started">
-        <div class="block">
-          <h3>Try it as a guest</h3>
-          <p class="hint">No account. A few basic elements, small limits.</p>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Free web CG panel for OBS</p>
+        <h1>Broadcast graphics,<br />controlled from your browser.</h1>
+        <p class="subline">
+          Lower thirds, subtitles, tickers and logo bugs in one lightweight panel. Build a package,
+          add it to OBS as a Browser Source, and cue it live.
+        </p>
+        <div class="actions" id="sign-in">
+          @if (!auth.ready()) {
+            <p class="fine">Checking session</p>
+          } @else if (auth.isSignedIn()) {
+            <a class="btn btn-black" routerLink="/panel">Open Panel</a>
+            <button
+              class="btn btn-white"
+              type="button"
+              [disabled]="auth.busy()"
+              (click)="signOut()"
+            >
+              Sign out
+            </button>
+          } @else {
+            <button
+              class="btn btn-black"
+              type="button"
+              [disabled]="auth.busy()"
+              [attr.aria-busy]="auth.busy()"
+              (click)="startAsGuest()"
+            >
+              Try as guest
+            </button>
+            <button
+              class="btn btn-white"
+              type="button"
+              [disabled]="auth.busy()"
+              [attr.aria-busy]="auth.busy()"
+              (click)="signInWith(AuthProvider.GitHub)"
+            >
+              Continue with GitHub
+            </button>
+          }
+        </div>
+        @if (auth.ready() && !auth.isSignedIn()) {
+          <p class="google-row">
+            <button
+              class="text-link"
+              type="button"
+              [disabled]="auth.busy()"
+              [attr.aria-busy]="auth.busy()"
+              (click)="signInWith(AuthProvider.Google)"
+            >
+              Continue with Google
+            </button>
+            @if (emailEnabled) {
+              <button
+                class="text-link"
+                type="button"
+                [disabled]="auth.busy()"
+                [attr.aria-expanded]="emailOpen()"
+                (click)="emailOpen.set(!emailOpen())"
+              >
+                Email me a code
+              </button>
+            }
+          </p>
+          @if (emailEnabled && emailOpen()) {
+            <form class="email" (ngSubmit)="codeSent() ? verifyCode() : sendCode()">
+              @if (!codeSent()) {
+                <label>
+                  <span>Email address</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    [(ngModel)]="email"
+                    [attr.aria-invalid]="emailInvalid()"
+                  />
+                  @if (emailInvalid()) {
+                    <span class="error"
+                      >Enter a real email address, for example name@example.com.</span
+                    >
+                  }
+                </label>
+                <button
+                  class="btn btn-black"
+                  type="submit"
+                  [disabled]="auth.busy() || !email().trim()"
+                  [attr.aria-busy]="auth.busy()"
+                >
+                  Send code
+                </button>
+              } @else {
+                <p class="note">We sent a 6-digit code to {{ email() }}.</p>
+                <label>
+                  <span>Code</span>
+                  <input
+                    name="code"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    required
+                    [(ngModel)]="code"
+                  />
+                </label>
+                <div class="email-actions">
+                  <button
+                    class="btn btn-black"
+                    type="submit"
+                    [disabled]="auth.busy() || code().trim().length < 6"
+                    [attr.aria-busy]="auth.busy()"
+                  >
+                    Verify
+                  </button>
+                  <button
+                    class="btn btn-white"
+                    type="button"
+                    [disabled]="auth.busy()"
+                    (click)="restartEmail()"
+                  >
+                    Use another email
+                  </button>
+                </div>
+              }
+            </form>
+          }
+          <p class="fine">Free. No install. No account needed to try.</p>
+        }
+      </div>
+    </section>
+
+    <section class="demo-block" aria-label="Interactive preview">
+      <div class="wrap">
+        <app-landing-demo />
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-index" aria-hidden="true">1</span>
+            <h3>Build a package</h3>
+            <p>Create your lower thirds, ticker, logo and subtitles in the Panel.</p>
+          </li>
+          <li>
+            <span class="step-index" aria-hidden="true">2</span>
+            <h3>Add the Browser Source</h3>
+            <p>Copy your package link into OBS as a Browser Source.</p>
+            <div class="example">
+              <p class="example-label">Example</p>
+              <code>https://livestrap.tychan.net/o/your-token</code>
+            </div>
+          </li>
+          <li>
+            <span class="step-index" aria-hidden="true">3</span>
+            <h3>Cue it live</h3>
+            <p>Trigger graphics from the Panel while you stream. No extra software to install.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2>Everything in one panel</h2>
+        <ul class="feature-grid">
+          <li class="card">
+            <div class="visual visual-strap" aria-hidden="true">
+              <div class="mini-strap">
+                <strong>Jane Doe</strong>
+                <span>Host</span>
+              </div>
+            </div>
+            <h3>Lower thirds</h3>
+            <p>Names and titles, styled your way, cued in one click.</p>
+          </li>
+          <li class="card">
+            <div class="visual visual-ticker" aria-hidden="true">
+              <div class="v-ticker">
+                <div class="v-ticker-track">
+                  <span>Schedules and announcements</span>
+                  <span>Schedules and announcements</span>
+                </div>
+              </div>
+            </div>
+            <h3>Ticker</h3>
+            <p>A scrolling strip for announcements and updates.</p>
+          </li>
+          <li class="card">
+            <div class="visual visual-logo" aria-hidden="true">
+              <svg class="mini-bug" viewBox="0 0 200 120">
+                <rect
+                  x="12"
+                  y="14"
+                  width="176"
+                  height="92"
+                  rx="46"
+                  fill="none"
+                  stroke="#1f6fe0"
+                  stroke-width="15"
+                />
+                <path d="M118 38 L118 82 L156 60 Z" fill="#1f6fe0" />
+              </svg>
+            </div>
+            <h3>Logo bug</h3>
+            <p>Your logo in the corner, on a transparent background.</p>
+          </li>
+          <li class="card">
+            <div class="visual visual-sub" aria-hidden="true">
+              <span>This is a sample subtitle line.</span>
+            </div>
+            <h3>Subtitles</h3>
+            <p>
+              Cue one line at a time from a list you write. News, Show and custom styles are in the
+              Panel.
+            </p>
+          </li>
+          <li class="card">
+            <div class="visual visual-layers" aria-hidden="true">
+              <div class="mini-row"><span>Lower third</span><span>On</span></div>
+              <div class="mini-row"><span>Ticker</span><span>On</span></div>
+              <div class="mini-row"><span>Logo</span><span>Off</span></div>
+            </div>
+            <h3>Packages and layers</h3>
+            <p>Group your graphics into a package and switch layers on or off.</p>
+          </li>
+          <li class="card">
+            <div class="visual visual-queue" aria-hidden="true">
+              <div class="mini-row">
+                <span class="live-tag">LIVE</span>
+                <span>Jane Doe</span>
+              </div>
+              <div class="mini-row">
+                <span class="q-tag">Queue</span>
+                <span>Next guest</span>
+              </div>
+            </div>
+            <h3>Live and Queue</h3>
+            <p>
+              A title layer holds a queue you turn on or off, and a Live line you can push while you
+              are on air.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="account">
+      <div class="wrap">
+        <h2>Guest and account</h2>
+        <p class="lede">
+          Open the Panel as a guest. Sign in when you want those packages to stay with you.
+        </p>
+        @if (auth.ready() && auth.isSignedIn()) {
+          <p class="status">
+            @if (auth.isGuest()) {
+              You are in a guest session.
+            } @else if (auth.hasAccess()) {
+              @if (auth.email(); as email) {
+                Signed in as {{ email }} with full access.
+              } @else {
+                Signed in with full access.
+              }
+            } @else if (auth.email(); as email) {
+              Signed in as {{ email }}. The same limits as a guest apply until an invite code is
+              accepted.
+            } @else {
+              Signed in. The same limits as a guest apply until an invite code is accepted.
+            }
+          </p>
+        }
+        <div class="split">
+          <article class="card">
+            <h3>Guest</h3>
+            <p>No account. Logo, clock, subtitle and title.</p>
+            <p class="limits">
+              1 package, 4 layers, and 10 text lines on a layer. A logo uses a built-in image.
+              Uploaded images are not included.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Account</h3>
+            <p>GitHub or Google. Your packages stay between sessions.</p>
+            <p class="limits">
+              The same limits apply until you enter an invite code on this page. The code adds
+              breaking, ticker, weather, finance and uploaded images.
+            </p>
+            <p class="note">
+              Continuing with GitHub or Google from a guest keeps that guest's packages. Signing in
+              to an account you already have leaves the guest packages behind.
+            </p>
+          </article>
+        </div>
+
+        @if (auth.ready() && auth.isGuest()) {
+          <div class="session">
+            <h3>Link an account</h3>
+            <p class="note">
+              Linking keeps this guest's packages on the same account. Tick the checkbox if you
+              already have an account. That signs out of the guest session first.
+            </p>
+            <app-sign-in-options [offerExistingAccount]="true" />
+          </div>
+        } @else if (auth.ready() && auth.isSignedIn() && !auth.hasAccess()) {
+          <form class="invite" (ngSubmit)="redeem()">
+            <label>
+              <span>Invite code</span>
+              <input
+                name="inviteCode"
+                autocomplete="off"
+                spellcheck="false"
+                required
+                [(ngModel)]="inviteCode"
+              />
+            </label>
+            <button
+              class="btn btn-black"
+              type="submit"
+              [disabled]="auth.busy() || !inviteCode().trim()"
+              [attr.aria-busy]="auth.busy()"
+            >
+              Apply invite code
+            </button>
+          </form>
+        }
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <div class="faq">
+          <div>
+            <h3>Do I need to install anything?</h3>
+            <p>
+              No. The Panel runs in your browser, and OBS loads your package as a Browser Source.
+            </p>
+          </div>
+          <div>
+            <h3>How does it connect to OBS?</h3>
+            <p>
+              Paste your package link into OBS as a Browser Source. The link is this site plus /o/
+              and the package token, the page does not ask you to sign in, and it updates when you
+              cue a graphic in the Panel.
+            </p>
+          </div>
+          <div>
+            <h3>Do I need an account?</h3>
+            <p>No. You can try it as a guest first.</p>
+          </div>
+          <div>
+            <h3>Is it free?</h3>
+            <p>Yes. LiveStrap is a free project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="wrap">
+        <h2>Try LiveStrap in your browser.</h2>
+        @if (!auth.ready()) {
+          <p class="fine">Checking session</p>
+        } @else if (auth.isSignedIn()) {
+          <a class="btn btn-black" routerLink="/panel">Open Panel</a>
+        } @else {
           <button
-            appBtn
-            variant="primary"
+            class="btn btn-black"
             type="button"
             [disabled]="auth.busy()"
-            [loading]="auth.busy()"
+            [attr.aria-busy]="auth.busy()"
             (click)="startAsGuest()"
           >
             Try as guest
           </button>
-        </div>
-        <div class="block">
-          <h3>Register</h3>
-          <p class="hint">Sign in to keep your work and unlock everything with an invite code.</p>
-          <app-sign-in-options />
-        </div>
-      </app-window>
-    } @else if (auth.isGuest()) {
-      <app-window title="Register">
-        <p class="hint">
-          Link an account to keep what you built. Your guest work moves to the new account. You will
-          need an invite code to unlock every element.
-        </p>
-        <app-sign-in-options [offerExistingAccount]="true" />
-      </app-window>
-    } @else if (!auth.hasAccess()) {
-      <app-window title="Invite code">
-        <form class="invite" (ngSubmit)="redeem()">
-          <label class="field">
-            <span>Enter your invite code to unlock every element.</span>
-            <input
-              appInput
-              name="inviteCode"
-              autocomplete="off"
-              spellcheck="false"
-              required
-              [(ngModel)]="inviteCode"
-            />
-          </label>
-          <button
-            appBtn
-            variant="primary"
-            type="submit"
-            [disabled]="auth.busy() || !inviteCode().trim()"
-            [loading]="auth.busy()"
-          >
-            Unlock
-          </button>
-        </form>
-      </app-window>
-    }
-  }
+        }
+        <p class="fine">Free. No install.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top">
+        <img class="logo logo-footer" src="livestrap-logo.svg" alt="LiveStrap" />
+      </a>
+      <a class="text-link" href="https://tychan.net">TY Chan</a>
+    </div>
+  </footer>
 </div>

@@ -1,0 +1,101 @@
+<div class="panel">
+  <div class="preview" role="img" aria-label="Output preview">
+    <span class="live-tag">LIVE</span>
+
+    @if (layerOn()[DemoLayerId.Logo]) {
+      <svg class="bug" viewBox="0 0 200 120" aria-hidden="true">
+        <rect
+          x="12"
+          y="14"
+          width="176"
+          height="92"
+          rx="46"
+          fill="none"
+          stroke="#1f6fe0"
+          stroke-width="15"
+        />
+        <path d="M118 38 L118 82 L156 60 Z" fill="#1f6fe0" />
+      </svg>
+    }
+
+    @if (layerOn()[DemoLayerId.Lower]) {
+      <div class="strap" [class.slide]="sliding()" [attr.data-color]="color()">
+        <p class="strap-name">{{ personName() }}</p>
+        <p class="strap-role">{{ personTitle() }}</p>
+      </div>
+    }
+
+    @if (layerOn()[DemoLayerId.Subtitles]) {
+      <p class="subtitle-line">Welcome, and thanks for watching.</p>
+    }
+
+    @if (layerOn()[DemoLayerId.Ticker]) {
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Welcome to the stream. Next update at the top of the hour.</span>
+          <span>Welcome to the stream. Next update at the top of the hour.</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <form class="controls" (ngSubmit)="cue()">
+    <p class="side-label" id="demo-fields">Lower third</p>
+    <div class="fields" role="group" aria-labelledby="demo-fields">
+      <label>
+        <span>Name</span>
+        <input
+          name="demoPerson"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="80"
+          [(ngModel)]="personName"
+        />
+      </label>
+      <label>
+        <span>Title</span>
+        <input
+          name="demoRole"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="80"
+          [(ngModel)]="personTitle"
+        />
+      </label>
+      <div class="colors" role="group" aria-label="Color">
+        @for (swatch of swatches; track swatch.id) {
+          <button
+            type="button"
+            class="swatch"
+            [attr.aria-pressed]="color() === swatch.id"
+            (click)="setColor(swatch.id)"
+          >
+            <span class="chip" [attr.data-color]="swatch.id" aria-hidden="true"></span>
+            <span class="swatch-name">{{ swatch.label }}</span>
+            <span class="picked">{{ color() === swatch.id ? 'Selected' : 'Off' }}</span>
+          </button>
+        }
+      </div>
+      <button class="cue" type="submit">Cue</button>
+    </div>
+  </form>
+
+  <div class="layers">
+    <p class="side-label" id="demo-layers">Layers</p>
+    <div role="group" aria-labelledby="demo-layers">
+      @for (layer of layers(); track layer.id) {
+        <button
+          type="button"
+          class="layer-row"
+          role="switch"
+          [attr.aria-checked]="layer.on"
+          (click)="toggle(layer.id)"
+        >
+          <span class="layer-label">{{ layer.label }}</span>
+          <span class="state">{{ layer.on ? 'On' : 'Off' }}</span>
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+      }
+    </div>
+  </div>
+</div>

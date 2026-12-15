@@ -3,9 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { AuthProvider } from '../../core/auth/auth.model';
 import { AuthService } from '../../core/auth/auth.service';
 import { environment } from '../../../environments/environment';
-import { Button } from '../../ui/button/button';
 import { ConfirmService } from '../../ui/confirm-dialog/confirm.service';
-import { TextInput } from '../../ui/input/input';
 
 /**
  * GitHub, Google and (when enabled) email-code sign-in.
@@ -14,7 +12,7 @@ import { TextInput } from '../../ui/input/input';
  */
 @Component({
   selector: 'app-sign-in-options',
-  imports: [FormsModule, Button, TextInput],
+  imports: [FormsModule],
   templateUrl: './sign-in-options.html',
   styleUrl: './sign-in-options.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
