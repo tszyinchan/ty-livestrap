@@ -57,7 +57,7 @@ npx supabase stop
 
 ## Deploy
 
-`npm run build`, then `npx wrangler deploy`. The Worker serves `dist/livestrap/browser` and falls back to the SPA. A daily cron pings Supabase so a quiet project does not pause. Set Worker variables `SUPABASE_URL` and `SUPABASE_KEY` to the project URL and the publishable key. Never put a secret or `service_role` key in the repo or in those variables.
+`npm run build`, then `npx wrangler deploy`. The Worker serves `dist/ty-livestrap/browser` and falls back to the SPA. A daily cron pings Supabase so a quiet project does not pause. Set Worker variables `SUPABASE_URL` and `SUPABASE_KEY` to the project URL and the publishable key. Never put a secret or `service_role` key in the repo or in those variables.
 
 The hosted build overwrites `src/environments/environment.ts` from `SUPABASE_URL` and `SUPABASE_KEY`. The command is in that file's header.
 

@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "livestrap": {
+    "ty-livestrap": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -82,10 +82,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "livestrap:build:production"
+              "buildTarget": "ty-livestrap:build:production"
             },
             "development": {
-              "buildTarget": "livestrap:build:development"
+              "buildTarget": "ty-livestrap:build:development"
             }
           },
           "defaultConfiguration": "development"
