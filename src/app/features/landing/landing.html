@@ -14,21 +14,14 @@
           @if (!auth.ready()) {
             <span class="pending">Checking session</span>
           } @else if (auth.isSignedIn()) {
-            <a appBtn class="nav-btn" routerLink="/panel">Open Panel</a>
-            <button
-              appBtn
-              class="nav-btn"
-              type="button"
-              [disabled]="auth.busy()"
-              (click)="signOut()"
-            >
+            <a class="ls-btn ls-btn-dark" routerLink="/panel">Open Panel</a>
+            <button class="ls-btn" type="button" [disabled]="auth.busy()" (click)="signOut()">
               Sign out
             </button>
           } @else {
-            <a class="text-link" routerLink="/" fragment="sign-in">Sign in</a>
+            <a class="ls-btn" routerLink="/" fragment="sign-in">Sign in</a>
             <button
-              appBtn
-              class="nav-btn"
+              class="ls-btn ls-btn-dark"
               type="button"
               [disabled]="auth.busy()"
               [attr.aria-busy]="auth.busy()"
@@ -55,20 +48,13 @@
           @if (!auth.ready()) {
             <p class="fine">Checking session</p>
           } @else if (auth.isSignedIn()) {
-            <a appBtn class="aero-btn" routerLink="/panel">Open Panel</a>
-            <button
-              appBtn
-              class="aero-btn"
-              type="button"
-              [disabled]="auth.busy()"
-              (click)="signOut()"
-            >
+            <a class="ls-btn ls-btn-dark" routerLink="/panel">Open Panel</a>
+            <button class="ls-btn" type="button" [disabled]="auth.busy()" (click)="signOut()">
               Sign out
             </button>
           } @else {
             <button
-              appBtn
-              class="aero-btn"
+              class="ls-btn ls-btn-dark"
               type="button"
               [disabled]="auth.busy()"
               [attr.aria-busy]="auth.busy()"
@@ -78,8 +64,7 @@
             </button>
             <div class="provider-row">
               <button
-                appBtn
-                class="aero-btn"
+                class="ls-btn"
                 type="button"
                 [disabled]="auth.busy()"
                 [attr.aria-busy]="auth.busy()"
@@ -89,8 +74,7 @@
                 Continue with GitHub
               </button>
               <button
-                appBtn
-                class="aero-btn"
+                class="ls-btn"
                 type="button"
                 [disabled]="auth.busy()"
                 [attr.aria-busy]="auth.busy()"
@@ -136,8 +120,7 @@
                   }
                 </label>
                 <button
-                  appBtn
-                  class="aero-btn"
+                  class="ls-btn"
                   type="submit"
                   [disabled]="auth.busy() || !email().trim()"
                   [attr.aria-busy]="auth.busy()"
@@ -159,8 +142,7 @@
                 </label>
                 <div class="email-actions">
                   <button
-                    appBtn
-                    class="aero-btn"
+                    class="ls-btn"
                     type="submit"
                     [disabled]="auth.busy() || code().trim().length < 6"
                     [attr.aria-busy]="auth.busy()"
@@ -168,8 +150,7 @@
                     Verify
                   </button>
                   <button
-                    appBtn
-                    class="aero-btn"
+                    class="ls-btn"
                     type="button"
                     [disabled]="auth.busy()"
                     (click)="restartEmail()"
@@ -406,8 +387,7 @@
               />
             </label>
             <button
-              appBtn
-              class="aero-btn"
+              class="ls-btn"
               type="submit"
               [disabled]="auth.busy() || !inviteCode().trim()"
               [attr.aria-busy]="auth.busy()"

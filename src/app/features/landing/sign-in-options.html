@@ -1,8 +1,7 @@
 <div class="options">
   <div class="providers">
     <button
-      appBtn
-      class="aero-btn"
+      class="ls-btn"
       type="button"
       [disabled]="auth.busy()"
       (click)="signInWith(AuthProvider.GitHub)"
@@ -11,8 +10,7 @@
       Continue with GitHub
     </button>
     <button
-      appBtn
-      class="aero-btn"
+      class="ls-btn"
       type="button"
       [disabled]="auth.busy()"
       (click)="signInWith(AuthProvider.Google)"
@@ -22,8 +20,7 @@
     </button>
     @if (emailEnabled) {
       <button
-        appBtn
-        class="aero-btn"
+        class="ls-btn"
         type="button"
         [disabled]="auth.busy()"
         [attr.aria-expanded]="emailOpen()"
@@ -52,8 +49,7 @@
           }
         </label>
         <button
-          appBtn
-          class="aero-btn"
+          class="ls-btn"
           type="submit"
           [disabled]="auth.busy() || !email().trim()"
           [attr.aria-busy]="auth.busy()"
@@ -75,8 +71,7 @@
         </label>
         <div class="row">
           <button
-            appBtn
-            class="aero-btn"
+            class="ls-btn"
             type="submit"
             [disabled]="auth.busy() || code().trim().length < 6"
             [attr.aria-busy]="auth.busy()"
@@ -84,8 +79,7 @@
             Verify
           </button>
           <button
-            appBtn
-            class="aero-btn"
+            class="ls-btn"
             type="button"
             [disabled]="auth.busy()"
             (click)="restartEmail()"

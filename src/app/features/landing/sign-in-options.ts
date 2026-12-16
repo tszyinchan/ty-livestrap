@@ -3,7 +3,6 @@ import { FormsModule } from '@angular/forms';
 import { AuthProvider } from '../../core/auth/auth.model';
 import { AuthService } from '../../core/auth/auth.service';
 import { environment } from '../../../environments/environment';
-import { Button } from '../../ui/button/button';
 import { ConfirmService } from '../../ui/confirm-dialog/confirm.service';
 import { ProviderMark } from './provider-mark';
 
@@ -14,7 +13,7 @@ import { ProviderMark } from './provider-mark';
  */
 @Component({
   selector: 'app-sign-in-options',
-  imports: [FormsModule, Button, ProviderMark],
+  imports: [FormsModule, ProviderMark],
   templateUrl: './sign-in-options.html',
   styleUrl: './sign-in-options.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

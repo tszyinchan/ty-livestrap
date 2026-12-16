@@ -6,7 +6,6 @@ import { Router, RouterLink } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { AuthProvider, RedeemStatus } from '../../core/auth/auth.model';
 import { AuthService } from '../../core/auth/auth.service';
-import { Button } from '../../ui/button/button';
 import { Icon } from '../../ui/icon/icon';
 import { LandingDemo } from './landing-demo';
 import { ProviderMark } from './provider-mark';
@@ -24,7 +23,7 @@ const PAGE_TITLE = 'LiveStrap - Broadcast graphics for OBS, controlled from your
  */
 @Component({
   selector: 'app-landing',
-  imports: [FormsModule, RouterLink, Button, Icon, LandingDemo, ProviderMark, SignInOptions],
+  imports: [FormsModule, RouterLink, Icon, LandingDemo, ProviderMark, SignInOptions],
   templateUrl: './landing.html',
   styleUrl: './landing.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
