@@ -1,12 +1,19 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { AuthProvider, RedeemStatus } from '../../core/auth/auth.model';
 import { AuthService } from '../../core/auth/auth.service';
+import { Button } from '../../ui/button/button';
+import { Icon } from '../../ui/icon/icon';
 import { LandingDemo } from './landing-demo';
+import { ProviderMark } from './provider-mark';
 import { SignInOptions } from './sign-in-options';
+
+/** Sticky header, plus a little air. Matches `scroll-margin-top` in the scss. */
+const ANCHOR_OFFSET_PX = 96;
 
 const PAGE_TITLE = 'LiveStrap - Broadcast graphics for OBS, controlled from your browser';
 
@@ -17,15 +24,16 @@ const PAGE_TITLE = 'LiveStrap - Broadcast graphics for OBS, controlled from your
  */
 @Component({
   selector: 'app-landing',
-  imports: [FormsModule, RouterLink, LandingDemo, SignInOptions],
+  imports: [FormsModule, RouterLink, Button, Icon, LandingDemo, ProviderMark, SignInOptions],
   templateUrl: './landing.html',
   styleUrl: './landing.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Landing {
+export class Landing implements OnDestroy {
   protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly documentTitle = inject(Title);
+  private readonly scroller = inject(ViewportScroller);
 
   protected readonly AuthProvider = AuthProvider;
   protected readonly emailEnabled = environment.emailSignIn === true;
@@ -39,6 +47,11 @@ export class Landing {
 
   constructor() {
     this.documentTitle.setTitle(PAGE_TITLE);
+    this.scroller.setOffset([0, ANCHOR_OFFSET_PX]);
+  }
+
+  ngOnDestroy(): void {
+    this.scroller.setOffset([0, 0]);
   }
 
   protected async startAsGuest(): Promise<void> {

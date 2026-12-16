@@ -13,6 +13,14 @@ body {
   color: var(--aero-text);
 }
 
+// Landing anchors and forward navigations (Privacy, Terms) use this.
+// The router asks for an instant jump on back and forward.
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   background: var(--aero-wallpaper) fixed;
 }

@@ -134,15 +134,21 @@ p + p {
   border-top: 1px solid #e5e7eb;
 }
 
-.footer-inner {
+.footer-inner,
+.footer-links,
+.footer-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
 }
 
+.footer-meta {
+  margin-top: 12px;
+}
+
 .text-link {
-  color: #1f6fe0;
+  color: #17181c;
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;

@@ -1,22 +1,23 @@
 <div class="page" id="top">
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top">
+      <a class="brand" routerLink="/" fragment="top">
         <img class="logo" src="livestrap-logo.svg" alt="LiveStrap" />
       </a>
       <div class="nav-right">
         <nav class="nav-anchors" aria-label="On this page">
-          <a href="#features">Features</a>
-          <a href="#how">How it works</a>
-          <a href="#faq">FAQ</a>
+          <a routerLink="/" fragment="features">Features</a>
+          <a routerLink="/" fragment="how">How it works</a>
+          <a routerLink="/" fragment="faq">FAQ</a>
         </nav>
         <div class="nav-auth">
           @if (!auth.ready()) {
             <span class="pending">Checking session</span>
           } @else if (auth.isSignedIn()) {
-            <a class="btn btn-black btn-small" routerLink="/panel">Open Panel</a>
+            <a appBtn class="nav-btn" routerLink="/panel">Open Panel</a>
             <button
-              class="btn btn-white btn-small"
+              appBtn
+              class="nav-btn"
               type="button"
               [disabled]="auth.busy()"
               (click)="signOut()"
@@ -24,9 +25,10 @@
               Sign out
             </button>
           } @else {
-            <a class="text-link" href="#sign-in">Sign in</a>
+            <a class="text-link" routerLink="/" fragment="sign-in">Sign in</a>
             <button
-              class="btn btn-black btn-small"
+              appBtn
+              class="nav-btn"
               type="button"
               [disabled]="auth.busy()"
               [attr.aria-busy]="auth.busy()"
@@ -53,9 +55,10 @@
           @if (!auth.ready()) {
             <p class="fine">Checking session</p>
           } @else if (auth.isSignedIn()) {
-            <a class="btn btn-black" routerLink="/panel">Open Panel</a>
+            <a appBtn class="aero-btn" routerLink="/panel">Open Panel</a>
             <button
-              class="btn btn-white"
+              appBtn
+              class="aero-btn"
               type="button"
               [disabled]="auth.busy()"
               (click)="signOut()"
@@ -64,7 +67,8 @@
             </button>
           } @else {
             <button
-              class="btn btn-black"
+              appBtn
+              class="aero-btn"
               type="button"
               [disabled]="auth.busy()"
               [attr.aria-busy]="auth.busy()"
@@ -72,29 +76,35 @@
             >
               Try as guest
             </button>
-            <button
-              class="btn btn-white"
-              type="button"
-              [disabled]="auth.busy()"
-              [attr.aria-busy]="auth.busy()"
-              (click)="signInWith(AuthProvider.GitHub)"
-            >
-              Continue with GitHub
-            </button>
+            <div class="provider-row">
+              <button
+                appBtn
+                class="aero-btn"
+                type="button"
+                [disabled]="auth.busy()"
+                [attr.aria-busy]="auth.busy()"
+                (click)="signInWith(AuthProvider.GitHub)"
+              >
+                <app-provider-mark [provider]="AuthProvider.GitHub" />
+                Continue with GitHub
+              </button>
+              <button
+                appBtn
+                class="aero-btn"
+                type="button"
+                [disabled]="auth.busy()"
+                [attr.aria-busy]="auth.busy()"
+                (click)="signInWith(AuthProvider.Google)"
+              >
+                <app-provider-mark [provider]="AuthProvider.Google" />
+                Continue with Google
+              </button>
+            </div>
           }
         </div>
         @if (auth.ready() && !auth.isSignedIn()) {
-          <p class="google-row">
-            <button
-              class="text-link"
-              type="button"
-              [disabled]="auth.busy()"
-              [attr.aria-busy]="auth.busy()"
-              (click)="signInWith(AuthProvider.Google)"
-            >
-              Continue with Google
-            </button>
-            @if (emailEnabled) {
+          @if (emailEnabled) {
+            <p class="extra-links">
               <button
                 class="text-link"
                 type="button"
@@ -104,8 +114,8 @@
               >
                 Email me a code
               </button>
-            }
-          </p>
+            </p>
+          }
           @if (emailEnabled && emailOpen()) {
             <form class="email" (ngSubmit)="codeSent() ? verifyCode() : sendCode()">
               @if (!codeSent()) {
@@ -126,7 +136,8 @@
                   }
                 </label>
                 <button
-                  class="btn btn-black"
+                  appBtn
+                  class="aero-btn"
                   type="submit"
                   [disabled]="auth.busy() || !email().trim()"
                   [attr.aria-busy]="auth.busy()"
@@ -148,7 +159,8 @@
                 </label>
                 <div class="email-actions">
                   <button
-                    class="btn btn-black"
+                    appBtn
+                    class="aero-btn"
                     type="submit"
                     [disabled]="auth.busy() || code().trim().length < 6"
                     [attr.aria-busy]="auth.busy()"
@@ -156,7 +168,8 @@
                     Verify
                   </button>
                   <button
-                    class="btn btn-white"
+                    appBtn
+                    class="aero-btn"
                     type="button"
                     [disabled]="auth.busy()"
                     (click)="restartEmail()"
@@ -184,22 +197,36 @@
         <ol class="steps">
           <li>
             <span class="step-index" aria-hidden="true">1</span>
-            <h3>Build a package</h3>
-            <p>Create your lower thirds, ticker, logo and subtitles in the Panel.</p>
+            <div class="step-body">
+              <h3>Build a package</h3>
+              <p>Create your lower thirds, ticker, logo and subtitles in the Panel.</p>
+            </div>
+            <span class="step-arrow" aria-hidden="true">
+              <app-icon class="arrow-side" name="arrow-right" size="lg" />
+              <app-icon class="arrow-down" name="chevron-down" size="lg" />
+            </span>
           </li>
           <li>
             <span class="step-index" aria-hidden="true">2</span>
-            <h3>Add the Browser Source</h3>
-            <p>Copy your package link into OBS as a Browser Source.</p>
-            <div class="example">
-              <p class="example-label">Example</p>
-              <code>https://livestrap.tychan.net/o/your-token</code>
+            <div class="step-body">
+              <h3>Add the Browser Source</h3>
+              <p>Copy your package link into OBS as a Browser Source.</p>
+              <div class="example">
+                <p class="example-label">Example</p>
+                <code>https://livestrap.tychan.net/o/your-token</code>
+              </div>
             </div>
+            <span class="step-arrow" aria-hidden="true">
+              <app-icon class="arrow-side" name="arrow-right" size="lg" />
+              <app-icon class="arrow-down" name="chevron-down" size="lg" />
+            </span>
           </li>
           <li>
             <span class="step-index" aria-hidden="true">3</span>
-            <h3>Cue it live</h3>
-            <p>Trigger graphics from the Panel while you stream. No extra software to install.</p>
+            <div class="step-body">
+              <h3>Cue it live</h3>
+              <p>Trigger graphics from the Panel while you stream. No extra software to install.</p>
+            </div>
           </li>
         </ol>
       </div>
@@ -292,9 +319,10 @@
 
     <section class="section" id="account">
       <div class="wrap">
-        <h2>Guest and account</h2>
+        <h2>Guest, account, and invited account</h2>
         <p class="lede">
-          Open the Panel as a guest. Sign in when you want those packages to stay with you.
+          Start as a guest. Sign in when the packages should stay with you. An invite code lifts the
+          guest limits.
         </p>
         @if (auth.ready() && auth.isSignedIn()) {
           <p class="status">
@@ -314,28 +342,47 @@
             }
           </p>
         }
-        <div class="split">
-          <article class="card">
+        <div class="plans">
+          <article class="plan">
             <h3>Guest</h3>
-            <p>No account. Logo, clock, subtitle and title.</p>
-            <p class="limits">
-              1 package, 4 layers, and 10 text lines on a layer. A logo uses a built-in image.
-              Uploaded images are not included.
-            </p>
+            <p class="plan-lead">No account. This browser only.</p>
+            <ul>
+              <li><app-icon name="check" size="sm" />1 package</li>
+              <li><app-icon name="check" size="sm" />4 layers in that package</li>
+              <li><app-icon name="check" size="sm" />10 text lines on a layer</li>
+              <li><app-icon name="check" size="sm" />Logo, clock, subtitle, and title</li>
+              <li><app-icon name="check" size="sm" />A built-in logo image</li>
+            </ul>
+            <p class="plan-note">A guest that has not signed in for 14 days may be removed.</p>
           </article>
-          <article class="card">
+          <article class="plan">
             <h3>Account</h3>
-            <p>GitHub or Google. Your packages stay between sessions.</p>
-            <p class="limits">
-              The same limits apply until you enter an invite code on this page. The code adds
-              breaking, ticker, weather, finance and uploaded images.
-            </p>
-            <p class="note">
-              Continuing with GitHub or Google from a guest keeps that guest's packages. Signing in
-              to an account you already have leaves the guest packages behind.
-            </p>
+            <p class="plan-lead">GitHub or Google.</p>
+            <ul>
+              <li class="inherits"><app-icon name="check" size="sm" />Everything in Guest</li>
+              <li><app-icon name="check" size="sm" />Packages stay between sessions</li>
+              <li><app-icon name="check" size="sm" />The 14-day guest cleanup does not apply</li>
+              <li>
+                <app-icon name="check" size="sm" />The same caps until an invite code is accepted
+              </li>
+            </ul>
+          </article>
+          <article class="plan plan-full">
+            <p class="plan-kicker">Invite code</p>
+            <h3>Invited account</h3>
+            <p class="plan-lead">The rest of the panel.</p>
+            <ul>
+              <li class="inherits"><app-icon name="check" size="sm" />Everything in Account</li>
+              <li><app-icon name="check" size="sm" />Breaking, ticker, weather, and finance</li>
+              <li><app-icon name="check" size="sm" />Upload a PNG or WebP logo</li>
+              <li><app-icon name="check" size="sm" />Guest caps do not apply</li>
+            </ul>
           </article>
         </div>
+        <p class="note">
+          Continuing with GitHub or Google from a guest keeps that guest's packages. Signing in to
+          an account you already have leaves the guest packages behind.
+        </p>
 
         @if (auth.ready() && auth.isGuest()) {
           <div class="session">
@@ -359,7 +406,8 @@
               />
             </label>
             <button
-              class="btn btn-black"
+              appBtn
+              class="aero-btn"
               type="submit"
               [disabled]="auth.busy() || !inviteCode().trim()"
               [attr.aria-busy]="auth.busy()"
@@ -372,8 +420,8 @@
     </section>
 
     <section class="section" id="faq">
-      <div class="wrap narrow">
-        <h2>Questions</h2>
+      <div class="wrap">
+        <h2>FAQ</h2>
         <div class="faq">
           <div>
             <h3>Do I need to install anything?</h3>
@@ -397,41 +445,67 @@
             <h3>Is it free?</h3>
             <p>Yes. LiveStrap is a free project.</p>
           </div>
+          <div>
+            <h3>What is the difference between a guest and an account?</h3>
+            <p>
+              A guest has no sign-in. An account is GitHub or Google, so the packages stay between
+              sessions. Until an invite code is accepted, the account has the same limits as a
+              guest.
+            </p>
+          </div>
+          <div>
+            <h3>What does an invite code add?</h3>
+            <p>
+              Breaking, ticker, weather, finance, and uploaded logo images. The guest caps on
+              packages, layers, and text lines do not apply after the code is accepted.
+            </p>
+          </div>
+          <div>
+            <h3>Can I upload my own logo?</h3>
+            <p>
+              A guest, and an account without an invite, uses a built-in image. An invited account
+              can upload a PNG or WebP. Anyone with the file address can view that file.
+            </p>
+          </div>
+          <div>
+            <h3>Who can open the overlay link?</h3>
+            <p>
+              Anyone who has the address. The overlay page does not ask for a sign-in. Keep the link
+              private.
+            </p>
+          </div>
+          <div>
+            <h3>How long does a guest session last?</h3>
+            <p>
+              A guest that has not signed in for 14 days may be deleted, and the packages on it may
+              be deleted with it.
+            </p>
+          </div>
+          <div>
+            <h3>Does LiveStrap show ads or track visitors?</h3>
+            <p>No. It does not show ads, does not run analytics, and does not sell data.</p>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section cta">
-      <div class="wrap">
-        <h2>Try LiveStrap in your browser.</h2>
-        @if (!auth.ready()) {
-          <p class="fine">Checking session</p>
-        } @else if (auth.isSignedIn()) {
-          <a class="btn btn-black" routerLink="/panel">Open Panel</a>
-        } @else {
-          <button
-            class="btn btn-black"
-            type="button"
-            [disabled]="auth.busy()"
-            [attr.aria-busy]="auth.busy()"
-            (click)="startAsGuest()"
-          >
-            Try as guest
-          </button>
-        }
-        <p class="fine">Free. No install.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="#top">
+      <a class="brand" routerLink="/" fragment="top">
         <img class="logo logo-footer" src="livestrap-logo.svg" alt="LiveStrap" />
       </a>
-      <a class="text-link" routerLink="/privacy">Privacy</a>
-      <a class="text-link" routerLink="/terms">Terms</a>
-      <a class="text-link" href="https://tychan.net">TY Chan</a>
+      <nav class="footer-links" aria-label="Footer">
+        <a routerLink="/" fragment="features">Features</a>
+        <a routerLink="/" fragment="how">How it works</a>
+        <a routerLink="/" fragment="faq">FAQ</a>
+        <a routerLink="/privacy">Privacy</a>
+        <a routerLink="/terms">Terms</a>
+      </nav>
+    </div>
+    <div class="wrap footer-meta">
+      <a href="https://tychan.net">tychan.net</a>
+      <a href="mailto:hello@tychan.net">hello@tychan.net</a>
     </div>
   </footer>
 </div>

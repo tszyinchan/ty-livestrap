@@ -7,7 +7,20 @@
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.aero-btn {
+  min-height: 44px;
+  padding: 4px 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.providers .aero-btn {
+  flex: 1 1 240px;
+  max-width: 300px;
 }
 
 .email {
@@ -38,38 +51,6 @@ input[name='code'] {
   font-weight: 400;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-black {
-  background: #17181c;
-  border-color: #17181c;
-  color: #fff;
-}
-
-.btn-white {
-  background: #fff;
-  border-color: #e5e7eb;
-  color: #17181c;
-}
-
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.btn:focus-visible,
 input:focus-visible,
 .existing input:focus-visible {
   outline: 2px solid #1f6fe0;

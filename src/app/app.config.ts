@@ -8,9 +8,14 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
-      // Forward navigations (footer Privacy and Terms, and the rest) open at the top.
+      // Anchors (header and footer) scroll to the section. Other forward
+      // navigations, including Privacy and Terms, open at the top.
       // Back and forward restore the position you left.
-      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+      // html { scroll-behavior: smooth } in the Aero shell animates both.
+      withInMemoryScrolling({
+        scrollPositionRestoration: 'enabled',
+        anchorScrolling: 'enabled',
+      }),
     ),
   ],
 };

@@ -1,5 +1,6 @@
 // Landing is a light product page. It sits inside AeroShell so toasts still
-// work, and paints over the shell padding. It does not use Aero glass.
+// work, and paints over the shell padding. Buttons use the light Aero gloss
+// (appBtn). The page itself does not use Aero glass.
 
 :host {
   display: block;
@@ -33,10 +34,6 @@
 .wrap {
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
-}
-
-.narrow {
-  width: min(760px, calc(100% - 48px));
 }
 
 h1,
@@ -114,7 +111,8 @@ h3 {
 }
 
 .nav-anchors a:hover {
-  color: #1f6fe0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .brand {
@@ -163,12 +161,21 @@ h3 {
   scroll-margin-top: 96px;
 }
 
-.google-row {
+.extra-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px 20px;
   margin-top: 14px;
+}
+
+.provider-row {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
 }
 
 .hero .email {
@@ -203,22 +210,57 @@ h3 {
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 40px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .steps li {
+  --step-size: clamp(120px, 13vw, 168px);
+  position: relative;
   min-width: 0;
 }
 
 .step-index {
-  display: block;
-  margin-bottom: 8px;
-  color: #17181c;
-  font-size: 13px;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  color: rgb(23 24 28 / 70%);
+  font-size: var(--step-size);
   font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  pointer-events: none;
+  user-select: none;
+}
+
+.step-body {
+  position: relative;
+  z-index: 1;
+  // Heading sits on the foot of the digit, so the figure stays readable behind it.
+  padding-top: calc(var(--step-size) * 0.7);
+}
+
+.step-body h3 {
+  width: fit-content;
+  max-width: 100%;
+  background: #fafafa;
+}
+
+.step-arrow {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--step-size) * 0.28);
+  right: -32px;
+  display: flex;
+  color: #17181c;
+}
+
+.steps li:last-child .step-arrow,
+.arrow-down {
+  display: none;
 }
 
 .steps p,
@@ -396,10 +438,73 @@ h3 {
   font-weight: 600;
 }
 
-.split {
+.plans {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.plan-full {
+  border-color: #17181c;
+}
+
+.plan-kicker {
+  margin-bottom: 8px;
+  color: #5f6368;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.plan h3 {
+  margin-bottom: 6px;
+}
+
+.plan-lead {
+  color: #17181c;
+}
+
+.plan ul {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #17181c;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.plan li app-icon {
+  margin-top: 2px;
+}
+
+.inherits {
+  font-weight: 600;
+}
+
+.plan-note {
+  margin-top: auto;
+  padding-top: 16px;
+  color: #5f6368;
+  font-size: 14px;
 }
 
 .lede {
@@ -412,13 +517,8 @@ h3 {
   color: #17181c;
 }
 
-.card .limits,
 .card .note {
   color: #5f6368;
-}
-
-.limits {
-  margin-top: 8px;
 }
 
 .note,
@@ -492,80 +592,52 @@ input {
   gap: 28px;
 }
 
-.cta {
-  text-align: center;
-}
-
-.cta h2 {
-  margin-bottom: 20px;
-}
-
-.cta .fine {
-  margin-top: 14px;
-}
-
 .footer {
   margin-top: 96px;
   padding: 28px 0 40px;
   border-top: 1px solid #e5e7eb;
 }
 
-.footer-inner {
+.footer-inner,
+.footer-links,
+.footer-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
 }
 
-.footer p {
-  color: #5f6368;
-  font-size: 14px;
+.footer-meta {
+  margin-top: 12px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.footer-links a,
+.footer-meta a {
+  color: #17181c;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nav-btn {
+  min-height: 32px;
+  padding: 2px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.aero-btn {
   min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  font: inherit;
+  padding: 4px 16px;
   font-size: 15px;
   font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
 }
 
-.btn-black {
-  background: #17181c;
-  border-color: #17181c;
-  color: #fff;
+.provider-row .aero-btn {
+  flex: 1 1 240px;
+  max-width: 300px;
 }
 
-.btn-black:hover:not(:disabled) {
-  background: #2c2e33;
-  border-color: #2c2e33;
-}
-
-.btn-white {
-  background: #fff;
-  border-color: #e5e7eb;
-  color: #17181c;
-}
-
-.btn-white:hover:not(:disabled) {
-  border-color: #c5c8ce;
-}
-
-.btn-small {
-  min-height: 40px;
-  padding: 0 12px;
-  font-size: 14px;
-}
-
-.btn:disabled,
 .text-link:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -575,7 +647,7 @@ input {
   padding: 0;
   border: 0;
   background: none;
-  color: #1f6fe0;
+  color: #17181c;
   font: inherit;
   font-size: 14px;
   text-decoration: underline;
@@ -583,10 +655,17 @@ input {
   cursor: pointer;
 }
 
+.text-link:hover,
+.footer-links a:hover,
+.footer-meta a:hover {
+  color: #17181c;
+}
+
 .nav-anchors a:focus-visible,
+.footer-links a:focus-visible,
+.footer-meta a:focus-visible,
 .brand:focus-visible,
 .text-link:focus-visible,
-.btn:focus-visible,
 input:focus-visible {
   outline: 2px solid #1f6fe0;
   outline-offset: 2px;
@@ -615,8 +694,27 @@ input:focus-visible {
 @media (max-width: 800px) {
   .steps,
   .feature-grid,
-  .split {
+  .plans {
     grid-template-columns: 1fr;
+  }
+
+  .arrow-side {
+    display: none;
+  }
+
+  .arrow-down {
+    display: inline-flex;
+  }
+
+  .step-arrow {
+    position: static;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .steps li:last-child .step-arrow {
+    display: none;
   }
 }
 
@@ -651,15 +749,15 @@ input:focus-visible {
 }
 
 @media (max-width: 540px) {
-  .actions {
+  .actions,
+  .provider-row {
     flex-direction: column;
     align-items: stretch;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  .page {
-    scroll-behavior: smooth;
+  .provider-row .aero-btn {
+    max-width: none;
+    width: 100%;
   }
 }
 
