@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 /** Layers in the local preview. Not stored and not sent anywhere. */
 enum DemoLayerId {
@@ -25,7 +26,7 @@ enum StrapColor {
 
 interface DemoLayer {
   id: DemoLayerId;
-  label: string;
+  labelKey: string;
   on: boolean;
   /** Invite-only in the real panel. The preview still lets the visitor toggle it. */
   invite?: boolean;
@@ -33,7 +34,7 @@ interface DemoLayer {
 
 interface ColorSwatch {
   id: StrapColor;
-  label: string;
+  labelKey: string;
 }
 
 /**
@@ -42,7 +43,7 @@ interface ColorSwatch {
  */
 @Component({
   selector: 'app-landing-demo',
-  imports: [FormsModule],
+  imports: [FormsModule, TranslocoDirective],
   templateUrl: './landing-demo.html',
   styleUrl: './landing-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,16 +61,16 @@ export class LandingDemo {
   protected readonly sliding = signal(false);
 
   protected readonly layers = signal<readonly DemoLayer[]>([
-    { id: DemoLayerId.Lower, label: 'Lower third', on: true },
-    { id: DemoLayerId.Ticker, label: 'Ticker', on: true, invite: true },
-    { id: DemoLayerId.Logo, label: 'Logo', on: true },
-    { id: DemoLayerId.Subtitles, label: 'Subtitles', on: true },
+    { id: DemoLayerId.Lower, labelKey: 'common.lowerThird', on: true },
+    { id: DemoLayerId.Ticker, labelKey: 'common.ticker', on: true, invite: true },
+    { id: DemoLayerId.Logo, labelKey: 'common.logo', on: true },
+    { id: DemoLayerId.Subtitles, labelKey: 'common.subtitles', on: true },
   ]);
 
   protected readonly swatches: readonly ColorSwatch[] = [
-    { id: StrapColor.Blue, label: 'Blue' },
-    { id: StrapColor.Black, label: 'Black' },
-    { id: StrapColor.Red, label: 'Red' },
+    { id: StrapColor.Blue, labelKey: 'landing.demo.blue' },
+    { id: StrapColor.Black, labelKey: 'landing.demo.black' },
+    { id: StrapColor.Red, labelKey: 'landing.demo.red' },
   ];
 
   protected readonly layerOn = computed(() => {

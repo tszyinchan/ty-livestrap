@@ -1,5 +1,5 @@
-<div class="panel">
-  <div class="preview" role="img" aria-label="Output preview">
+<div class="panel" *transloco="let t">
+  <div class="preview" role="img" [attr.aria-label]="t('landing.demo.previewAria')">
     <span class="live-tag">LIVE</span>
 
     @if (layerOn()[DemoLayerId.Logo]) {
@@ -28,10 +28,10 @@
   </div>
 
   <form class="controls" (ngSubmit)="cue()">
-    <p class="side-label" id="demo-fields">Lower third</p>
+    <p class="side-label" id="demo-fields">{{ t('common.lowerThird') }}</p>
     <div class="fields" role="group" aria-labelledby="demo-fields">
       <label>
-        <span>Name</span>
+        <span>{{ t('landing.demo.name') }}</span>
         <input
           name="demoPerson"
           autocomplete="off"
@@ -41,7 +41,7 @@
         />
       </label>
       <label>
-        <span>Title</span>
+        <span>{{ t('landing.demo.title') }}</span>
         <input
           name="demoRole"
           autocomplete="off"
@@ -50,7 +50,7 @@
           [(ngModel)]="personTitle"
         />
       </label>
-      <div class="colors" role="group" aria-label="Color">
+      <div class="colors" role="group" [attr.aria-label]="t('landing.demo.color')">
         @for (swatch of swatches; track swatch.id) {
           <button
             type="button"
@@ -59,16 +59,16 @@
             (click)="setColor(swatch.id)"
           >
             <span class="chip" [attr.data-color]="swatch.id" aria-hidden="true"></span>
-            <span class="swatch-name">{{ swatch.label }}</span>
+            <span class="swatch-name">{{ t(swatch.labelKey) }}</span>
           </button>
         }
       </div>
-      <button class="cue" type="submit">Cue</button>
+      <button class="cue" type="submit">{{ t('common.cue') }}</button>
     </div>
   </form>
 
   <div class="layers">
-    <p class="side-label" id="demo-layers">Layers</p>
+    <p class="side-label" id="demo-layers">{{ t('common.layers') }}</p>
     <div role="group" aria-labelledby="demo-layers">
       @for (layer of layers(); track layer.id) {
         <button
@@ -79,11 +79,11 @@
           [attr.aria-checked]="layer.on"
           (click)="toggle(layer.id)"
         >
-          <span class="layer-label">{{ layer.label }}</span>
+          <span class="layer-label">{{ t(layer.labelKey) }}</span>
           @if (layer.invite) {
-            <span class="invite-badge">Invite</span>
+            <span class="invite-badge">{{ t('landing.demo.invite') }}</span>
           }
-          <span class="state">{{ layer.on ? 'On' : 'Off' }}</span>
+          <span class="state">{{ layer.on ? t('common.on') : t('common.off') }}</span>
           <span class="knob" aria-hidden="true"></span>
         </button>
       }

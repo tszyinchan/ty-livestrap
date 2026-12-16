@@ -11,7 +11,7 @@
         appBtn
         type="button"
         iconOnly
-        aria-label="Dismiss"
+        [attr.aria-label]="'common.dismiss' | transloco"
         (click)="notifications.dismiss(toast.id)"
       >
         <app-icon name="close" size="sm" />

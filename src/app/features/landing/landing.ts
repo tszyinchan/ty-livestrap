@@ -1,16 +1,17 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
+import { TranslocoDirective, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { environment } from '../../../environments/environment';
 import { AuthProvider, RedeemStatus } from '../../core/auth/auth.model';
 import { AuthService } from '../../core/auth/auth.service';
+import { I18nSlot, I18nText } from '../../core/i18n/i18n-text';
 import { Icon } from '../../ui/icon/icon';
+import { LanguageSwitcher } from '../../ui/language-switcher/language-switcher';
 import { LandingDemo } from './landing-demo';
 import { ProviderMark } from './provider-mark';
 import { SignInOptions } from './sign-in-options';
-
-const PAGE_TITLE = 'LiveStrap - Broadcast graphics for OBS, controlled from your browser';
 
 /**
  * Product page. Visitors start as a guest, or sign in with GitHub, Google,
@@ -19,7 +20,19 @@ const PAGE_TITLE = 'LiveStrap - Broadcast graphics for OBS, controlled from your
  */
 @Component({
   selector: 'app-landing',
-  imports: [FormsModule, RouterLink, Icon, LandingDemo, ProviderMark, SignInOptions],
+  imports: [
+    FormsModule,
+    RouterLink,
+    TranslocoDirective,
+    TranslocoPipe,
+    Icon,
+    I18nText,
+    I18nSlot,
+    LanguageSwitcher,
+    LandingDemo,
+    ProviderMark,
+    SignInOptions,
+  ],
   templateUrl: './landing.html',
   styleUrl: './landing.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,6 +41,8 @@ export class Landing {
   protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly documentTitle = inject(Title);
+  private readonly meta = inject(Meta);
+  private readonly transloco = inject(TranslocoService);
 
   protected readonly AuthProvider = AuthProvider;
   protected readonly emailEnabled = environment.emailSignIn === true;
@@ -40,7 +55,14 @@ export class Landing {
   protected readonly codeSent = signal(false);
 
   constructor() {
-    this.documentTitle.setTitle(PAGE_TITLE);
+    effect(() => {
+      this.transloco.activeLang();
+      this.documentTitle.setTitle(this.transloco.translate('landing.meta.title'));
+      this.meta.updateTag({
+        name: 'description',
+        content: this.transloco.translate<string>('landing.meta.description'),
+      });
+    });
   }
 
   protected async startAsGuest(): Promise<void> {

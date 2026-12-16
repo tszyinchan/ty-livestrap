@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AuthProvider } from '../../core/auth/auth.model';
 import { AuthService } from '../../core/auth/auth.service';
 import { environment } from '../../../environments/environment';
@@ -13,7 +14,7 @@ import { ProviderMark } from './provider-mark';
  */
 @Component({
   selector: 'app-sign-in-options',
-  imports: [FormsModule, ProviderMark],
+  imports: [FormsModule, TranslocoDirective, ProviderMark],
   templateUrl: './sign-in-options.html',
   styleUrl: './sign-in-options.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,6 +22,7 @@ import { ProviderMark } from './provider-mark';
 export class SignInOptions {
   protected readonly auth = inject(AuthService);
   private readonly confirmService = inject(ConfirmService);
+  private readonly transloco = inject(TranslocoService);
 
   /** Show the "I already have an account" link (guests only). */
   readonly offerExistingAccount = input(false);
@@ -40,10 +42,10 @@ export class SignInOptions {
   private async confirmLeavingGuest(): Promise<boolean> {
     if (!this.existingAccount()) return true;
     return this.confirmService.confirm({
-      title: 'Switch to your account',
-      message:
-        'You will leave this guest session. Anything you made as a guest stays with the guest and will not move to your account.',
-      confirmLabel: 'Continue',
+      title: this.transloco.translate('auth.switchTitle'),
+      message: this.transloco.translate('auth.switchMessage'),
+      confirmLabel: this.transloco.translate('common.continue'),
+      cancelLabel: this.transloco.translate('common.cancel'),
     });
   }
 

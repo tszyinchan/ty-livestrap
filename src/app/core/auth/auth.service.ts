@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { Session } from '@supabase/supabase-js';
 import { NotificationService } from '../notification/notification.service';
 import { SupabaseService } from '../supabase/supabase.service';
@@ -11,12 +12,13 @@ import {
 } from './auth.model';
 
 const SECONDS_PER_MINUTE = 60;
+const UNEXPECTED_REDEEM = 'UNEXPECTED_REDEEM';
 
 function parseRedeemResult(raw: unknown): RedeemResult {
   const value = typeof raw === 'object' && raw !== null ? raw : {};
   const status = 'status' in value ? value.status : null;
   if (!Object.values(RedeemStatus).includes(status as RedeemStatus)) {
-    throw new Error('Unexpected response from the invite code check');
+    throw new Error(UNEXPECTED_REDEEM);
   }
   const result: RedeemResult = { status: status as RedeemStatus };
   if ('attemptsLeft' in value && typeof value.attemptsLeft === 'number') {
@@ -42,6 +44,7 @@ function parseRedeemResult(raw: unknown): RedeemResult {
 export class AuthService {
   private readonly supabase = inject(SupabaseService).client;
   private readonly notification = inject(NotificationService);
+  private readonly transloco = inject(TranslocoService);
   private readonly document = inject(DOCUMENT);
 
   private readonly sessionState = signal<Session | null>(null);
@@ -79,7 +82,7 @@ export class AuthService {
     });
     if (error) {
       this.accessState.set(false);
-      this.notification.handleError('Checking access failed', error);
+      this.notification.handleError(this.transloco.translate('auth.accessFailed'), error);
       return;
     }
     this.accessState.set(data === true);
@@ -92,7 +95,7 @@ export class AuthService {
       if (error) throw error;
       return true;
     } catch (error: unknown) {
-      this.notification.handleError('Guest sign-in failed', error);
+      this.notification.handleError(this.transloco.translate('auth.guestFailed'), error);
       return false;
     } finally {
       this.busy.set(false);
@@ -120,7 +123,7 @@ export class AuthService {
       if (error) throw error;
       return true;
     } catch (error: unknown) {
-      this.notification.handleError('Sign-in failed', error);
+      this.notification.handleError(this.transloco.translate('auth.signInFailed'), error);
       return false;
     } finally {
       this.busy.set(false);
@@ -142,10 +145,10 @@ export class AuthService {
             options: { shouldCreateUser: true },
           });
       if (error) throw error;
-      this.notification.showSuccess(`Code sent to ${email}`);
+      this.notification.showSuccess(this.transloco.translate('auth.codeSent', { email }));
       return true;
     } catch (error: unknown) {
-      this.notification.handleError('Sending the code failed', error);
+      this.notification.handleError(this.transloco.translate('auth.codeSendFailed'), error);
       return false;
     } finally {
       this.busy.set(false);
@@ -163,7 +166,7 @@ export class AuthService {
       if (error) throw error;
       return true;
     } catch (error: unknown) {
-      this.notification.handleError('Code check failed', error);
+      this.notification.handleError(this.transloco.translate('auth.codeCheckFailed'), error);
       return false;
     } finally {
       this.busy.set(false);
@@ -183,28 +186,36 @@ export class AuthService {
         case RedeemStatus.Redeemed:
         case RedeemStatus.AlreadyHasAccess:
           await this.refreshAccess();
-          this.notification.showSuccess('Invite code accepted');
+          this.notification.showSuccess(this.transloco.translate('auth.inviteAccepted'));
           break;
         case RedeemStatus.Invalid:
           this.notification.handleError(
-            'Invite code',
-            new Error(`Not valid (${result.attemptsLeft ?? 0} attempts left)`),
+            this.transloco.translate('common.inviteCode'),
+            new Error(
+              this.transloco.translate('auth.inviteInvalid', {
+                count: result.attemptsLeft ?? 0,
+              }),
+            ),
           );
           break;
         case RedeemStatus.Locked:
           this.notification.handleError(
-            'Invite code',
+            this.transloco.translate('common.inviteCode'),
             new Error(
-              `Too many attempts. Try again in ${Math.ceil(
-                (result.retryAfterSeconds ?? 0) / SECONDS_PER_MINUTE,
-              )} min`,
+              this.transloco.translate('auth.inviteLocked', {
+                count: Math.ceil((result.retryAfterSeconds ?? 0) / SECONDS_PER_MINUTE),
+              }),
             ),
           );
           break;
       }
       return result;
     } catch (error: unknown) {
-      this.notification.handleError('Invite code failed', error);
+      const detail =
+        error instanceof Error && error.message === UNEXPECTED_REDEEM
+          ? new Error(this.transloco.translate('auth.unexpected'))
+          : error;
+      this.notification.handleError(this.transloco.translate('auth.inviteFailed'), detail);
       return null;
     } finally {
       this.busy.set(false);
@@ -214,7 +225,7 @@ export class AuthService {
   async signOut(): Promise<void> {
     const { error } = await this.supabase.auth.signOut();
     if (error) {
-      this.notification.handleError('Sign-out failed', error);
+      this.notification.handleError(this.transloco.translate('auth.signOutFailed'), error);
     }
   }
 }

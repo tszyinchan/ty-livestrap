@@ -1,0 +1,170 @@
+{
+  "common": {
+    "signIn": "登入",
+    "signOut": "登出",
+    "tryAsGuest": "以訪客試用",
+    "openPanel": "開啟面板",
+    "checkingSession": "正在確認工作階段",
+    "continueGitHub": "使用 GitHub 繼續",
+    "continueGoogle": "使用 Google 繼續",
+    "terms": "條款",
+    "privacy": "隱私權",
+    "howItWorks": "運作方式",
+    "features": "功能",
+    "faq": "常見問題",
+    "home": "首頁",
+    "on": "開",
+    "off": "關",
+    "language": "語言",
+    "cancel": "取消",
+    "continue": "繼續",
+    "dismiss": "關閉",
+    "unknownError": "未知錯誤",
+    "footer": "頁尾",
+    "guest": "訪客",
+    "account": "帳號",
+    "inviteCode": "邀請碼",
+    "lowerThird": "人名條",
+    "ticker": "走馬燈",
+    "subtitles": "字幕",
+    "logo": "標誌",
+    "layers": "圖層",
+    "cue": "播出",
+    "languageChangeFailed": "無法變更語言"
+  },
+  "landing": {
+    "meta": {
+      "title": "LiveStrap - 用瀏覽器控制的 OBS 廣播圖形",
+      "description": "人名條、字幕、走馬燈與台標，集中在一個輕量的網頁面板。免費、免安裝，可先以訪客試用。"
+    },
+    "nav": {
+      "aria": "本頁導覽"
+    },
+    "hero": {
+      "eyebrow": "免費的 OBS 網頁 CG 面板",
+      "title": "OBS 廣播圖形，\n在瀏覽器裡控制。",
+      "subline": "人名條、字幕、走馬燈與台標，集中在一個輕量面板。建立一套套裝，在 OBS 加入 Browser Source，就可以播出。"
+    },
+    "legal": {
+      "continue": "繼續即表示你同意{{terms}}與{{privacy}}。"
+    },
+    "email": {
+      "sendCode": "用電子郵件收驗證碼",
+      "address": "電子郵件",
+      "invalid": "請輸入有效的電子郵件，例如 name@example.com。",
+      "send": "傳送驗證碼",
+      "sent": "已將 {{digits}} 位數驗證碼傳送到 {{email}}。",
+      "code": "驗證碼",
+      "verify": "驗證",
+      "another": "改用其他電子郵件",
+      "freeNote": "免費。免安裝。試用不需要帳號。"
+    },
+    "demo": {
+      "aria": "互動預覽",
+      "previewAria": "輸出預覽",
+      "name": "姓名",
+      "title": "職稱",
+      "color": "顏色",
+      "blue": "藍色",
+      "black": "黑色",
+      "red": "紅色",
+      "invite": "邀請"
+    },
+    "how": {
+      "step1Title": "建立套裝",
+      "step1Body": "建立一套套裝，也就是一組存好的圖形：人名條、走馬燈、標誌與字幕，都在面板裡完成。",
+      "step2Title": "加入 Browser Source",
+      "step2Body": "把套裝連結貼到 OBS，當成 Browser Source。",
+      "example": "範例",
+      "step3Title": "即時播出",
+      "step3Body": "直播時從面板觸發圖形。不用另外安裝軟體。"
+    },
+    "features": {
+      "title": "一個面板就夠",
+      "lowerTitle": "人名條",
+      "lowerBody": "姓名與職稱，樣式自己定，一按就播出。",
+      "invited": "受邀帳號",
+      "tickerBody": "一條用來跑公告與更新的橫條。",
+      "logoTitle": "台標",
+      "logoBody": "把標誌放在角落，背景透明。",
+      "subtitlesBody": "從你寫的清單一次播出一行。新聞、節目與自訂樣式都在面板裡。",
+      "packagesTitle": "套裝與圖層",
+      "packagesBody": "把圖形編成一套套裝，再把圖層打開或關掉。",
+      "liveTitle": "直播與待播",
+      "liveBody": "先把標題行排進待播，上線時再逐一打開。Live 列可以直接把標題送上，不用按 Take。",
+      "queue": "待播"
+    },
+    "account": {
+      "title": "訪客、帳號與受邀帳號",
+      "lede": "先以訪客開始。想讓套裝跟著你，再登入。邀請碼會解除訪客限制。",
+      "guestSession": "你正在使用訪客工作階段。",
+      "signedInFullEmail": "已以 {{email}} 登入，並擁有完整使用權。",
+      "signedInFull": "已登入，並擁有完整使用權。",
+      "signedInLimitedEmail": "已以 {{email}} 登入。在邀請碼生效前，限制與訪客相同。",
+      "signedInLimited": "已登入。在邀請碼生效前，限制與訪客相同。",
+      "guestLead": "不需要帳號。資料留在這個瀏覽器。",
+      "guestPackage": "{{count}} 個套裝",
+      "guestLayers": "該套裝內 {{count}} 個圖層",
+      "guestLines": "每個圖層 {{count}} 行文字",
+      "guestElements": "標誌、時鐘（即時時間或你設定的時間）、字幕，以及姓名與職稱的標題",
+      "guestLogo": "內建的標誌圖",
+      "guestNote": "連續 {{days}} 天未使用的訪客帳號可能會被移除。",
+      "accountLead": "GitHub 或 Google。",
+      "inheritsGuest": "包含訪客的全部功能",
+      "persist": "套裝會在不同工作階段之間保留",
+      "cleanup": "不適用 {{days}} 天的訪客清理",
+      "limits": "在邀請碼生效前，限制相同",
+      "invitedTitle": "受邀帳號",
+      "invitedLead": "面板的其餘功能。",
+      "inheritsAccount": "包含帳號的全部功能",
+      "invitedElements": "快訊列、跑動的走馬燈、自選地點的天氣，以及財經報價與匯率",
+      "invitedUpload": "上傳 PNG 或 WebP 標誌",
+      "invitedLimits": "不適用訪客限制",
+      "inviteAsk": "邀請碼由人工發放。索取請寄信至 {{email}}。",
+      "linkNote": "從訪客以 GitHub 或 Google 繼續，會保留該訪客的套裝。若登入你已有的帳號，訪客套裝會留在原處。",
+      "linkTitle": "連結帳號",
+      "linkBody": "連結後，這個訪客的套裝會留在同一個帳號。如果你已經有帳號，請勾選方塊。系統會先登出訪客工作階段。",
+      "apply": "套用邀請碼"
+    },
+    "faq": {
+      "obsQ": "怎樣接到 OBS？",
+      "obsA": "把套裝連結貼到 OBS，當成 Browser Source。連結是本站網址加上 /o/ 與套裝識別碼。該頁不會要求登入，你在面板播出圖形時，畫面會跟著更新。",
+      "logoQ": "可以上傳自己的標誌嗎？",
+      "logoA": "訪客，以及沒有邀請的帳號，使用內建圖片。受邀帳號可以上傳 PNG 或 WebP。知道檔案網址的人都能看到該檔案。",
+      "overlayQ": "誰可以打開疊加頁連結？",
+      "overlayA": "任何知道網址的人。疊加頁不會要求登入。請保管好連結。",
+      "installQ": "需要安裝什麼嗎？",
+      "installA": "不用。面板在瀏覽器裡執行，OBS 以 Browser Source 載入你的套裝。",
+      "accountQ": "需要帳號嗎？",
+      "accountA": "不用。你可以先以訪客試用。",
+      "freeQ": "免費嗎？",
+      "freeA": "是。LiveStrap 是免費專案。",
+      "adsQ": "LiveStrap 會顯示廣告或追蹤訪客嗎？",
+      "adsA": "不會。它不顯示廣告、不執行分析，也不出售資料。"
+    },
+    "footer": {
+      "builtBy": "由 TY Chan 製作。"
+    }
+  },
+  "auth": {
+    "switchTitle": "改用你的帳號",
+    "switchMessage": "你將離開這個訪客工作階段。以訪客製作的內容會留在訪客，不會移到你的帳號。",
+    "existingAccount": "我已經有 LiveStrap 帳號（離開這個訪客工作階段）",
+    "guestFailed": "訪客登入失敗",
+    "signInFailed": "登入失敗",
+    "accessFailed": "無法確認使用權",
+    "codeSent": "驗證碼已傳送到 {{email}}",
+    "codeSendFailed": "傳送驗證碼失敗",
+    "codeCheckFailed": "驗證碼核對失敗",
+    "inviteAccepted": "已接受邀請碼",
+    "inviteInvalid": "無效（還可嘗試 {{count}} 次）",
+    "inviteLocked": "嘗試次數過多。請於 {{count}} 分鐘後再試",
+    "inviteFailed": "邀請碼無法使用",
+    "signOutFailed": "登出失敗",
+    "unexpected": "邀請碼檢查回傳了未預期的結果"
+  },
+  "legal": {
+    "privacyTitle": "隱私權 - LiveStrap",
+    "termsTitle": "條款 - LiveStrap"
+  }
+}

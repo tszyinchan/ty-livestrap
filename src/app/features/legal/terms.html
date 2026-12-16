@@ -1,12 +1,12 @@
-<div class="page">
+<div class="page" *transloco="let t">
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" routerLink="/">
         <img class="logo" src="livestrap-logo.svg" alt="LiveStrap" />
       </a>
       <nav class="nav-links">
-        <a class="text-link" routerLink="/">Home</a>
-        <a class="text-link" routerLink="/privacy">Privacy</a>
+        <a class="text-link" routerLink="/">{{ t('common.home') }}</a>
+        <a class="text-link" routerLink="/privacy">{{ t('common.privacy') }}</a>
       </nav>
     </div>
   </header>
@@ -282,12 +282,12 @@
       <a class="brand" routerLink="/">
         <img class="logo logo-footer" src="livestrap-logo.svg" alt="LiveStrap" />
       </a>
-      <nav class="footer-links" aria-label="Footer">
-        <a class="text-link" routerLink="/" fragment="features">Features</a>
-        <a class="text-link" routerLink="/" fragment="how">How it works</a>
-        <a class="text-link" routerLink="/" fragment="faq">FAQ</a>
-        <a class="text-link" routerLink="/privacy">Privacy</a>
-        <a class="text-link" routerLink="/terms">Terms</a>
+      <nav class="footer-links" [attr.aria-label]="t('common.footer')">
+        <a class="text-link" routerLink="/" fragment="features">{{ t('common.features') }}</a>
+        <a class="text-link" routerLink="/" fragment="how">{{ t('common.howItWorks') }}</a>
+        <a class="text-link" routerLink="/" fragment="faq">{{ t('common.faq') }}</a>
+        <a class="text-link" routerLink="/privacy">{{ t('common.privacy') }}</a>
+        <a class="text-link" routerLink="/terms">{{ t('common.terms') }}</a>
       </nav>
     </div>
     <div class="wrap footer-meta">

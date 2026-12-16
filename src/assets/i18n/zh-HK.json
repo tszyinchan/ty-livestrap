@@ -1,0 +1,170 @@
+{
+  "common": {
+    "signIn": "登入",
+    "signOut": "登出",
+    "tryAsGuest": "用訪客試下",
+    "openPanel": "開面板",
+    "checkingSession": "檢查緊登入狀態",
+    "continueGitHub": "用 GitHub 繼續",
+    "continueGoogle": "用 Google 繼續",
+    "terms": "條款",
+    "privacy": "私隱",
+    "howItWorks": "點樣用",
+    "features": "功能",
+    "faq": "常見問題",
+    "home": "首頁",
+    "on": "開",
+    "off": "關",
+    "language": "語言",
+    "cancel": "取消",
+    "continue": "繼續",
+    "dismiss": "關閉",
+    "unknownError": "未知錯誤",
+    "footer": "頁尾",
+    "guest": "訪客",
+    "account": "帳號",
+    "inviteCode": "邀請碼",
+    "lowerThird": "人名條",
+    "ticker": "走馬燈",
+    "subtitles": "字幕",
+    "logo": "標誌",
+    "layers": "圖層",
+    "cue": "出街",
+    "languageChangeFailed": "轉唔到語言"
+  },
+  "landing": {
+    "meta": {
+      "title": "LiveStrap - 用瀏覽器控制嘅 OBS 廣播圖形",
+      "description": "人名條、字幕、走馬燈同台標，一個輕量網頁面板搞掂。免費、唔使裝，可以先用訪客試下。"
+    },
+    "nav": {
+      "aria": "呢頁導覽"
+    },
+    "hero": {
+      "eyebrow": "免費嘅 OBS 網頁 CG 面板",
+      "title": "OBS 廣播圖形，\n喺瀏覽器度控制。",
+      "subline": "人名條、字幕、走馬燈同台標，一個輕量面板搞掂。整一套套裝，喺 OBS 加做 Browser Source，就可以出街。"
+    },
+    "legal": {
+      "continue": "繼續即係同意{{terms}}同{{privacy}}。"
+    },
+    "email": {
+      "sendCode": "用電郵收驗證碼",
+      "address": "電郵地址",
+      "invalid": "請輸入真實嘅電郵地址，例如 name@example.com。",
+      "send": "傳驗證碼",
+      "sent": "我哋傳咗一組 {{digits}} 位驗證碼去 {{email}}。",
+      "code": "驗證碼",
+      "verify": "驗證",
+      "another": "換另一個電郵",
+      "freeNote": "免費。唔使裝。試唔使有帳號。"
+    },
+    "demo": {
+      "aria": "互動預覽",
+      "previewAria": "輸出預覽",
+      "name": "名",
+      "title": "銜頭",
+      "color": "顏色",
+      "blue": "藍色",
+      "black": "黑色",
+      "red": "紅色",
+      "invite": "邀請"
+    },
+    "how": {
+      "step1Title": "整一套套裝",
+      "step1Body": "整一套套裝，即係一組存低嘅圖形：人名條、走馬燈、標誌同字幕，喺面板度整。",
+      "step2Title": "加 Browser Source",
+      "step2Body": "將套裝連結貼去 OBS，當 Browser Source。",
+      "example": "例子",
+      "step3Title": "即刻出街",
+      "step3Body": "直播嗰陣喺面板度觸發圖形。唔使再裝其他軟件。"
+    },
+    "features": {
+      "title": "一個面板就夠",
+      "lowerTitle": "人名條",
+      "lowerBody": "名同銜頭，款式自己定，一撳就出街。",
+      "invited": "受邀帳號",
+      "tickerBody": "一條用嚟跑公告同更新嘅橫條。",
+      "logoTitle": "台標",
+      "logoBody": "將標誌放喺角落，背景透明。",
+      "subtitlesBody": "喺你寫嘅清單度一次出街一行。新聞、節目同自訂樣式都喺面板度。",
+      "packagesTitle": "套裝同圖層",
+      "packagesBody": "將圖形編成一套套裝，再將圖層開或者關。",
+      "liveTitle": "直播同排隊",
+      "liveBody": "先將標題行排入排隊，上線嗰陣再逐個打開。Live 列可以直接將標題送出，唔使撳 Take。",
+      "queue": "排隊"
+    },
+    "account": {
+      "title": "訪客、帳號同受邀帳號",
+      "lede": "先用訪客開始。想套裝跟住你，再登入。邀請碼會解開訪客限制。",
+      "guestSession": "你而家係訪客階段。",
+      "signedInFullEmail": "已用 {{email}} 登入，有完整使用權。",
+      "signedInFull": "已登入，有完整使用權。",
+      "signedInLimitedEmail": "已用 {{email}} 登入。邀請碼未生效之前，限制同訪客一樣。",
+      "signedInLimited": "已登入。邀請碼未生效之前，限制同訪客一樣。",
+      "guestLead": "唔使帳號。資料留喺呢個瀏覽器。",
+      "guestPackage": "{{count}} 個套裝",
+      "guestLayers": "呢套套裝入面 {{count}} 個圖層",
+      "guestLines": "每個圖層 {{count}} 行字",
+      "guestElements": "標誌、時鐘（即時時間或者你定嘅時間）、字幕，同埋名同銜頭嘅標題",
+      "guestLogo": "內置嘅標誌圖",
+      "guestNote": "連續 {{days}} 日冇用嘅訪客帳號可能會被移除。",
+      "accountLead": "GitHub 或者 Google。",
+      "inheritsGuest": "訪客有嘅全部都有",
+      "persist": "套裝會跨階段留低",
+      "cleanup": "{{days}} 日訪客清理唔適用",
+      "limits": "邀請碼未生效之前，限制一樣",
+      "invitedTitle": "受邀帳號",
+      "invitedLead": "面板剩低嘅功能。",
+      "inheritsAccount": "帳號有嘅全部都有",
+      "invitedElements": "快訊列、會跑嘅走馬燈、自選地點嘅天氣，同埋財經報價同匯率",
+      "invitedUpload": "上傳 PNG 或者 WebP 標誌",
+      "invitedLimits": "訪客限制唔適用",
+      "inviteAsk": "邀請碼係人手發嘅。想要就寄信去 {{email}}。",
+      "linkNote": "由訪客用 GitHub 或者 Google 繼續，會保留呢個訪客嘅套裝。如果登入你已經有嘅帳號，訪客套裝會留低喺度。",
+      "linkTitle": "連結帳號",
+      "linkBody": "連結之後，呢個訪客嘅套裝會留喺同一個帳號。如果你已經有帳號，請剔選方格。系統會先登出訪客階段。",
+      "apply": "用邀請碼"
+    },
+    "faq": {
+      "obsQ": "點樣接到 OBS？",
+      "obsA": "將套裝連結貼去 OBS，當 Browser Source。連結係呢個網站加上 /o/ 同套裝識別碼。呢頁唔會叫你登入，你喺面板出街嗰陣，畫面會跟住更新。",
+      "logoQ": "可唔可以上傳自己嘅標誌？",
+      "logoA": "訪客，同埋未有邀請嘅帳號，用內置圖片。受邀帳號可以上傳 PNG 或者 WebP。知道檔案網址嘅人都可以睇到個檔。",
+      "overlayQ": "邊個可以開疊加頁連結？",
+      "overlayA": "任何知道網址嘅人。疊加頁唔會叫你登入。連結要自己收好。",
+      "installQ": "使唔使裝嘢？",
+      "installA": "唔使。面板喺瀏覽器度行，OBS 用 Browser Source 載入你嘅套裝。",
+      "accountQ": "使唔使有帳號？",
+      "accountA": "唔使。你可以先用訪客試下。",
+      "freeQ": "係唔係免費？",
+      "freeA": "係。LiveStrap 係免費項目。",
+      "adsQ": "LiveStrap 會唔會顯示廣告或者追蹤訪客？",
+      "adsA": "唔會。佢唔顯示廣告、唔跑分析，亦唔賣資料。"
+    },
+    "footer": {
+      "builtBy": "TY Chan 整嘅。"
+    }
+  },
+  "auth": {
+    "switchTitle": "改用你嘅帳號",
+    "switchMessage": "你會離開呢個訪客階段。用訪客整嘅嘢會留喺訪客，唔會搬去你嘅帳號。",
+    "existingAccount": "我已經有 LiveStrap 帳號（離開呢個訪客階段）",
+    "guestFailed": "訪客登入失敗",
+    "signInFailed": "登入失敗",
+    "accessFailed": "檢查使用權失敗",
+    "codeSent": "驗證碼傳咗去 {{email}}",
+    "codeSendFailed": "傳驗證碼失敗",
+    "codeCheckFailed": "驗證碼核對失敗",
+    "inviteAccepted": "邀請碼用咗",
+    "inviteInvalid": "無效（仲可以試 {{count}} 次）",
+    "inviteLocked": "試得太多。{{count}} 分鐘後再試",
+    "inviteFailed": "邀請碼用唔到",
+    "signOutFailed": "登出失敗",
+    "unexpected": "邀請碼檢查返回咗預期以外嘅結果"
+  },
+  "legal": {
+    "privacyTitle": "私隱 - LiveStrap",
+    "termsTitle": "條款 - LiveStrap"
+  }
+}

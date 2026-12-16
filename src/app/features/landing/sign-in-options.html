@@ -1,4 +1,4 @@
-<div class="options">
+<div class="options" *transloco="let t">
   <div class="providers">
     <button
       class="ls-btn"
@@ -7,7 +7,7 @@
       (click)="signInWith(AuthProvider.GitHub)"
     >
       <app-provider-mark [provider]="AuthProvider.GitHub" />
-      Continue with GitHub
+      {{ t('common.continueGitHub') }}
     </button>
     <button
       class="ls-btn"
@@ -16,7 +16,7 @@
       (click)="signInWith(AuthProvider.Google)"
     >
       <app-provider-mark [provider]="AuthProvider.Google" />
-      Continue with Google
+      {{ t('common.continueGoogle') }}
     </button>
     @if (emailEnabled) {
       <button
@@ -26,7 +26,7 @@
         [attr.aria-expanded]="emailOpen()"
         (click)="emailOpen.set(!emailOpen())"
       >
-        Email me a code
+        {{ t('landing.email.sendCode') }}
       </button>
     }
   </div>
@@ -35,7 +35,7 @@
     <form class="email" (ngSubmit)="codeSent() ? verifyCode() : sendCode()">
       @if (!codeSent()) {
         <label class="field">
-          <span>Email address</span>
+          <span>{{ t('landing.email.address') }}</span>
           <input
             type="email"
             name="email"
@@ -45,7 +45,7 @@
             [attr.aria-invalid]="emailInvalid()"
           />
           @if (emailInvalid()) {
-            <span class="error">Enter a real email address, for example name@example.com.</span>
+            <span class="error">{{ t('landing.email.invalid') }}</span>
           }
         </label>
         <button
@@ -54,12 +54,12 @@
           [disabled]="auth.busy() || !email().trim()"
           [attr.aria-busy]="auth.busy()"
         >
-          Send code
+          {{ t('landing.email.send') }}
         </button>
       } @else {
-        <p class="hint">We sent a 6-digit code to {{ email() }}.</p>
+        <p class="hint">{{ t('landing.email.sent', { digits: 6, email: email() }) }}</p>
         <label class="field">
-          <span>Code</span>
+          <span>{{ t('landing.email.code') }}</span>
           <input
             name="code"
             inputmode="numeric"
@@ -76,7 +76,7 @@
             [disabled]="auth.busy() || code().trim().length < 6"
             [attr.aria-busy]="auth.busy()"
           >
-            Verify
+            {{ t('landing.email.verify') }}
           </button>
           <button
             class="ls-btn"
@@ -84,7 +84,7 @@
             [disabled]="auth.busy()"
             (click)="restartEmail()"
           >
-            Use another email
+            {{ t('landing.email.another') }}
           </button>
         </div>
       }
@@ -98,7 +98,7 @@
         [checked]="existingAccount()"
         (change)="existingAccount.set(!existingAccount())"
       />
-      <span>I already have a LiveStrap account (leave this guest session)</span>
+      <span>{{ t('auth.existingAccount') }}</span>
     </label>
   }
 </div>

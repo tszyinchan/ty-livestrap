@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-
-const PAGE_TITLE = 'Terms - LiveStrap';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 /**
  * Public terms page. The Google OAuth branding screen links here.
@@ -10,15 +9,19 @@ const PAGE_TITLE = 'Terms - LiveStrap';
  */
 @Component({
   selector: 'app-terms',
-  imports: [RouterLink],
+  imports: [RouterLink, TranslocoDirective],
   templateUrl: './terms.html',
   styleUrl: './privacy.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Terms {
   private readonly documentTitle = inject(Title);
+  private readonly transloco = inject(TranslocoService);
 
   constructor() {
-    this.documentTitle.setTitle(PAGE_TITLE);
+    effect(() => {
+      this.transloco.activeLang();
+      this.documentTitle.setTitle(this.transloco.translate('legal.termsTitle'));
+    });
   }
 }

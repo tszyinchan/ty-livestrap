@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { Toast, ToastKind } from './notification.model';
 
 /** How long a toast stays on screen. Errors stay longer so they can be read. */
@@ -18,7 +19,7 @@ function describeError(error: unknown): string {
       return error.message;
     }
   }
-  return 'Unknown error';
+  return '';
 }
 
 /**
@@ -27,6 +28,7 @@ function describeError(error: unknown): string {
  */
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
+  private readonly transloco = inject(TranslocoService);
   private nextId = 1;
   private readonly toastList = signal<readonly Toast[]>([]);
 
@@ -42,7 +44,8 @@ export class NotificationService {
 
   /** Shows "<context>: <reason>". `context` says what the user was doing. */
   handleError(context: string, error: unknown): void {
-    this.push(ToastKind.Error, `${context}: ${describeError(error)}`);
+    const reason = describeError(error) || this.transloco.translate('common.unknownError');
+    this.push(ToastKind.Error, `${context}: ${reason}`);
   }
 
   dismiss(id: number): void {

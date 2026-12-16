@@ -52,6 +52,7 @@ h1 {
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.08;
+  white-space: pre-line;
 }
 
 h2 {
@@ -861,6 +862,28 @@ input:focus-visible {
     flex: none;
     width: 100%;
     height: auto;
+  }
+}
+
+@media (max-width: 440px) {
+  .nav-inner {
+    gap: 8px;
+  }
+
+  .nav-right {
+    gap: 6px;
+  }
+
+  .nav-auth {
+    gap: 6px;
+  }
+
+  .nav .logo {
+    height: 26px;
+  }
+
+  .nav-auth .ls-btn {
+    padding: 6px 8px;
   }
 }
 

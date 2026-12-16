@@ -1,0 +1,170 @@
+{
+  "common": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "tryAsGuest": "Try as guest",
+    "openPanel": "Open Panel",
+    "checkingSession": "Checking session",
+    "continueGitHub": "Continue with GitHub",
+    "continueGoogle": "Continue with Google",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "howItWorks": "How it works",
+    "features": "Features",
+    "faq": "FAQ",
+    "home": "Home",
+    "on": "On",
+    "off": "Off",
+    "language": "Language",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "dismiss": "Dismiss",
+    "unknownError": "Unknown error",
+    "footer": "Footer",
+    "guest": "Guest",
+    "account": "Account",
+    "inviteCode": "Invite code",
+    "lowerThird": "Lower third",
+    "ticker": "Ticker",
+    "subtitles": "Subtitles",
+    "logo": "Logo",
+    "layers": "Layers",
+    "cue": "Cue",
+    "languageChangeFailed": "Could not change the language"
+  },
+  "landing": {
+    "meta": {
+      "title": "LiveStrap - Broadcast graphics for OBS, controlled from your browser",
+      "description": "Lower thirds, subtitles, tickers and logo bugs for OBS in one lightweight web panel. Free, no install, try as a guest."
+    },
+    "nav": {
+      "aria": "On this page"
+    },
+    "hero": {
+      "eyebrow": "Free web CG panel for OBS",
+      "title": "Broadcast graphics for OBS,\ncontrolled from your browser.",
+      "subline": "Lower thirds, subtitles, tickers and logo bugs in one lightweight panel. Build a package, add it to OBS as a Browser Source, and cue it live."
+    },
+    "legal": {
+      "continue": "By continuing, you agree to the {{terms}} and {{privacy}}."
+    },
+    "email": {
+      "sendCode": "Email me a code",
+      "address": "Email address",
+      "invalid": "Enter a real email address, for example name@example.com.",
+      "send": "Send code",
+      "sent": "We sent a {{digits}}-digit code to {{email}}.",
+      "code": "Code",
+      "verify": "Verify",
+      "another": "Use another email",
+      "freeNote": "Free. No install. No account needed to try."
+    },
+    "demo": {
+      "aria": "Interactive preview",
+      "previewAria": "Output preview",
+      "name": "Name",
+      "title": "Title",
+      "color": "Color",
+      "blue": "Blue",
+      "black": "Black",
+      "red": "Red",
+      "invite": "Invite"
+    },
+    "how": {
+      "step1Title": "Build a package",
+      "step1Body": "Build a package, one saved set of graphics: lower thirds, ticker, logo and subtitles, made in the Panel.",
+      "step2Title": "Add the Browser Source",
+      "step2Body": "Copy your package link into OBS as a Browser Source.",
+      "example": "Example",
+      "step3Title": "Cue it live",
+      "step3Body": "Trigger graphics from the Panel while you stream. No extra software to install."
+    },
+    "features": {
+      "title": "Everything in one panel",
+      "lowerTitle": "Lower thirds",
+      "lowerBody": "Names and titles, styled your way, cued in one click.",
+      "invited": "Invited accounts",
+      "tickerBody": "A scrolling strip for announcements and updates.",
+      "logoTitle": "Logo bug",
+      "logoBody": "Your logo in the corner, on a transparent background.",
+      "subtitlesBody": "Cue one line at a time from a list you write. News, Show and custom styles are in the Panel.",
+      "packagesTitle": "Packages and layers",
+      "packagesBody": "Group your graphics into a package and switch layers on or off.",
+      "liveTitle": "Live and Queue",
+      "liveBody": "Prepare title lines in a queue and switch each one on while you are on air. A Live bar can push a headline straight to air without Take.",
+      "queue": "Queue"
+    },
+    "account": {
+      "title": "Guest, account, and invited account",
+      "lede": "Start as a guest. Sign in when the packages should stay with you. An invite code lifts the guest limits.",
+      "guestSession": "You are in a guest session.",
+      "signedInFullEmail": "Signed in as {{email}} with full access.",
+      "signedInFull": "Signed in with full access.",
+      "signedInLimitedEmail": "Signed in as {{email}}. The same limits as a guest apply until an invite code is accepted.",
+      "signedInLimited": "Signed in. The same limits as a guest apply until an invite code is accepted.",
+      "guestLead": "No account. Kept in this browser.",
+      "guestPackage": "{{count}} package",
+      "guestLayers": "{{count}} layers in that package",
+      "guestLines": "{{count}} text lines on a layer",
+      "guestElements": "Logo, a clock (live time or a time you set), subtitles, and a title for a name and role",
+      "guestLogo": "A built-in logo image",
+      "guestNote": "A guest account unused for {{days}} days may be removed.",
+      "accountLead": "GitHub or Google.",
+      "inheritsGuest": "Everything in Guest",
+      "persist": "Packages stay between sessions",
+      "cleanup": "The {{days}}-day guest cleanup does not apply",
+      "limits": "The same limits until an invite code is accepted",
+      "invitedTitle": "Invited account",
+      "invitedLead": "The rest of the panel.",
+      "inheritsAccount": "Everything in Account",
+      "invitedElements": "Breaking news lines, a scrolling ticker, weather for a place you pick, and finance quotes and exchange rates",
+      "invitedUpload": "Upload a PNG or WebP logo",
+      "invitedLimits": "Guest limits do not apply",
+      "inviteAsk": "Invite codes are given out manually. Email {{email}} to ask for one.",
+      "linkNote": "Continuing with GitHub or Google from a guest keeps that guest's packages. Signing in to an account you already have leaves the guest packages behind.",
+      "linkTitle": "Link an account",
+      "linkBody": "Linking keeps this guest's packages on the same account. Tick the checkbox if you already have an account. That signs out of the guest session first.",
+      "apply": "Apply invite code"
+    },
+    "faq": {
+      "obsQ": "How does it connect to OBS?",
+      "obsA": "Paste your package link into OBS as a Browser Source. The link is this site plus /o/ and the package token, the page does not ask you to sign in, and it updates when you cue a graphic in the Panel.",
+      "logoQ": "Can I upload my own logo?",
+      "logoA": "A guest, and an account without an invite, uses a built-in image. An invited account can upload a PNG or WebP. Anyone with the file address can view that file.",
+      "overlayQ": "Who can open the overlay link?",
+      "overlayA": "Anyone who has the address. The overlay page does not ask for a sign-in. Keep the link private.",
+      "installQ": "Do I need to install anything?",
+      "installA": "No. The Panel runs in your browser, and OBS loads your package as a Browser Source.",
+      "accountQ": "Do I need an account?",
+      "accountA": "No. You can try it as a guest first.",
+      "freeQ": "Is it free?",
+      "freeA": "Yes. LiveStrap is a free project.",
+      "adsQ": "Does LiveStrap show ads or track visitors?",
+      "adsA": "No. It does not show ads, does not run analytics, and does not sell data."
+    },
+    "footer": {
+      "builtBy": "Built by TY Chan."
+    }
+  },
+  "auth": {
+    "switchTitle": "Switch to your account",
+    "switchMessage": "You will leave this guest session. Anything you made as a guest stays with the guest and will not move to your account.",
+    "existingAccount": "I already have a LiveStrap account (leave this guest session)",
+    "guestFailed": "Guest sign-in failed",
+    "signInFailed": "Sign-in failed",
+    "accessFailed": "Checking access failed",
+    "codeSent": "Code sent to {{email}}",
+    "codeSendFailed": "Sending the code failed",
+    "codeCheckFailed": "Code check failed",
+    "inviteAccepted": "Invite code accepted",
+    "inviteInvalid": "Not valid ({{count}} attempts left)",
+    "inviteLocked": "Too many attempts. Try again in {{count}} min",
+    "inviteFailed": "Invite code failed",
+    "signOutFailed": "Sign-out failed",
+    "unexpected": "Unexpected response from the invite code check"
+  },
+  "legal": {
+    "privacyTitle": "Privacy - LiveStrap",
+    "termsTitle": "Terms - LiveStrap"
+  }
+}
