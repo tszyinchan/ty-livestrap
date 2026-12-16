@@ -461,29 +461,6 @@
         </div>
       </div>
     </section>
-
-    <section class="section closing">
-      <div class="wrap">
-        <p class="lede">Try it in your browser. No account needed.</p>
-        <div class="actions">
-          @if (!auth.ready()) {
-            <p class="fine">Checking session</p>
-          } @else if (auth.isSignedIn()) {
-            <a class="ls-btn ls-btn-dark" routerLink="/panel">Open Panel</a>
-          } @else {
-            <button
-              class="ls-btn ls-btn-dark"
-              type="button"
-              [disabled]="auth.busy()"
-              [attr.aria-busy]="auth.busy()"
-              (click)="startAsGuest()"
-            >
-              Try as guest
-            </button>
-          }
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -500,7 +477,7 @@
       </nav>
     </div>
     <div class="wrap footer-meta">
-      <span>Built by TY Chan in Toronto.</span>
+      <span>Built by TY Chan.</span>
       <a href="https://tychan.net">tychan.net</a>
       <a href="mailto:hello@tychan.net">hello@tychan.net</a>
     </div>
