@@ -62,6 +62,12 @@
             >
               Try as guest
             </button>
+            <p class="fine">
+              By continuing, you agree to the
+              <a class="text-link" routerLink="/terms">Terms</a>
+              and
+              <a class="text-link" routerLink="/privacy">Privacy</a>.
+            </p>
             <div class="provider-row">
               <button
                 class="ls-btn"
@@ -84,6 +90,12 @@
                 Continue with Google
               </button>
             </div>
+            <p class="fine">
+              By continuing, you agree to the
+              <a class="text-link" routerLink="/terms">Terms</a>
+              and
+              <a class="text-link" routerLink="/privacy">Privacy</a>.
+            </p>
           }
         </div>
         @if (auth.ready() && !auth.isSignedIn()) {
