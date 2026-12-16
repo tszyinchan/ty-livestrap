@@ -27,6 +27,8 @@ interface DemoLayer {
   id: DemoLayerId;
   label: string;
   on: boolean;
+  /** Invite-only in the real panel. The preview still lets the visitor toggle it. */
+  invite?: boolean;
 }
 
 interface ColorSwatch {
@@ -59,7 +61,7 @@ export class LandingDemo {
 
   protected readonly layers = signal<readonly DemoLayer[]>([
     { id: DemoLayerId.Lower, label: 'Lower third', on: true },
-    { id: DemoLayerId.Ticker, label: 'Ticker', on: true },
+    { id: DemoLayerId.Ticker, label: 'Ticker', on: true, invite: true },
     { id: DemoLayerId.Logo, label: 'Logo', on: true },
     { id: DemoLayerId.Subtitles, label: 'Subtitles', on: true },
   ]);

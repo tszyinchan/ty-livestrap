@@ -3,19 +3,7 @@
     <span class="live-tag">LIVE</span>
 
     @if (layerOn()[DemoLayerId.Logo]) {
-      <svg class="bug" viewBox="0 0 200 120" aria-hidden="true">
-        <rect
-          x="12"
-          y="14"
-          width="176"
-          height="92"
-          rx="46"
-          fill="none"
-          stroke="#1f6fe0"
-          stroke-width="15"
-        />
-        <path d="M118 38 L118 82 L156 60 Z" fill="#1f6fe0" />
-      </svg>
+      <img class="bug" src="livestrap-icon.svg" alt="" />
     }
 
     @if (layerOn()[DemoLayerId.Lower]) {
@@ -72,7 +60,6 @@
           >
             <span class="chip" [attr.data-color]="swatch.id" aria-hidden="true"></span>
             <span class="swatch-name">{{ swatch.label }}</span>
-            <span class="picked">{{ color() === swatch.id ? 'Selected' : 'Off' }}</span>
           </button>
         }
       </div>
@@ -87,11 +74,15 @@
         <button
           type="button"
           class="layer-row"
+          [class.invite]="layer.invite"
           role="switch"
           [attr.aria-checked]="layer.on"
           (click)="toggle(layer.id)"
         >
           <span class="layer-label">{{ layer.label }}</span>
+          @if (layer.invite) {
+            <span class="invite-badge">Invite</span>
+          }
           <span class="state">{{ layer.on ? 'On' : 'Off' }}</span>
           <span class="knob" aria-hidden="true"></span>
         </button>

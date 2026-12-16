@@ -204,6 +204,10 @@ h3 {
   padding-top: 48px;
 }
 
+.demo-block .wrap {
+  width: min(1280px, calc(100% - 48px));
+}
+
 .section {
   padding-top: 112px;
 }
@@ -309,6 +313,15 @@ h3 {
   border: 1px solid #e5e7eb;
   border-radius: 16px;
   background: #fff;
+}
+
+.card-kicker {
+  margin-bottom: 4px;
+  color: #1f6fe0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
 }
 
 .visual {
@@ -518,6 +531,10 @@ h3 {
   color: #17181c;
 }
 
+.card > p.card-kicker {
+  color: #1f6fe0;
+}
+
 .card .note {
   color: #5f6368;
 }
@@ -590,7 +607,17 @@ input {
 
 .faq {
   display: grid;
-  gap: 28px;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+  align-items: start;
+}
+
+.closing {
+  text-align: center;
+}
+
+.closing .lede {
+  margin: 0 auto;
 }
 
 .footer {
@@ -613,9 +640,14 @@ input {
 }
 
 .footer-links a,
-.footer-meta a {
+.footer-meta a,
+.footer-meta span {
   color: #17181c;
   font-size: 14px;
+}
+
+.footer-links a,
+.footer-meta a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -755,7 +787,8 @@ input:focus-visible {
 @media (max-width: 800px) {
   .steps,
   .feature-grid,
-  .plans {
+  .plans,
+  .faq {
     grid-template-columns: 1fr;
   }
 
