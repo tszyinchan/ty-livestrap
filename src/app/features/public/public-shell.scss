@@ -1,6 +1,6 @@
 @use 'product-button' as product;
 
-// Light page shared by the landing page, Privacy, and Terms.
+// Light page shared by the landing page, Privacy, Terms, and Releases.
 // Paints over the AeroShell padding. Buttons here are plain product controls.
 
 @include product.ls-btn;
@@ -139,6 +139,7 @@ router-outlet {
 }
 
 .footer-version,
+.footer-version a,
 .footer-built span,
 .footer-links a,
 .footer-built a {
@@ -146,18 +147,21 @@ router-outlet {
   font-size: 14px;
 }
 
+.footer-version a,
 .footer-links a,
 .footer-built a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+.footer-version a,
 .footer-links a:hover,
 .footer-built a:hover {
   color: #17181c;
 }
 
 .nav-anchors a:focus-visible,
+.footer-version a:focus-visible,
 .footer-links a:focus-visible,
 .footer-built a:focus-visible,
 .brand:focus-visible,

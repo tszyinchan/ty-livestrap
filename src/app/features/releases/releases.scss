@@ -1,0 +1,81 @@
+// Release notes for /releases.
+// The public shell paints the page and owns the header and footer.
+
+:host {
+  display: block;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.narrow {
+  width: min(720px, calc(100% - 48px));
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.doc {
+  padding: 48px 0 8px;
+}
+
+.lede {
+  margin-top: 12px;
+}
+
+.notice {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  color: #5f6368;
+  font-size: 14px;
+}
+
+.release {
+  margin-top: 40px;
+}
+
+.date {
+  margin-top: 8px;
+  color: #5f6368;
+  font-size: 14px;
+}
+
+ul {
+  margin-top: 12px;
+  padding-left: 1.2em;
+}
+
+li + li {
+  margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+  h1 {
+    font-size: 32px;
+  }
+
+  .doc {
+    padding-top: 32px;
+  }
+}

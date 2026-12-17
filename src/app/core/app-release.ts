@@ -30,3 +30,8 @@ export interface AppReleaseNote {
   readonly versionDate: string;
   readonly changes: readonly string[];
 }
+
+/** Display form of a release triple. The numbers stay in `APP_RELEASE`. */
+export function releaseVersion(release: Pick<AppReleaseNote, 'major' | 'minor' | 'patch'>): string {
+  return `${release.major}.${release.minor}.${release.patch}`;
+}

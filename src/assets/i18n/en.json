@@ -9,6 +9,7 @@
     "continueGoogle": "Continue with Google",
     "terms": "Terms",
     "privacy": "Privacy",
+    "releases": "Releases",
     "howItWorks": "How it works",
     "features": "Features",
     "faq": "FAQ",
@@ -171,6 +172,13 @@
     "privacyTitle": "Privacy - LiveStrap",
     "termsTitle": "Terms - LiveStrap",
     "updated": "Last updated {{date}}"
+  },
+  "releases": {
+    "metaTitle": "Releases - LiveStrap",
+    "title": "Releases",
+    "lede": "What changed in each version. Newest first.",
+    "english": "The notes below are in English.",
+    "version": "Version {{version}}"
   },
   "panel": {
     "list": {

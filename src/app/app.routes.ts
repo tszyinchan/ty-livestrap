@@ -15,7 +15,7 @@ const lazyAuthGuard: CanActivateFn = async () => {
 /**
  * Route map (see docs/PROJECT-PLAN.md section 7).
  * Every route is lazy. Screens with the Aero look are children of AeroShell.
- * Landing, Privacy, and Terms share PublicShell so the header and footer stay.
+ * Landing, Privacy, Terms, and Releases share PublicShell so the header and footer stay.
  * The overlay route (`o/:token`) is outside the shell: no shell, no auth
  * guard, and it must never load Aero UI styles.
  */
@@ -40,6 +40,10 @@ export const routes: Routes = [
           {
             path: 'terms',
             loadComponent: () => import('./features/legal/terms').then((m) => m.Terms),
+          },
+          {
+            path: 'releases',
+            loadComponent: () => import('./features/releases/releases').then((m) => m.Releases),
           },
         ],
       },

@@ -1,0 +1,20 @@
+<main class="doc" *transloco="let t">
+  <div class="narrow">
+    <h1>{{ t('releases.title') }}</h1>
+    <p class="lede">{{ t('releases.lede') }}</p>
+    @if (showEnglishNotice()) {
+      <p class="notice">{{ t('releases.english') }}</p>
+    }
+    @for (note of notes; track note.version) {
+      <section class="release">
+        <h2>{{ t('releases.version', { version: note.version }) }}</h2>
+        <p class="date">{{ note.versionDate }}</p>
+        <ul>
+          @for (change of note.changes; track $index) {
+            <li>{{ change }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</main>

@@ -9,6 +9,7 @@
     "continueGoogle": "用 Google 繼續",
     "terms": "條款",
     "privacy": "私隱",
+    "releases": "更新紀錄",
     "howItWorks": "點樣用",
     "features": "功能",
     "faq": "常見問題",
@@ -171,6 +172,13 @@
     "privacyTitle": "私隱 - LiveStrap",
     "termsTitle": "條款 - LiveStrap",
     "updated": "最後更新：{{date}}"
+  },
+  "releases": {
+    "metaTitle": "更新紀錄 - LiveStrap",
+    "title": "更新紀錄",
+    "lede": "每個版本改咗咩。最新嘅喺最上面。",
+    "english": "下面嘅說明用英文寫。",
+    "version": "版本 {{version}}"
   },
   "panel": {
     "list": {

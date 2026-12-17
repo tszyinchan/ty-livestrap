@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { APP_RELEASE } from '../../core/app-release';
+import { APP_RELEASE, releaseVersion } from '../../core/app-release';
 import { AuthService } from '../../core/auth/auth.service';
 import {
   LanguageSwitcher,
@@ -9,7 +9,7 @@ import {
 } from '../../ui/language-switcher/language-switcher';
 
 /**
- * Header and footer for the landing page, Privacy, and Terms.
+ * Header and footer for the landing page, Privacy, Terms, and Releases.
  * This shell stays mounted while those pages change.
  */
 @Component({
@@ -22,7 +22,7 @@ import {
 export class PublicShell {
   protected readonly auth = inject(AuthService);
   protected readonly release = APP_RELEASE;
-  protected readonly versionLabel = `${APP_RELEASE.major}.${APP_RELEASE.minor}.${APP_RELEASE.patch}`;
+  protected readonly versionLabel = releaseVersion(APP_RELEASE);
   private readonly router = inject(Router);
 
   protected readonly switcherLook = LanguageSwitcherLook;
