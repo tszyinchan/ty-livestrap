@@ -746,6 +746,11 @@ input {
   cursor: pointer;
 }
 
+// Terms and Privacy sit inside the 13px fine print. Match that sentence.
+.fine .text-link {
+  font-size: inherit;
+}
+
 .text-link:hover,
 .footer-links a:hover,
 .footer-meta a:hover {

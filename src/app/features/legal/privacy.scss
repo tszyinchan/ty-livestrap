@@ -166,6 +166,11 @@ p + p {
   text-underline-offset: 3px;
 }
 
+// Inline links sit in the 16px body. Header and footer keep the 14px above.
+.doc .text-link {
+  font-size: inherit;
+}
+
 .brand:focus-visible,
 .text-link:focus-visible {
   outline: 2px solid #1f6fe0;
