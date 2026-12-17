@@ -146,7 +146,7 @@
     },
     "footer": {
       "builtBy": "LiveStrap is built by TY Chan.",
-      "version": "Version {{version}} · {{date}}",
+      "version": "Version {{version}} (Release date: {{date}})",
       "about": "About me",
       "contact": "Contact me via Email"
     }

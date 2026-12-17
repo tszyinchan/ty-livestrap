@@ -146,7 +146,7 @@
     },
     "footer": {
       "builtBy": "LiveStrap 由 TY Chan 製作。",
-      "version": "版本 {{version}} · {{date}}",
+      "version": "版本 {{version}}（發布日期：{{date}}）",
       "about": "關於我",
       "contact": "用電郵聯絡我"
     }
