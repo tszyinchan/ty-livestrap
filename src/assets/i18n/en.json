@@ -9,7 +9,7 @@
     "continueGoogle": "Continue with Google",
     "terms": "Terms",
     "privacy": "Privacy",
-    "releases": "Releases",
+    "releases": "Dev log",
     "howItWorks": "How it works",
     "features": "Features",
     "faq": "FAQ",
@@ -174,8 +174,8 @@
     "updated": "Last updated {{date}}"
   },
   "releases": {
-    "metaTitle": "Releases - LiveStrap",
-    "title": "Releases",
+    "metaTitle": "Dev log - LiveStrap",
+    "title": "Dev log",
     "english": "The notes below are in English.",
     "version": "Version {{version}}"
   },
