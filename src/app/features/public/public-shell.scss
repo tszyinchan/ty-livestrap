@@ -1,6 +1,6 @@
 @use 'product-button' as product;
 
-// Light page shared by the landing page, Privacy, Terms, and Releases.
+// Light page shared by the landing page, Privacy, Terms, and Development log.
 // Paints over the AeroShell padding. Buttons here are plain product controls.
 
 @include product.ls-btn;

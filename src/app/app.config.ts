@@ -11,7 +11,7 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding(),
       // Anchors (header and footer) scroll to the section. Other forward
-      // navigations, including Privacy, Terms, and Releases, open at the top.
+      // navigations, including Privacy, Terms, and Development log, open at the top.
       // Back and forward restore the position you left.
       // html { scroll-behavior: smooth } in the Aero shell animates both.
       withInMemoryScrolling({

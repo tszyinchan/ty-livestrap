@@ -73,7 +73,7 @@ function applyRouteText(
     title.setTitle(transloco.translate('legal.termsTitle'));
     return;
   }
-  if (path === '/releases') {
-    title.setTitle(transloco.translate('releases.metaTitle'));
+  if (path === '/development-log') {
+    title.setTitle(transloco.translate('developmentLog.metaTitle'));
   }
 }

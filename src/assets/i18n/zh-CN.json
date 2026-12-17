@@ -9,7 +9,7 @@
     "continueGoogle": "使用 Google 继续",
     "terms": "条款",
     "privacy": "隐私",
-    "releases": "开发日志",
+    "developmentLog": "开发日志",
     "howItWorks": "使用方式",
     "features": "功能",
     "faq": "常见问题",
@@ -173,7 +173,7 @@
     "termsTitle": "条款 - LiveStrap",
     "updated": "最后更新：{{date}}"
   },
-  "releases": {
+  "developmentLog": {
     "metaTitle": "开发日志 - LiveStrap",
     "title": "开发日志",
     "english": "以下说明以英文撰写。",

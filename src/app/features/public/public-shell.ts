@@ -9,7 +9,7 @@ import {
 } from '../../ui/language-switcher/language-switcher';
 
 /**
- * Header and footer for the landing page, Privacy, Terms, and Releases.
+ * Header and footer for the landing page, Privacy, Terms, and Development log.
  * This shell stays mounted while those pages change.
  */
 @Component({

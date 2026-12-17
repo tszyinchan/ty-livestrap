@@ -5,15 +5,15 @@ import { APP_RELEASES, releaseVersion } from '../../core/app-release';
 import { LanguageService } from '../../core/i18n/language.service';
 import { AppLang } from '../../core/i18n/language.util';
 
-/** Public release notes. The public shell owns the header and footer. */
+/** Public development log. The public shell owns the header and footer. */
 @Component({
-  selector: 'app-releases',
+  selector: 'app-development-log',
   imports: [TranslocoDirective],
-  templateUrl: './releases.html',
-  styleUrl: './releases.scss',
+  templateUrl: './development-log.html',
+  styleUrl: './development-log.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Releases {
+export class DevelopmentLog {
   private readonly documentTitle = inject(Title);
   private readonly transloco = inject(TranslocoService);
   private readonly language = inject(LanguageService);
@@ -29,7 +29,7 @@ export class Releases {
   constructor() {
     effect(() => {
       this.language.current();
-      this.documentTitle.setTitle(this.transloco.translate('releases.metaTitle'));
+      this.documentTitle.setTitle(this.transloco.translate('developmentLog.metaTitle'));
     });
   }
 }
