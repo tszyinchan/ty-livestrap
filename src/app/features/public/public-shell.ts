@@ -22,6 +22,7 @@ import {
 export class PublicShell {
   protected readonly auth = inject(AuthService);
   protected readonly release = APP_RELEASE;
+  protected readonly versionLabel = `${APP_RELEASE.major}.${APP_RELEASE.minor}.${APP_RELEASE.patch}`;
   private readonly router = inject(Router);
 
   protected readonly switcherLook = LanguageSwitcherLook;

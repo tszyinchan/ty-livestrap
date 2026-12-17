@@ -4,7 +4,6 @@ import type { LegalDocument } from '../legal-document.model';
 /** Traditional Chinese. zh-TW and zh-HK both use this text. English controls. */
 export const termsZhHant: LegalDocument = {
   title: '條款',
-  updated: '最後更新：2026年12月16日',
   notice: '本譯本僅供參考。如譯本與英文版本有任何不一致，以英文版本為準。',
   sections: [
     section('intro', null, [

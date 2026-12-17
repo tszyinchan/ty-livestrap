@@ -4,7 +4,6 @@ import type { LegalDocument } from '../legal-document.model';
 /** English source. Do not reword. The notice under the date is the only added sentence. */
 export const termsEn: LegalDocument = {
   title: 'Terms',
-  updated: 'Last updated 16 December 2026',
   notice: 'Translations are provided for convenience. If there is any inconsistency, the English version prevails.',
   sections: [
     section('intro', null, [

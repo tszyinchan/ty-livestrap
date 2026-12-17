@@ -4,7 +4,6 @@ import type { LegalDocument } from '../legal-document.model';
 /** Simplified Chinese, mainland vocabulary. English controls. */
 export const termsZhHans: LegalDocument = {
   title: '条款',
-  updated: '最后更新：2026年12月16日',
   notice: '本译本仅供参考。如译本与英文版本有任何不一致，以英文版本为准。',
   sections: [
     section('intro', null, [

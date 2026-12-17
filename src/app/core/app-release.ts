@@ -1,10 +1,32 @@
 /**
- * Version shown in the public footer.
- * `version` must match `package.json`. Bump both together.
- * `versionDate` is the date of that version, `YYYY-MM-DD`.
- * These stay in the bundle. They are not loaded from Supabase.
+ * Product version. Edit `major`, `minor`, `patch`, and `versionDate` here only.
+ * `package.json` and the root of `package-lock.json` must equal
+ * `${major}.${minor}.${patch}`. `npm run check:release` checks that,
+ * and that `APP_RELEASES[0]` is this same version.
+ * `versionDate` is `YYYY-MM-DD`. Nothing here is loaded from Supabase.
  */
 export const APP_RELEASE = {
-  version: '0.1.0',
+  major: 0,
+  minor: 1,
+  patch: 0,
   versionDate: '2026-12-10',
 } as const;
+
+/** Published notes, newest first. The first entry matches `APP_RELEASE`. */
+export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 1,
+    patch: 0,
+    versionDate: '2026-12-10',
+    changes: ['Initial version.'],
+  },
+];
+
+export interface AppReleaseNote {
+  readonly major: number;
+  readonly minor: number;
+  readonly patch: number;
+  readonly versionDate: string;
+  readonly changes: readonly string[];
+}

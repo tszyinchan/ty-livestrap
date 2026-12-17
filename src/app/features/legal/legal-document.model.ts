@@ -45,7 +45,6 @@ export interface LegalSection {
 
 export interface LegalDocument {
   readonly title: string;
-  readonly updated: string;
   /** Prevailing-language notice, shown under the date. */
   readonly notice: string;
   readonly sections: readonly LegalSection[];

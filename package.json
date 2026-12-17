@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "lint": "ng lint",
+    "lint": "ng lint && node scripts/check-release.mjs",
+    "check:release": "node scripts/check-release.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:legal": "node scripts/check-legal.mjs"
   },

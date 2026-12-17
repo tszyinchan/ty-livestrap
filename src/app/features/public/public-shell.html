@@ -44,7 +44,7 @@
         <img class="logo logo-footer" src="livestrap-logo.svg" alt="LiveStrap" />
       </a>
       <p class="footer-version">
-        {{ t('landing.footer.version', { version: release.version, date: release.versionDate }) }}
+        {{ t('landing.footer.version', { version: versionLabel, date: release.versionDate }) }}
       </p>
       <nav class="footer-links" [attr.aria-label]="t('common.footer')">
         <a routerLink="/" fragment="how">{{ t('common.howItWorks') }}</a>

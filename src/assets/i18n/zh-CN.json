@@ -169,7 +169,8 @@
   },
   "legal": {
     "privacyTitle": "隐私 - LiveStrap",
-    "termsTitle": "条款 - LiveStrap"
+    "termsTitle": "条款 - LiveStrap",
+    "updated": "最后更新：{{date}}"
   },
   "panel": {
     "list": {

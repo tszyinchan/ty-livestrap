@@ -16,12 +16,6 @@ const notices = {
   'zh-Hans': '本译本仅供参考。如译本与英文版本有任何不一致，以英文版本为准。',
 };
 
-const updated = {
-  en: 'Last updated 16 December 2026',
-  'zh-Hant': '最後更新：2026年12月16日',
-  'zh-Hans': '最后更新：2026年12月16日',
-};
-
 const pages = ['terms', 'privacy'];
 const langs = ['en', 'zh-Hant', 'zh-Hans'];
 const problems = [];
@@ -29,6 +23,12 @@ const problems = [];
 const scratch = mkdtempSync(join(tmpdir(), 'livestrap-legal-'));
 
 try {
+  const catalog = readFileSync(join(legalDir, 'legal-catalog.ts'), 'utf8');
+  const legalUpdated = catalog.match(/export const LEGAL_UPDATED = '(\d{4}-\d{2}-\d{2})'/);
+  if (!legalUpdated) {
+    problems.push('LEGAL_UPDATED must be a YYYY-MM-DD string in legal-catalog.ts');
+  }
+
   const loaded = {};
   for (const page of pages) {
     loaded[page] = {};
@@ -69,7 +69,6 @@ function checkShape(page, lang, doc) {
     return;
   }
   if (doc.notice !== notices[lang]) problems.push(`${page} ${lang}: notice text differs`);
-  if (doc.updated !== updated[lang]) problems.push(`${page} ${lang}: updated line differs`);
   walkStrings(doc, (value) => {
     if (value.includes('[CONFIRM]')) problems.push(`${page} ${lang}: contains [CONFIRM]`);
   });
