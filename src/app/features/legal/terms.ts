@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
-import { Title } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
-import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { LegalPageId } from './legal-catalog';
+import { LegalPage } from './legal-page';
 
 /**
  * Public terms page. The Google OAuth branding screen links here.
@@ -9,19 +8,11 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
  */
 @Component({
   selector: 'app-terms',
-  imports: [RouterLink, TranslocoDirective],
+  imports: [LegalPage],
   templateUrl: './terms.html',
-  styleUrl: './privacy.scss',
+  styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Terms {
-  private readonly documentTitle = inject(Title);
-  private readonly transloco = inject(TranslocoService);
-
-  constructor() {
-    effect(() => {
-      this.transloco.activeLang();
-      this.documentTitle.setTitle(this.transloco.translate('legal.termsTitle'));
-    });
-  }
+  protected readonly page = LegalPageId.Terms;
 }

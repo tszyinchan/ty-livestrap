@@ -38,6 +38,7 @@
 .narrow {
   width: min(720px, calc(100% - 48px));
   margin: 0 auto;
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -83,10 +84,20 @@ p + p {
 
 .nav-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   min-height: 72px;
+}
+
+.nav-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 20px;
+  margin-left: auto;
 }
 
 .nav-links {
@@ -126,6 +137,7 @@ p + p {
 
 .host {
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .footer {
