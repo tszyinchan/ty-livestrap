@@ -126,13 +126,12 @@ router-outlet {
 }
 
 .footer-version,
-.footer-built,
-.footer-contact {
+.footer-built {
   margin: 0;
 }
 
 .footer-links,
-.footer-contact {
+.footer-built {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -140,27 +139,27 @@ router-outlet {
 }
 
 .footer-version,
-.footer-built,
+.footer-built span,
 .footer-links a,
-.footer-contact a {
+.footer-built a {
   color: #17181c;
   font-size: 14px;
 }
 
 .footer-links a,
-.footer-contact a {
+.footer-built a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .footer-links a:hover,
-.footer-contact a:hover {
+.footer-built a:hover {
   color: #17181c;
 }
 
 .nav-anchors a:focus-visible,
 .footer-links a:focus-visible,
-.footer-contact a:focus-visible,
+.footer-built a:focus-visible,
 .brand:focus-visible,
 .ls-btn:focus-visible {
   outline: 2px solid #1f6fe0;
