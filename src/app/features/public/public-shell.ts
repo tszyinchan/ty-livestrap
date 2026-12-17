@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { APP_RELEASE } from '../../core/app-release';
 import { AuthService } from '../../core/auth/auth.service';
 import {
   LanguageSwitcher,
@@ -20,6 +21,7 @@ import {
 })
 export class PublicShell {
   protected readonly auth = inject(AuthService);
+  protected readonly release = APP_RELEASE;
   private readonly router = inject(Router);
 
   protected readonly switcherLook = LanguageSwitcherLook;

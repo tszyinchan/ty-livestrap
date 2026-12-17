@@ -118,40 +118,49 @@ router-outlet {
   border-top: 1px solid #e5e7eb;
 }
 
-.footer-inner,
+.footer-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.footer-version,
+.footer-built,
+.footer-contact {
+  margin: 0;
+}
+
 .footer-links,
-.footer-meta {
+.footer-contact {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
+  gap: 8px 16px;
 }
 
-.footer-meta {
-  margin-top: 12px;
-}
-
+.footer-version,
+.footer-built,
 .footer-links a,
-.footer-meta a,
-.footer-meta span {
+.footer-contact a {
   color: #17181c;
   font-size: 14px;
 }
 
 .footer-links a,
-.footer-meta a {
+.footer-contact a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .footer-links a:hover,
-.footer-meta a:hover {
+.footer-contact a:hover {
   color: #17181c;
 }
 
 .nav-anchors a:focus-visible,
 .footer-links a:focus-visible,
-.footer-meta a:focus-visible,
+.footer-contact a:focus-visible,
 .brand:focus-visible,
 .ls-btn:focus-visible {
   outline: 2px solid #1f6fe0;

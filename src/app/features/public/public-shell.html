@@ -39,10 +39,13 @@
   <router-outlet />
 
   <footer class="footer">
-    <div class="wrap footer-inner">
+    <div class="wrap footer-stack">
       <a class="brand" routerLink="/" fragment="top">
         <img class="logo logo-footer" src="livestrap-logo.svg" alt="LiveStrap" />
       </a>
+      <p class="footer-version">
+        {{ t('landing.footer.version', { version: release.version, date: release.versionDate }) }}
+      </p>
       <nav class="footer-links" [attr.aria-label]="t('common.footer')">
         <a routerLink="/" fragment="how">{{ t('common.howItWorks') }}</a>
         <a routerLink="/" fragment="features">{{ t('common.features') }}</a>
@@ -50,11 +53,11 @@
         <a routerLink="/privacy">{{ t('common.privacy') }}</a>
         <a routerLink="/terms">{{ t('common.terms') }}</a>
       </nav>
-    </div>
-    <div class="wrap footer-meta">
-      <span>{{ t('landing.footer.builtBy') }}</span>
-      <a href="https://tychan.net">tychan.net</a>
-      <a href="mailto:hello@tychan.net">hello@tychan.net</a>
+      <p class="footer-built">{{ t('landing.footer.builtBy') }}</p>
+      <p class="footer-contact">
+        <a href="https://tychan.net">{{ t('landing.footer.about') }}</a>
+        <a href="mailto:hello@tychan.net">{{ t('landing.footer.contact') }}</a>
+      </p>
     </div>
   </footer>
 </div>
