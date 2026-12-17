@@ -8,12 +8,19 @@
 export const APP_RELEASE = {
   major: 0,
   minor: 1,
-  patch: 0,
-  versionDate: '2026-12-10',
+  patch: 1,
+  versionDate: '2026-12-17',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 1,
+    patch: 1,
+    versionDate: '2026-12-17',
+    changes: ['Remove the subtitle from the releases page.'],
+  },
   {
     major: 0,
     minor: 1,

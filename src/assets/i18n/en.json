@@ -176,7 +176,6 @@
   "releases": {
     "metaTitle": "Releases - LiveStrap",
     "title": "Releases",
-    "lede": "What changed in each version. Newest first.",
     "english": "The notes below are in English.",
     "version": "Version {{version}}"
   },

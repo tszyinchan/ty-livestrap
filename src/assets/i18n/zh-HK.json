@@ -176,7 +176,6 @@
   "releases": {
     "metaTitle": "更新紀錄 - LiveStrap",
     "title": "更新紀錄",
-    "lede": "每個版本改咗咩。最新嘅喺最上面。",
     "english": "下面嘅說明用英文寫。",
     "version": "版本 {{version}}"
   },
