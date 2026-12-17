@@ -15,6 +15,7 @@ const lazyAuthGuard: CanActivateFn = async () => {
 /**
  * Route map (see docs/PROJECT-PLAN.md section 7).
  * Every route is lazy. Screens with the Aero look are children of AeroShell.
+ * Landing, Privacy, and Terms share PublicShell so the header and footer stay.
  * The overlay route (`o/:token`) is outside the shell: no shell, no auth
  * guard, and it must never load Aero UI styles.
  */
@@ -25,30 +26,33 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        pathMatch: 'full',
-        loadComponent: () => import('./features/landing/landing').then((m) => m.Landing),
-      },
-      {
-        path: 'privacy',
-        loadComponent: () => import('./features/legal/privacy').then((m) => m.Privacy),
-      },
-      {
-        path: 'terms',
-        loadComponent: () => import('./features/legal/terms').then((m) => m.Terms),
+        loadComponent: () => import('./features/public/public-shell').then((m) => m.PublicShell),
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () => import('./features/landing/landing').then((m) => m.Landing),
+          },
+          {
+            path: 'privacy',
+            loadComponent: () => import('./features/legal/privacy').then((m) => m.Privacy),
+          },
+          {
+            path: 'terms',
+            loadComponent: () => import('./features/legal/terms').then((m) => m.Terms),
+          },
+        ],
       },
       {
         path: 'panel',
         // Guests and registered users. Visitors without a session go to the landing page.
         canActivate: [lazyAuthGuard],
-        loadChildren: () =>
-          import('./features/panel/panel.routes').then((m) => m.PANEL_ROUTES),
+        loadChildren: () => import('./features/panel/panel.routes').then((m) => m.PANEL_ROUTES),
       },
       {
         // Local only. Hosted builds omit environment.devTools and send this path home.
         path: 'dev/kitchen-sink',
-        canActivate: [
-          () => (environment.devTools ? true : inject(Router).createUrlTree(['/'])),
-        ],
+        canActivate: [() => (environment.devTools ? true : inject(Router).createUrlTree(['/']))],
         loadComponent: () => import('./features/dev/kitchen-sink').then((m) => m.KitchenSink),
       },
     ],

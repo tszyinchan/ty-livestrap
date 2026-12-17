@@ -1,38 +1,12 @@
-// Shared by /privacy and /terms. Same light page as the landing.
-// It paints over the AeroShell padding.
+// Document body for /privacy and /terms.
+// The public shell paints the page and owns the header and footer.
 
 :host {
   display: block;
-  box-sizing: border-box;
-  width: calc(100% + 48px);
-  margin: -24px;
-  min-height: 100vh;
-  background: #fafafa;
-  color: #17181c;
-  color-scheme: light;
-  font-family:
-    'Segoe UI',
-    'Segoe UI Variable',
-    system-ui,
-    -apple-system,
-    'Helvetica Neue',
-    Arial,
-    sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
 }
 
 * {
   box-sizing: border-box;
-}
-
-.page {
-  min-height: 100vh;
-}
-
-.wrap {
-  width: min(1120px, calc(100% - 48px));
-  margin: 0 auto;
 }
 
 .narrow {
@@ -77,53 +51,6 @@ p + p {
   margin-top: 12px;
 }
 
-.nav {
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.nav-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 72px;
-}
-
-.nav-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px 20px;
-  margin-left: auto;
-}
-
-.nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  color: #17181c;
-  text-decoration: none;
-}
-
-.logo {
-  display: block;
-  height: 40px;
-  width: auto;
-}
-
-.logo-footer {
-  height: 28px;
-}
-
 .doc {
   padding: 48px 0 8px;
 }
@@ -140,25 +67,6 @@ p + p {
   overflow-wrap: anywhere;
 }
 
-.footer {
-  margin-top: 64px;
-  padding: 28px 0 40px;
-  border-top: 1px solid #e5e7eb;
-}
-
-.footer-inner,
-.footer-links,
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-}
-
-.footer-meta {
-  margin-top: 12px;
-}
-
 .text-link {
   color: #17181c;
   font-size: 14px;
@@ -166,12 +74,11 @@ p + p {
   text-underline-offset: 3px;
 }
 
-// Inline links sit in the 16px body. Header and footer keep the 14px above.
+// Inline links sit in the 16px body. The shared footer keeps its own size.
 .doc .text-link {
   font-size: inherit;
 }
 
-.brand:focus-visible,
 .text-link:focus-visible {
   outline: 2px solid #1f6fe0;
   outline-offset: 2px;
@@ -184,9 +91,5 @@ p + p {
 
   .doc {
     padding-top: 32px;
-  }
-
-  .logo {
-    height: 32px;
   }
 }

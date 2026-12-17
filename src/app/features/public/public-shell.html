@@ -1,0 +1,60 @@
+<div class="public" id="top" *transloco="let t">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" routerLink="/" fragment="top">
+        <img class="logo" src="livestrap-logo.svg" alt="LiveStrap" />
+      </a>
+      <div class="nav-right">
+        <nav class="nav-anchors" [attr.aria-label]="t('landing.nav.aria')">
+          <a routerLink="/" fragment="how">{{ t('common.howItWorks') }}</a>
+          <a routerLink="/" fragment="features">{{ t('common.features') }}</a>
+          <a routerLink="/" fragment="faq">{{ t('common.faq') }}</a>
+        </nav>
+        <div class="nav-auth">
+          @if (!auth.ready()) {
+            <span class="pending">{{ t('common.checkingSession') }}</span>
+          } @else if (auth.isSignedIn()) {
+            <a class="ls-btn ls-btn-dark" routerLink="/panel">{{ t('common.openPanel') }}</a>
+            <button class="ls-btn" type="button" [disabled]="auth.busy()" (click)="signOut()">
+              {{ t('common.signOut') }}
+            </button>
+          } @else {
+            <a class="ls-btn" routerLink="/" fragment="sign-in">{{ t('common.signIn') }}</a>
+            <button
+              class="ls-btn ls-btn-dark"
+              type="button"
+              [disabled]="auth.busy()"
+              [attr.aria-busy]="auth.busy()"
+              (click)="startAsGuest()"
+            >
+              {{ t('common.tryAsGuest') }}
+            </button>
+          }
+        </div>
+        <app-language-switcher [look]="switcherLook.Plain" />
+      </div>
+    </div>
+  </header>
+
+  <router-outlet />
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" routerLink="/" fragment="top">
+        <img class="logo logo-footer" src="livestrap-logo.svg" alt="LiveStrap" />
+      </a>
+      <nav class="footer-links" [attr.aria-label]="t('common.footer')">
+        <a routerLink="/" fragment="how">{{ t('common.howItWorks') }}</a>
+        <a routerLink="/" fragment="features">{{ t('common.features') }}</a>
+        <a routerLink="/" fragment="faq">{{ t('common.faq') }}</a>
+        <a routerLink="/privacy">{{ t('common.privacy') }}</a>
+        <a routerLink="/terms">{{ t('common.terms') }}</a>
+      </nav>
+    </div>
+    <div class="wrap footer-meta">
+      <span>{{ t('landing.footer.builtBy') }}</span>
+      <a href="https://tychan.net">tychan.net</a>
+      <a href="mailto:hello@tychan.net">hello@tychan.net</a>
+    </div>
+  </footer>
+</div>

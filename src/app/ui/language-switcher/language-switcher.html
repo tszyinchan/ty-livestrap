@@ -1,14 +1,30 @@
-<div class="switcher" tabindex="-1" (focusout)="onFocusOut($event)" (keydown.escape)="close()">
+<div
+  class="switcher"
+  [class.switcher-plain]="look() === looks.Plain"
+  tabindex="-1"
+  (focusout)="onFocusOut($event)"
+  (keydown.escape)="close()"
+>
   <button
-    class="lang-button"
     type="button"
+    [class.lang-button]="look() === looks.Button"
+    [class.lang-plain]="look() === looks.Plain"
     [attr.aria-expanded]="open()"
     aria-haspopup="listbox"
-    [attr.aria-label]="'common.language' | transloco"
+    [attr.aria-label]="
+      look() === looks.Plain
+        ? ('common.language' | transloco) + ', ' + current().label
+        : ('common.language' | transloco)
+    "
     (click)="toggle()"
   >
-    <span class="lang-full">{{ current().label }}</span>
-    <span class="lang-short">{{ current().short }}</span>
+    @if (look() === looks.Plain) {
+      <app-icon name="globe" />
+      <span class="lang-caret" aria-hidden="true"></span>
+    } @else {
+      <span class="lang-full">{{ current().label }}</span>
+      <span class="lang-short">{{ current().short }}</span>
+    }
   </button>
   @if (open()) {
     <ul class="lang-menu" role="listbox" (mousedown)="holdFocus($event)">

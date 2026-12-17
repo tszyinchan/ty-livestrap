@@ -8,7 +8,6 @@ import { AuthProvider, RedeemStatus } from '../../core/auth/auth.model';
 import { AuthService } from '../../core/auth/auth.service';
 import { I18nSlot, I18nText } from '../../core/i18n/i18n-text';
 import { Icon } from '../../ui/icon/icon';
-import { LanguageSwitcher } from '../../ui/language-switcher/language-switcher';
 import { LandingDemo } from './landing-demo';
 import { ProviderMark } from './provider-mark';
 import { SignInOptions } from './sign-in-options';
@@ -28,7 +27,6 @@ import { SignInOptions } from './sign-in-options';
     Icon,
     I18nText,
     I18nSlot,
-    LanguageSwitcher,
     LandingDemo,
     ProviderMark,
     SignInOptions,

@@ -27,7 +27,8 @@ export type IconName =
   | 'copy'
   | 'clipboard'
   | 'chevron-up'
-  | 'pencil';
+  | 'pencil'
+  | 'globe';
 
 export interface SegmentedOption<T extends string | number> {
   value: T;

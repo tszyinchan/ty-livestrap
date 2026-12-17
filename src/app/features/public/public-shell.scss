@@ -1,0 +1,212 @@
+@use 'product-button' as product;
+
+// Light page shared by the landing page, Privacy, and Terms.
+// Paints over the AeroShell padding. Buttons here are plain product controls.
+
+@include product.ls-btn;
+
+:host {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% + 48px);
+  margin: -24px;
+  min-height: 100vh;
+  background: #fafafa;
+  color: #17181c;
+  color-scheme: light;
+  font-family:
+    'Segoe UI',
+    'Segoe UI Variable',
+    system-ui,
+    -apple-system,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+router-outlet {
+  display: none;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.nav-right,
+.nav-auth,
+.nav-anchors {
+  display: flex;
+  align-items: center;
+}
+
+.nav-right {
+  gap: 20px;
+  margin-left: auto;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+
+.nav-auth {
+  gap: 14px;
+}
+
+.nav-anchors {
+  gap: 20px;
+}
+
+.nav-anchors a {
+  color: #17181c;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.nav-anchors a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  color: #17181c;
+  text-decoration: none;
+}
+
+.logo {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.logo-footer {
+  height: 28px;
+}
+
+.pending {
+  color: #5f6368;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 96px;
+  padding: 28px 0 40px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer-inner,
+.footer-links,
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.footer-meta {
+  margin-top: 12px;
+}
+
+.footer-links a,
+.footer-meta a,
+.footer-meta span {
+  color: #17181c;
+  font-size: 14px;
+}
+
+.footer-links a,
+.footer-meta a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-links a:hover,
+.footer-meta a:hover {
+  color: #17181c;
+}
+
+.nav-anchors a:focus-visible,
+.footer-links a:focus-visible,
+.footer-meta a:focus-visible,
+.brand:focus-visible,
+.ls-btn:focus-visible {
+  outline: 2px solid #1f6fe0;
+  outline-offset: 2px;
+}
+
+@media (max-width: 840px) {
+  .nav-anchors {
+    display: none;
+  }
+
+  .nav-right {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    margin-top: 64px;
+  }
+
+  .logo {
+    height: 32px;
+  }
+}
+
+@media (max-width: 540px) {
+  .nav-inner {
+    flex-wrap: nowrap;
+  }
+
+  .nav-auth {
+    flex: none;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 440px) {
+  .nav-inner {
+    gap: 8px;
+  }
+
+  .nav-right {
+    gap: 6px;
+  }
+
+  .nav-auth {
+    gap: 6px;
+  }
+
+  .nav .logo {
+    height: 26px;
+  }
+
+  .nav-auth .ls-btn {
+    padding: 6px 8px;
+  }
+}

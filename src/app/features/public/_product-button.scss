@@ -1,0 +1,77 @@
+// Plain product buttons on the public header and the landing page.
+
+@mixin ls-btn {
+  .ls-btn {
+    appearance: none;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    min-height: 32px;
+    padding: 6px 16px;
+    border: 1px solid rgba(27, 31, 35, 0.15);
+    border-radius: 6px;
+    background-color: #fafbfc;
+    box-shadow:
+      rgba(27, 31, 35, 0.04) 0 1px 0,
+      rgba(255, 255, 255, 0.25) 0 1px 0 inset;
+    color: #24292e;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    vertical-align: middle;
+    transition: background-color 0.2s cubic-bezier(0.3, 0, 0.5, 1);
+  }
+
+  .ls-btn:hover {
+    background-color: #f3f4f6;
+    text-decoration: none;
+    transition-duration: 0.1s;
+  }
+
+  .ls-btn:active {
+    background-color: #edeff2;
+    box-shadow: rgba(225, 228, 232, 0.2) 0 1px 0 inset;
+    transition: none;
+  }
+
+  .ls-btn:disabled {
+    background-color: #fafbfc;
+    border-color: rgba(27, 31, 35, 0.15);
+    color: #959da5;
+    cursor: default;
+  }
+
+  .ls-btn-dark {
+    background-color: #24292e;
+    border-color: #1b1f23;
+    color: #fafbfc;
+    box-shadow: rgba(27, 31, 35, 0.2) 0 1px 0;
+  }
+
+  .ls-btn-dark:hover {
+    background-color: #2f363d;
+  }
+
+  .ls-btn-dark:active {
+    background-color: #1b1f23;
+    box-shadow: rgba(0, 0, 0, 0.28) 0 1px 0 inset;
+  }
+
+  .ls-btn-dark:disabled {
+    background-color: #24292e;
+    border-color: #1b1f23;
+    color: #8b949e;
+  }
+}

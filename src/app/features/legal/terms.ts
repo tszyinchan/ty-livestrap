@@ -4,7 +4,7 @@ import { LegalPage } from './legal-page';
 
 /**
  * Public terms page. The Google OAuth branding screen links here.
- * It sits inside AeroShell and paints over the shell, like the landing page.
+ * The public shell supplies the same header and footer as the landing page.
  */
 @Component({
   selector: 'app-terms',

@@ -1,37 +1,17 @@
-// Landing is a light product page. It sits inside AeroShell so toasts still
-// work, and paints over the shell padding. Buttons on this page are plain
-// product controls, not Aero gloss.
+// Landing product page. The public shell paints the page and owns the header and footer.
+@use '../public/product-button' as product;
+
+@include product.ls-btn;
 
 :host {
-  // Sticky `.nav-inner` min-height (72px) plus a little air below the bar.
+  // Sticky header min-height (72px) plus a little air below the bar.
   --landing-scroll-margin: 92px;
 
   display: block;
-  box-sizing: border-box;
-  width: calc(100% + 48px);
-  margin: -24px;
-  min-height: 100vh;
-  background: #fafafa;
-  color: #17181c;
-  color-scheme: light;
-  font-family:
-    'Segoe UI',
-    'Segoe UI Variable',
-    system-ui,
-    -apple-system,
-    'Helvetica Neue',
-    Arial,
-    sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
 }
 
 * {
   box-sizing: border-box;
-}
-
-.page {
-  min-height: 100vh;
 }
 
 .wrap {
@@ -71,72 +51,6 @@ h3 {
   line-height: 1.4;
 }
 
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 72px;
-  flex-wrap: wrap;
-  padding: 8px 0;
-}
-
-.nav-right,
-.nav-auth,
-.nav-anchors {
-  display: flex;
-  align-items: center;
-}
-
-.nav-right {
-  gap: 20px;
-}
-
-.nav-auth {
-  gap: 14px;
-}
-
-.nav-anchors {
-  gap: 20px;
-}
-
-.nav-anchors a {
-  color: #17181c;
-  font-size: 14px;
-  text-decoration: none;
-}
-
-.nav-anchors a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  color: #17181c;
-  text-decoration: none;
-}
-
-.logo {
-  display: block;
-  height: 40px;
-  width: auto;
-}
-
-.logo-footer {
-  height: 28px;
-}
-
-#top,
 #how,
 #features,
 #faq,
@@ -194,15 +108,10 @@ h3 {
   text-align: left;
 }
 
-.fine,
-.pending {
+.fine {
   margin-top: 14px;
   color: #5f6368;
   font-size: 13px;
-}
-
-.pending {
-  margin-top: 0;
 }
 
 .demo-block {
@@ -619,112 +528,6 @@ input {
   align-items: start;
 }
 
-.footer {
-  margin-top: 96px;
-  padding: 28px 0 40px;
-  border-top: 1px solid #e5e7eb;
-}
-
-.footer-inner,
-.footer-links,
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-}
-
-.footer-meta {
-  margin-top: 12px;
-}
-
-.footer-links a,
-.footer-meta a,
-.footer-meta span {
-  color: #17181c;
-  font-size: 14px;
-}
-
-.footer-links a,
-.footer-meta a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.ls-btn {
-  appearance: none;
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-sizing: border-box;
-  width: auto;
-  height: auto;
-  min-height: 32px;
-  padding: 6px 16px;
-  border: 1px solid rgba(27, 31, 35, 0.15);
-  border-radius: 6px;
-  background-color: #fafbfc;
-  box-shadow:
-    rgba(27, 31, 35, 0.04) 0 1px 0,
-    rgba(255, 255, 255, 0.25) 0 1px 0 inset;
-  color: #24292e;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-  touch-action: manipulation;
-  vertical-align: middle;
-  transition: background-color 0.2s cubic-bezier(0.3, 0, 0.5, 1);
-}
-
-.ls-btn:hover {
-  background-color: #f3f4f6;
-  text-decoration: none;
-  transition-duration: 0.1s;
-}
-
-.ls-btn:active {
-  background-color: #edeff2;
-  box-shadow: rgba(225, 228, 232, 0.2) 0 1px 0 inset;
-  transition: none;
-}
-
-.ls-btn:disabled {
-  background-color: #fafbfc;
-  border-color: rgba(27, 31, 35, 0.15);
-  color: #959da5;
-  cursor: default;
-}
-
-.ls-btn-dark {
-  background-color: #24292e;
-  border-color: #1b1f23;
-  color: #fafbfc;
-  box-shadow: rgba(27, 31, 35, 0.2) 0 1px 0;
-}
-
-.ls-btn-dark:hover {
-  background-color: #2f363d;
-}
-
-.ls-btn-dark:active {
-  background-color: #1b1f23;
-  box-shadow: rgba(0, 0, 0, 0.28) 0 1px 0 inset;
-}
-
-.ls-btn-dark:disabled {
-  background-color: #24292e;
-  border-color: #1b1f23;
-  color: #8b949e;
-}
-
 .provider-row .ls-btn {
   width: min(100%, 280px);
 }
@@ -751,16 +554,10 @@ input {
   font-size: inherit;
 }
 
-.text-link:hover,
-.footer-links a:hover,
-.footer-meta a:hover {
+.text-link:hover {
   color: #17181c;
 }
 
-.nav-anchors a:focus-visible,
-.footer-links a:focus-visible,
-.footer-meta a:focus-visible,
-.brand:focus-visible,
 .text-link:focus-visible,
 .ls-btn:focus-visible,
 input:focus-visible {
@@ -775,16 +572,6 @@ input:focus-visible {
 
   to {
     transform: translateX(-50%);
-  }
-}
-
-@media (max-width: 840px) {
-  .nav-anchors {
-    display: none;
-  }
-
-  .nav-right {
-    gap: 12px;
   }
 }
 
@@ -836,26 +623,9 @@ input:focus-visible {
   .section {
     padding-top: 64px;
   }
-
-  .footer {
-    margin-top: 64px;
-  }
-
-  .logo {
-    height: 32px;
-  }
 }
 
 @media (max-width: 540px) {
-  .nav-inner {
-    flex-wrap: nowrap;
-  }
-
-  .nav-auth {
-    flex: none;
-    gap: 8px;
-  }
-
   .actions,
   .provider-row {
     flex-direction: column;
@@ -867,28 +637,6 @@ input:focus-visible {
     flex: none;
     width: 100%;
     height: auto;
-  }
-}
-
-@media (max-width: 440px) {
-  .nav-inner {
-    gap: 8px;
-  }
-
-  .nav-right {
-    gap: 6px;
-  }
-
-  .nav-auth {
-    gap: 6px;
-  }
-
-  .nav .logo {
-    height: 26px;
-  }
-
-  .nav-auth .ls-btn {
-    padding: 6px 8px;
   }
 }
 

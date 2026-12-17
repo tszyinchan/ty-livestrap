@@ -1,16 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { TranslocoService } from '@jsverse/transloco';
 import { LanguageService } from '../../core/i18n/language.service';
-import { LanguageSwitcher } from '../../ui/language-switcher/language-switcher';
 import { LegalPageId, legalDocument } from './legal-catalog';
 import { LegalRunKind } from './legal-document.model';
 
-/** Shared chrome and body for /terms and /privacy. Language changes in place. */
+/** Body for /terms and /privacy. The public shell owns the header and footer. */
 @Component({
   selector: 'app-legal-page',
-  imports: [RouterLink, TranslocoDirective, LanguageSwitcher],
+  imports: [RouterLink],
   templateUrl: './legal-page.html',
   styleUrl: './privacy.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
