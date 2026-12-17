@@ -12,7 +12,10 @@ import {
   viewChildren,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { ActivatedRoute, Router } from '@angular/router';
+import { formatDateTime, formatNumber } from '../../core/i18n/format';
+import { clockFormatKey, elementLabelKey, timeZoneKey } from '../../core/i18n/panel-labels';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FINANCE_BOARD, FINANCE_CYCLE } from '../../core/livestrap/finance.catalog';
 import { WeatherPlace, WeatherService } from '../../core/livestrap/weather.service';
@@ -100,7 +103,6 @@ import {
   anchorSideY,
   buildOverlayUrl,
   cueSubtitleIndex,
-  elementLabel,
   innerDurationMs,
   isCut,
   isEmbeddedImageUrl,
@@ -119,13 +121,6 @@ interface CopyTargetOption {
   id: string;
   label: string;
 }
-
-/** Big tabs for every Layer except Title (Title owns its four in `cg-title-desk`). */
-const LAYER_DESK_TABS: readonly { value: string; label: string }[] = [
-  { value: 'content', label: 'Content' },
-  { value: 'style', label: 'Style' },
-  { value: 'settings', label: 'Settings' },
-];
 
 const TITLE_DESK_TABS: readonly TitleDeskTab[] = ['content', 'text', 'item', 'settings'];
 
@@ -170,6 +165,7 @@ import { Segmented } from '../../ui/segmented/segmented';
     Icon,
     Segmented,
     FormsModule,
+    TranslocoDirective,
     MixPreview,
     WheelSelect,
     WheelStep,
@@ -189,6 +185,7 @@ export class LayerDesk implements OnInit {
   private notification = inject(NotificationService);
   private readonly weatherApi = inject(WeatherService);
   readonly livestrap = inject(LivestrapService);
+  private readonly transloco = inject(TranslocoService);
 
   readonly Logo = ElementType.Logo;
   readonly Clock = ElementType.Clock;
@@ -216,16 +213,101 @@ export class LayerDesk implements OnInit {
   readonly tickerBoxYMin = -STAGE_REFERENCE_HEIGHT_PX;
   readonly tickerBoxXMax = STAGE_REFERENCE_WIDTH_PX;
   readonly tickerBoxYMax = STAGE_REFERENCE_HEIGHT_PX;
-  readonly clockFormats = CLOCK_FORMAT_OPTIONS;
-  readonly clockLocales = CLOCK_LOCALE_OPTIONS;
-  readonly clockZones = CLOCK_TIMEZONE_OPTIONS;
-  readonly weatherUnits = WEATHER_UNIT_OPTIONS;
   readonly clockFormatCustom = CLOCK_FORMAT_CUSTOM;
   readonly clockDraft = signal('');
   readonly placeQuery = signal('');
   readonly placeResults = signal<WeatherPlace[]>([]);
-  readonly lookOptions = LAYER_LOOK_OPTIONS;
-  readonly alignOptions = SUBTITLE_ALIGN_OPTIONS;
+  readonly clockFormats = computed(() => {
+    this.transloco.activeLang();
+    return CLOCK_FORMAT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: this.transloco.translate(clockFormatKey(option.value) ?? option.label),
+    }));
+  });
+  readonly clockLocales = computed(() => {
+    this.transloco.activeLang();
+    return CLOCK_LOCALE_OPTIONS.map((option) => ({
+      value: option.value,
+      label: this.transloco.translate(
+        option.value === 'en' ? 'panel.layer.localeEn' : 'panel.layer.localeZh',
+      ),
+    }));
+  });
+  readonly clockZones = computed(() => {
+    this.transloco.activeLang();
+    return CLOCK_TIMEZONE_OPTIONS.map((option) => ({
+      value: option.value,
+      label: this.transloco.translate(timeZoneKey(option.value) ?? option.label),
+    }));
+  });
+  readonly weatherUnits = computed(() => {
+    this.transloco.activeLang();
+    const keys = {
+      alternate: 'panel.layer.unitAlternate',
+      c: 'panel.layer.unitC',
+      f: 'panel.layer.unitF',
+    } as const;
+    return WEATHER_UNIT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: this.transloco.translate(keys[option.value]),
+    }));
+  });
+  readonly lookOptions = computed(() => {
+    this.transloco.activeLang();
+    return LAYER_LOOK_OPTIONS.map((option) => ({
+      value: option.value,
+      label: this.transloco.translate(
+        option.value === LayerLook.Mono ? 'panel.edit.mono' : 'panel.edit.color',
+      ),
+    }));
+  });
+  readonly alignOptions = computed(() => {
+    this.transloco.activeLang();
+    const keys = {
+      left: 'panel.place.alignLeft',
+      center: 'panel.place.alignCenter',
+      right: 'panel.place.alignRight',
+    } as const;
+    return SUBTITLE_ALIGN_OPTIONS.map((option) => ({
+      ...option,
+      label: this.transloco.translate(keys[option.value]),
+    }));
+  });
+  readonly fadeCutOptions = computed(() => {
+    this.transloco.activeLang();
+    return [
+      { value: 'fade', label: this.transloco.translate('panel.edit.fade') },
+      { value: 'cut', label: this.transloco.translate('panel.edit.cut') },
+    ];
+  });
+  readonly clockModeOptions = computed(() => {
+    this.transloco.activeLang();
+    return [
+      { value: 'live', label: this.transloco.translate('panel.layer.live') },
+      { value: 'custom', label: this.transloco.translate('panel.layer.custom') },
+    ];
+  });
+  readonly tickerDirectionOptions = computed(() => {
+    this.transloco.activeLang();
+    return [
+      { value: 'horizontal', label: this.transloco.translate('panel.layer.left') },
+      { value: 'vertical', label: this.transloco.translate('panel.layer.up') },
+    ];
+  });
+  readonly financeModeOptions = computed(() => {
+    this.transloco.activeLang();
+    return [
+      { value: 'crawl', label: this.transloco.translate('panel.layer.crawl') },
+      { value: 'cycle', label: this.transloco.translate('panel.layer.oneByOne') },
+    ];
+  });
+  readonly riseOptions = computed(() => {
+    this.transloco.activeLang();
+    return [
+      { value: 'red', label: this.transloco.translate('panel.layer.redUp') },
+      { value: 'green', label: this.transloco.translate('panel.layer.greenUp') },
+    ];
+  });
   readonly logoAccept = LOGO_ACCEPT;
   readonly scriptAccept = '.txt,.srt,text/plain,application/x-subrip';
   readonly cutMs = CUT_DURATION_MS;
@@ -233,7 +315,14 @@ export class LayerDesk implements OnInit {
   readonly wheelMinMs = WHEEL_MIN_FADE_MS;
   /** Cue crossfade presets (Subtitle). */
   readonly cuePresets: readonly number[] = [200, 400, 800];
-  readonly deskTabs = LAYER_DESK_TABS;
+  readonly deskTabs = computed(() => {
+    this.transloco.activeLang();
+    return [
+      { value: 'content', label: this.transloco.translate('panel.layer.content') },
+      { value: 'style', label: this.transloco.translate('panel.layer.style') },
+      { value: 'settings', label: this.transloco.translate('panel.layer.settings') },
+    ];
+  });
   readonly packageBackdrop = this.livestrap.packageBackdrop;
   /** Big tab (Content / Style / Settings). Title uses its own four; the Layer card "…" opens Settings. */
   readonly deskTab = signal<string>('content');
@@ -319,12 +408,18 @@ export class LayerDesk implements OnInit {
       .packages()
       .find((pkg) => pkg.id === currentId);
     const draftName = this.livestrap.draftItem()?.name?.trim() ?? '';
-    const selfName = (listed?.name ?? draftName).trim() || 'This package';
+    this.transloco.activeLang();
+    const selfName = (listed?.name ?? draftName).trim();
     const others = this.livestrap
       .packages()
       .filter((pkg) => pkg.id !== currentId);
     return [
-      { id: selfId, label: `${selfName} (this package)` },
+      {
+        id: selfId,
+        label: selfName
+          ? this.transloco.translate('panel.layer.thisPackage', { name: selfName })
+          : this.transloco.translate('panel.layer.thisPackageBare'),
+      },
       ...others.map((pkg) => ({
         id: pkg.id,
         label: pkg.name,
@@ -395,7 +490,26 @@ export class LayerDesk implements OnInit {
     void this.livestrap.fetchAllPackages();
   }
 
-  elementLabel = elementLabel;
+  elementLabel(type: ElementType): string {
+    this.transloco.activeLang();
+    return this.transloco.translate(elementLabelKey(type));
+  }
+
+  presetLabel(ms: number): string {
+    this.transloco.activeLang();
+    return this.transloco.translate('panel.layer.presetMs', {
+      ms: formatNumber(ms, this.transloco.getActiveLang()),
+    });
+  }
+
+  /** Localized readout beside the datetime-local control. The control value stays en-CA. */
+  clockReadout(layer: LayerDraft): string {
+    this.transloco.activeLang();
+    const ms = wallClockToUtcMs(this.clockDraft(), this.clockOf(layer).timeZone);
+    if (ms == null) return '';
+    return formatDateTime(new Date(ms), this.transloco.getActiveLang(), this.clockOf(layer).timeZone);
+  }
+
   subtitlePresetOf = subtitlePresetOf;
 
   /** Layer content is always Live: preview now, debounced DB write + publish. */
@@ -416,18 +530,12 @@ export class LayerDesk implements OnInit {
 
   onImageUrlChange(layer: LayerDraft): void {
     if (isLocalFilesystemPath(layer.payload.imageUrl)) {
-      this.notification.handleError(
-        'Local path',
-        'The browser cannot open a disk path. Use Choose local image.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.localPath'));
       layer.payload.imageUrl = '';
     } else if (isEmbeddedImageUrl(layer.payload.imageUrl)) {
       // Never allow a pasted data: URL — payload is sent to OBS on Save/cue
       // (and a 30s safety RPC). Use "Choose local image" (Storage URL).
-      this.notification.handleError(
-        'Embedded image',
-        'Pasting an embedded image here would put the file in payload. Use Choose local image instead.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.embedded'));
       layer.payload.imageUrl = '';
     }
     delete layer.payload.fileName;
@@ -442,14 +550,11 @@ export class LayerDesk implements OnInit {
     const file = input.files[0];
     input.value = '';
     if (!/^image\/(png|webp)$/.test(file.type)) {
-      this.notification.handleError(
-        'Logo',
-        'Use a PNG or WebP with transparency.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.logoType'));
       return;
     }
     if (file.size > LOGO_MAX_BYTES) {
-      this.notification.handleError('Logo', 'Keep the file under 1.5 MB for now.');
+      this.notification.handleError(this.transloco.translate('panel.errors.logoSize'));
       return;
     }
     const url = await this.livestrap.uploadLogoImage(layer.public_token, file);
@@ -491,7 +596,7 @@ export class LayerDesk implements OnInit {
       const raw = await navigator.clipboard.readText();
       this.replaceScript(layer, raw);
     } catch (error: unknown) {
-      this.notification.handleError('Clipboard', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.clipboard'), error);
     }
   }
 
@@ -505,23 +610,20 @@ export class LayerDesk implements OnInit {
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result !== 'string') {
-        this.notification.handleError('Script', 'Could not read that file.');
+        this.notification.handleError(this.transloco.translate('panel.errors.scriptRead'));
         return;
       }
       this.replaceScript(layer, reader.result);
     };
     reader.onerror = () =>
-      this.notification.handleError('Script', 'Could not read that file.');
+      this.notification.handleError(this.transloco.translate('panel.errors.scriptRead'));
     reader.readAsText(file);
   }
 
   private replaceScript(layer: LayerDraft, raw: string): void {
     const lines = parseSubtitleScript(raw);
     if (lines.length === 0) {
-      this.notification.handleError(
-        'Script',
-        'No sentences. Use one line per caption, or an .srt file.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.scriptEmpty'));
       return;
     }
     void this.applySubtitlePayload(layer, lines, 0, 0);
@@ -545,14 +647,14 @@ export class LayerDesk implements OnInit {
     if (layer.element_type !== this.Subtitle) return;
     if (layer.payload.lines.length === 0) return;
     const confirmed = await this.confirm.confirm({
-      title: 'Clear all captions in the queue',
-      message: 'Clear all captions in the queue?',
-      confirmLabel: 'Delete',
+      title: this.transloco.translate('panel.confirm.clearCaptions'),
+      message: this.transloco.translate('panel.confirm.clearCaptionsMessage'),
+      confirmLabel: this.transloco.translate('panel.confirm.delete'),
       destructive: true,
     });
     if (!confirmed) return;
     void this.applySubtitlePayload(layer, [], null, 0);
-    this.notification.showSuccess('Queue cleared');
+    this.notification.showSuccess(this.transloco.translate('panel.toast.queueCleared'));
   }
 
   onQuickInputEnter(event: Event, layer: LayerDraft): void {
@@ -693,14 +795,19 @@ export class LayerDesk implements OnInit {
   }
 
   private axisLabel(layout: Layout, axis: 'x' | 'y'): string {
+    this.transloco.activeLang();
     if (axis === 'x') {
       const side = anchorSideX(layout.anchor);
-      if (side === 'center') return 'X · centered (px)';
-      return `From ${side} (px)`;
+      if (side === 'center') return this.transloco.translate('panel.place.xCenterPx');
+      return this.transloco.translate(
+        side === 'left' ? 'panel.place.fromLeft' : 'panel.place.fromRight',
+      );
     }
     const side = anchorSideY(layout.anchor);
-    if (side === 'center') return 'Y · centered (px)';
-    return `From ${side} (px)`;
+    if (side === 'center') return this.transloco.translate('panel.place.yCenterPx');
+    return this.transloco.translate(
+      side === 'top' ? 'panel.place.fromTop' : 'panel.place.fromBottom',
+    );
   }
 
   // ---- Place in px: stored % / px stays as is; the display converts, writes happen on edit only ----
@@ -891,17 +998,14 @@ export class LayerDesk implements OnInit {
   async copyLayerOutput(layer: LayerDraft): Promise<void> {
     const url = this.layerOutputUrl(layer);
     if (!url) {
-      this.notification.handleError(
-        'Layer Output',
-        'Save the package first to get the OBS URL.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.layerOutputFirst'));
       return;
     }
     try {
       await copyTextToClipboard(url);
-      this.notification.showSuccess('Layer Output copied');
+      this.notification.showSuccess(this.transloco.translate('panel.toast.layerObsCopied'));
     } catch (error: unknown) {
-      this.notification.handleError('Copy failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.copyFailed'), error);
     }
   }
 
@@ -1137,10 +1241,7 @@ export class LayerDesk implements OnInit {
     const layout = this.backgroundLayout(layer);
     if (!layer.payload.background) return;
     if (isLocalFilesystemPath(url) || isEmbeddedImageUrl(url)) {
-      this.notification.handleError(
-        'Image',
-        'Use Choose local image or an http(s) URL.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.imageUrl'));
       layer.payload.background.imageUrl = '';
       return;
     }
@@ -1157,7 +1258,7 @@ export class LayerDesk implements OnInit {
     input.value = '';
     if (!file) return;
     if (file.size > LOGO_MAX_BYTES) {
-      this.notification.handleError('Image', 'File is larger than 1.5 MB.');
+      this.notification.handleError(this.transloco.translate('panel.errors.imageSize'));
       return;
     }
     const url = await this.livestrap.uploadLogoImage(layer.public_token, file);
@@ -1214,7 +1315,7 @@ export class LayerDesk implements OnInit {
     const settings = this.clockOf(layer);
     const ms = wallClockToUtcMs(this.clockDraft(), settings.timeZone);
     if (ms == null) {
-      this.notification.handleError('Clock', 'Enter a full date and time.');
+      this.notification.handleError(this.transloco.translate('panel.errors.clockFull'));
       return;
     }
     settings.mode = 'custom';
@@ -1268,9 +1369,9 @@ export class LayerDesk implements OnInit {
 
   async removeLayer(layer: LayerDraft): Promise<void> {
     const confirmed = await this.confirm.confirm({
-      title: 'Remove this layer from the package',
-      message: 'Remove this layer from the package?',
-      confirmLabel: 'Delete',
+      title: this.transloco.translate('panel.confirm.removeLayer'),
+      message: this.transloco.translate('panel.confirm.removeLayerMessage'),
+      confirmLabel: this.transloco.translate('panel.confirm.delete'),
       destructive: true,
     });
     if (!confirmed) return;

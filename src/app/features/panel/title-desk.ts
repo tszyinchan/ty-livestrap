@@ -1,11 +1,13 @@
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { formatNumber } from '../../core/i18n/format';
+import { anchorKey, titleFieldKey, titleVariantKey } from '../../core/i18n/panel-labels';
 import { AnchorGrid } from './anchor-grid';
 import { TextStyleEditor } from './text-style-editor';
 import { WheelStep } from '../../core/livestrap/wheel.directive';
 import {
-  ANCHOR_GRID_OPTIONS,
   CUT_DURATION_MS,
   DEFAULT_DURATION_MS,
   LOGO_ACCEPT,
@@ -20,7 +22,6 @@ import {
   TITLE_PX_Y_MAX,
   TITLE_PX_Y_MIN,
   TITLE_LIVE_PLACE,
-  TITLE_STYLE_OPTIONS,
   TITLE_VARIANTS,
   WHEEL_MIN_FADE_MS,
   Anchor,
@@ -54,7 +55,6 @@ import {
   titleAirAfterLive,
   titleFieldsOf,
   titleItemFromFields,
-  titleItemSummary,
   titleVariantDef,
 } from '../../core/livestrap/title.util';
 import {
@@ -74,40 +74,6 @@ import { ConfirmService } from '../../ui/confirm-dialog/confirm.service';
 
 export type TitleDeskTab = 'content' | 'text' | 'item' | 'settings';
 type TitlePlaceKey = TitleVariant | typeof TITLE_LIVE_PLACE;
-
-const BIG_TABS: readonly { value: TitleDeskTab; label: string }[] = [
-  { value: 'content', label: 'Content' },
-  { value: 'text', label: 'Text style' },
-  { value: 'item', label: 'Item style' },
-  { value: 'settings', label: 'Settings' },
-];
-
-/** What each text slot paints. Shown on the Text style page; do not guess new words here. */
-const STYLE_MAPPING: readonly {
-  key: TitleStyleKey;
-  label: string;
-  hint: string;
-  uses: string;
-}[] = [
-  {
-    key: TitleStyleKey.A,
-    label: 'Primary',
-    hint: 'Headline',
-    uses: 'Headline on Strap, Name super, Credit, Name + source, Name stack, Story + locator and Live',
-  },
-  {
-    key: TitleStyleKey.B,
-    label: 'Secondary',
-    hint: 'Subhead',
-    uses: 'Subhead／Locator',
-  },
-  {
-    key: TitleStyleKey.C,
-    label: 'Accent',
-    hint: 'Banner headline',
-    uses: 'Banner Headline',
-  },
-];
 
 const STYLE_COMPARE_ROWS = [
   'Font',
@@ -152,6 +118,7 @@ import { Segmented } from '../../ui/segmented/segmented';
     Icon,
     Segmented,
     FormsModule,
+    TranslocoDirective,
     CdkDropList,
     CdkDrag,
     CdkDragHandle,
@@ -167,6 +134,7 @@ export class TitleDesk {
   private readonly livestrap = inject(LivestrapService);
   private readonly notification = inject(NotificationService);
   private confirm = inject(ConfirmService);
+  private readonly transloco = inject(TranslocoService);
   private readonly layoutDefaults = defaultTitleVariantLayouts();
 
   readonly layer = input.required<LayerDraft>();
@@ -176,16 +144,101 @@ export class TitleDesk {
   readonly tab = input<TitleDeskTab>('content');
   readonly tabChange = output<TitleDeskTab>();
 
-  readonly bigTabs = BIG_TABS;
-  readonly variants = TITLE_VARIANTS;
-  readonly placeOptions: readonly { value: TitlePlaceKey; label: string }[] = [
-    ...TITLE_VARIANTS.map((row) => ({ value: row.value, label: row.label })),
-    { value: TITLE_LIVE_PLACE, label: 'Live' },
-  ];
-  readonly styleOptions = TITLE_STYLE_OPTIONS;
-  readonly styleMapping = STYLE_MAPPING;
+  bigTabs(): { value: TitleDeskTab; label: string }[] {
+    return [
+      { value: 'content', label: this.transloco.translate('panel.title.content') },
+      { value: 'text', label: this.transloco.translate('panel.title.text') },
+      { value: 'item', label: this.transloco.translate('panel.title.item') },
+      { value: 'settings', label: this.transloco.translate('panel.title.settings') },
+    ];
+  }
+
+  variantTabs(): { value: TitleVariant; label: string }[] {
+    return TITLE_VARIANTS.map((row) => ({
+      value: row.value,
+      label: this.transloco.translate(titleVariantKey(row.value)),
+    }));
+  }
+
+  placeOptions(): { value: TitlePlaceKey; label: string }[] {
+    return [
+      ...this.variantTabs(),
+      { value: TITLE_LIVE_PLACE, label: this.transloco.translate('panel.layer.live') },
+    ];
+  }
+
+  styleOptions(): { value: TitleStyleKey; label: string }[] {
+    return [
+      { value: TitleStyleKey.A, label: this.transloco.translate('panel.title.primary') },
+      { value: TitleStyleKey.B, label: this.transloco.translate('panel.title.secondary') },
+      { value: TitleStyleKey.C, label: this.transloco.translate('panel.title.accent') },
+    ];
+  }
+
+  styleMapping(): { key: TitleStyleKey; label: string; hint: string; uses: string }[] {
+    return [
+      {
+        key: TitleStyleKey.A,
+        label: this.transloco.translate('panel.title.primary'),
+        hint: this.transloco.translate('panel.title.hintA'),
+        uses: this.transloco.translate('panel.title.usesA'),
+      },
+      {
+        key: TitleStyleKey.B,
+        label: this.transloco.translate('panel.title.secondary'),
+        hint: this.transloco.translate('panel.title.hintB'),
+        uses: this.transloco.translate('panel.title.usesB'),
+      },
+      {
+        key: TitleStyleKey.C,
+        label: this.transloco.translate('panel.title.accent'),
+        hint: this.transloco.translate('panel.title.hintC'),
+        uses: this.transloco.translate('panel.title.usesC'),
+      },
+    ];
+  }
+
+  alignChoices(): { value: TitleAlign; label: string }[] {
+    return [
+      { value: 'left', label: this.transloco.translate('panel.title.left') },
+      { value: 'center', label: this.transloco.translate('panel.title.center') },
+      { value: 'right', label: this.transloco.translate('panel.title.right') },
+    ];
+  }
+
+  fadeCutOptions(): { value: string; label: string }[] {
+    return [
+      { value: 'fade', label: this.transloco.translate('panel.edit.fade') },
+      { value: 'cut', label: this.transloco.translate('panel.edit.cut') },
+    ];
+  }
+
+  compareLabel(row: StyleCompareRow): string {
+    const keys: Record<StyleCompareRow, string> = {
+      Font: 'panel.title.compare.font',
+      Size: 'panel.title.compare.size',
+      Color: 'panel.title.compare.color',
+      'Tracking (em)': 'panel.title.compare.tracking',
+      Leading: 'panel.title.compare.leading',
+      'Stroke (em)': 'panel.title.compare.stroke',
+      'Shadow (angle / distance / radius)': 'panel.title.compare.shadow',
+    };
+    return this.transloco.translate(keys[row]);
+  }
+
+  num(value: number): string {
+    return formatNumber(value, this.transloco.getActiveLang());
+  }
+
+  scaleMark(value: number): string {
+    return this.transloco.translate('panel.title.scaleMark', { scale: this.num(value) });
+  }
+
+  fieldLabel(label: string): string {
+    const key = titleFieldKey(label);
+    return key ? this.transloco.translate(key) : label;
+  }
   readonly styleCompareRows = STYLE_COMPARE_ROWS;
-  readonly anchors = ANCHOR_GRID_OPTIONS;
   readonly logoAccept = LOGO_ACCEPT;
   readonly slotXMin = TITLE_PX_X_MIN;
   readonly slotXMax = TITLE_PX_X_MAX;
@@ -196,7 +249,6 @@ export class TitleDesk {
   readonly cutMs = CUT_DURATION_MS;
   readonly maxDurationMs = MAX_DURATION_MS;
   readonly wheelMinMs = WHEEL_MIN_FADE_MS;
-  readonly summary = titleItemSummary;
   readonly liveKey = TITLE_LIVE_PLACE;
   readonly storyKey = TitleVariant.StoryLocator;
   readonly monitorCollapsed = signal(false);
@@ -254,7 +306,21 @@ export class TitleDesk {
   }
 
   composerFields() {
-    return titleVariantDef(this.variant).fields;
+    return titleVariantDef(this.variant).fields.map((field) => ({
+      ...field,
+      label: this.fieldLabel(field.label),
+    }));
+  }
+
+  summary(item: TitleItem): string {
+    const variant = this.transloco.translate(titleVariantKey(item.variant));
+    const text = [item.index, item.a, item.b, item.c, item.source]
+      .map((part) => part.trim())
+      .filter((part) => part.length > 0)
+      .join(' · ');
+    return text
+      ? this.transloco.translate('panel.title.summary', { variant, text })
+      : variant;
   }
 
   isOn(item: TitleItem): boolean {
@@ -310,9 +376,9 @@ export class TitleDesk {
     const title = this.title();
     if (title.items.length === 0) return;
     const confirmed = await this.confirm.confirm({
-      title: 'Clear all title items',
-      message: 'Clear all title items?',
-      confirmLabel: 'Delete',
+      title: this.transloco.translate('panel.confirm.clearTitles'),
+      message: this.transloco.translate('panel.confirm.clearTitlesMessage'),
+      confirmLabel: this.transloco.translate('panel.confirm.delete'),
       destructive: true,
     });
     if (!confirmed) return;
@@ -385,16 +451,21 @@ export class TitleDesk {
   }
 
   styleMap(key: TitleStyleKey) {
-    return this.styleMapping.find((row) => row.key === key) ?? this.styleMapping[0];
+    const rows = this.styleMapping();
+    return rows.find((row) => row.key === key) ?? rows[0];
   }
 
   /** The two slots that are not being edited, e.g. "Secondary 32.4px #ffffff／Accent 60.5px #ff2d2d". */
   otherStylesBrief(): string {
-    return this.styleMapping
+    return this.styleMapping()
       .filter((row) => row.key !== this.styleTab)
       .map((row) => {
         const style = this.styleOf(row.key);
-        return `${row.label} ${this.sizeLabel(style)} ${this.colorLabel(style)}`;
+        return this.transloco.translate('panel.title.styleBrief', {
+          label: row.label,
+          size: this.sizeLabel(style),
+          color: this.colorLabel(style),
+        });
       })
       .join('／');
   }
@@ -405,7 +476,9 @@ export class TitleDesk {
       case 'Font':
         return this.fontLabel(style);
       case 'Size':
-        return `${this.sizeLabel(style)}${style.fontWeight === TEXT_WEIGHT_BOLD ? ' Bold' : ''}`;
+        return style.fontWeight === TEXT_WEIGHT_BOLD
+          ? this.transloco.translate('panel.style.sizeBold', { size: this.sizeLabel(style) })
+          : this.sizeLabel(style);
       case 'Color':
         return this.colorLabel(style);
       case 'Tracking (em)':
@@ -432,11 +505,14 @@ export class TitleDesk {
   }
 
   placeFields() {
-    return titleVariantDef(this.layoutVariant()).fields;
+    return titleVariantDef(this.layoutVariant()).fields.map((field) => ({
+      ...field,
+      label: this.fieldLabel(field.label),
+    }));
   }
 
   placeLabel(): string {
-    return this.placeOptions.find((row) => row.value === this.placeVariant)?.label ?? '';
+    return this.placeOptions().find((row) => row.value === this.placeVariant)?.label ?? '';
   }
 
   /** "Primary" / "Secondary" / "Accent" for the style slot a word paints with. */
@@ -531,10 +607,7 @@ export class TitleDesk {
 
   onBackgroundUrl(url: string): void {
     if (isLocalFilesystemPath(url) || isEmbeddedImageUrl(url)) {
-      this.notification.handleError(
-        'Image',
-        'Use Choose local image or an http(s) URL.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.imageUrl'));
       return;
     }
     const trimmed = url.trim();
@@ -560,7 +633,7 @@ export class TitleDesk {
     inputEl.value = '';
     if (!file) return;
     if (file.size > LOGO_MAX_BYTES) {
-      this.notification.handleError('Image', 'File is larger than 1.5 MB.');
+      this.notification.handleError(this.transloco.translate('panel.errors.imageSize'));
       return;
     }
     const url = await this.livestrap.uploadLogoImage(this.layer().public_token, file);
@@ -606,7 +679,7 @@ export class TitleDesk {
   // Read-only overview of all nine places (does not create missing slots).
 
   overview(): TitleOverviewCard[] {
-    return this.placeOptions.map((option) => {
+    return this.placeOptions().map((option) => {
       const layout = this.layoutOf(option.value);
       const variant = this.layoutVariantOf(option.value);
       const bg = layout.background?.layout ?? defaultTitleBackgroundLayout(variant);
@@ -616,19 +689,19 @@ export class TitleDesk {
         value: option.value,
         label: option.label,
         bgAnchor: this.anchorLabel(bg.anchor),
-        bgX: bgIgnoresX ? '—' : String(layoutAxisToDisplayPx(bg, 'x')),
-        bgY: bgIgnoresY ? '—' : String(layoutAxisToDisplayPx(bg, 'y')),
+        bgX: bgIgnoresX ? '—' : this.num(layoutAxisToDisplayPx(bg, 'x')),
+        bgY: bgIgnoresY ? '—' : this.num(layoutAxisToDisplayPx(bg, 'y')),
         bgScale: bg.scale,
         words: titleVariantDef(variant).fields.map((field) => {
           const slot = layout.slots[field.key] ?? this.fallbackSlot(variant, field.key);
           const ignores = anchorIgnoresAxis(slot.anchor);
           return {
-            label: field.label,
+            label: this.fieldLabel(field.label),
             anchor: this.anchorLabel(slot.anchor),
-            x: ignores.x ? '—' : String(slot.x),
-            y: ignores.y ? '—' : String(slot.y),
+            x: ignores.x ? '—' : this.num(slot.x),
+            y: ignores.y ? '—' : this.num(slot.y),
             width: slot.width,
-            align: slot.align,
+            align: this.alignWord(slot.align),
           };
         }),
       };
@@ -685,18 +758,26 @@ export class TitleDesk {
   private axisLabel(anchor: Anchor, axis: 'x' | 'y'): string {
     if (axis === 'x') {
       const side = anchorSideX(anchor);
-      return side === 'center' ? 'X · centered' : `From ${side} (px)`;
+      if (side === 'center') return this.transloco.translate('panel.place.xCenter');
+      return this.transloco.translate(side === 'left' ? 'panel.place.fromLeft' : 'panel.place.fromRight');
     }
     const side = anchorSideY(anchor);
-    return side === 'center' ? 'Y · centered' : `From ${side} (px)`;
+    if (side === 'center') return this.transloco.translate('panel.place.yCenter');
+    return this.transloco.translate(side === 'top' ? 'panel.place.fromTop' : 'panel.place.fromBottom');
   }
 
   private anchorLabel(anchor: Anchor): string {
-    return this.anchors.find((row) => row.value === anchor)?.label ?? anchor;
+    return this.transloco.translate(anchorKey(anchor));
+  }
+
+  private alignWord(align: TitleAlign): string {
+    if (align === 'center') return this.transloco.translate('panel.title.center');
+    if (align === 'right') return this.transloco.translate('panel.title.right');
+    return this.transloco.translate('panel.title.left');
   }
 
   private sizeLabel(style: SubtitleStyle): string {
-    return `${fontVhToDisplayPx(style.fontSize ?? 3.5)}px`;
+    return `${this.num(fontVhToDisplayPx(style.fontSize ?? 3.5))}px`;
   }
 
   private colorLabel(style: SubtitleStyle): string {
@@ -706,7 +787,11 @@ export class TitleDesk {
 
   private fontLabel(style: SubtitleStyle): string {
     const family = style.fontFamily?.trim();
-    if (!family) return 'Default (DFHei / JhengHei)';
-    return SUBTITLE_FONT_OPTIONS.find((font) => font.value === family)?.label ?? family;
+    if (!family) return this.transloco.translate('panel.style.fontDefault');
+    const match = SUBTITLE_FONT_OPTIONS.find((font) => font.value === family);
+    if (!match) return family;
+    return match.label === 'Round gothic'
+      ? this.transloco.translate('panel.style.roundGothic')
+      : match.label;
   }
 }

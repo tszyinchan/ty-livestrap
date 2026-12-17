@@ -1,6 +1,16 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import { guestLimitMessage } from '../i18n/guest-limit';
 import { Toast, ToastKind } from './notification.model';
+
+/** Developer sentences raised in the app. They stay off the headline. */
+const INTERNAL_ERRORS = new Set([
+  'Not signed in',
+  'package row was incomplete',
+  'Saved package row was incomplete',
+  'Inserted layer row was incomplete',
+  'Copied layer row was incomplete',
+]);
 
 /** How long a toast stays on screen. Errors stay longer so they can be read. */
 const TOAST_MS: Record<ToastKind, number> = {
@@ -42,9 +52,35 @@ export class NotificationService {
     this.push(ToastKind.Info, message);
   }
 
-  /** Shows "<context>: <reason>". `context` says what the user was doing. */
-  handleError(context: string, error: unknown): void {
-    const reason = describeError(error) || this.transloco.translate('common.unknownError');
+  /**
+   * `context` is the translated headline. A database or network error stays
+   * on a second line. A guest-limit error replaces the headline with the
+   * translated limit and keeps the database text on that second line.
+   * One argument is a sentence we wrote, already translated.
+   */
+  handleError(context: string, error?: unknown): void {
+    if (error === undefined) {
+      this.push(ToastKind.Error, context);
+      return;
+    }
+    const raw = describeError(error);
+    const guest = guestLimitMessage(raw, this.transloco.getActiveLang(), (key, params) =>
+      this.transloco.translate(key, params),
+    );
+    if (guest) {
+      this.push(ToastKind.Error, guest, raw);
+      return;
+    }
+    if (typeof error === 'string') {
+      this.push(ToastKind.Error, error);
+      return;
+    }
+    if (isTechnical(error, raw)) {
+      const detail = raw || this.transloco.translate('common.unknownError');
+      this.push(ToastKind.Error, context, detail);
+      return;
+    }
+    const reason = raw || this.transloco.translate('common.unknownError');
     this.push(ToastKind.Error, `${context}: ${reason}`);
   }
 
@@ -52,9 +88,18 @@ export class NotificationService {
     this.toastList.update((list) => list.filter((toast) => toast.id !== id));
   }
 
-  private push(kind: ToastKind, message: string): void {
+  private push(kind: ToastKind, message: string, detail?: string): void {
     const id = this.nextId++;
-    this.toastList.update((list) => [...list, { id, kind, message }]);
+    const toast: Toast = detail ? { id, kind, message, detail } : { id, kind, message };
+    this.toastList.update((list) => [...list, toast]);
     setTimeout(() => this.dismiss(id), TOAST_MS[kind]);
   }
+}
+
+function isTechnical(error: unknown, raw: string): boolean {
+  if (INTERNAL_ERRORS.has(raw)) return true;
+  if (error instanceof TypeError) return true;
+  if (typeof error === 'object' && error !== null && 'code' in error) return true;
+  if (error instanceof Error) return false;
+  return typeof error === 'object' && error !== null;
 }

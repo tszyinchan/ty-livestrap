@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { CanDeactivateFn } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { ConfirmService } from '../../ui/confirm-dialog/confirm.service';
 
 export interface HasUnsavedChanges {
@@ -8,10 +9,11 @@ export interface HasUnsavedChanges {
 
 export const unsavedChangesGuard: CanDeactivateFn<HasUnsavedChanges> = (component) => {
   if (component.isDirty && component.isDirty()) {
+    const transloco = inject(TranslocoService);
     return inject(ConfirmService).confirm({
-      title: 'Unsaved changes',
-      message: 'You have unsaved changes. Are you sure you want to leave?',
-      confirmLabel: 'Leave',
+      title: transloco.translate('panel.confirm.unsaved'),
+      message: transloco.translate('panel.confirm.unsavedMessage'),
+      confirmLabel: transloco.translate('panel.confirm.leave'),
     });
   }
   return true;

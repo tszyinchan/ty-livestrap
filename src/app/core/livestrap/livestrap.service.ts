@@ -1,5 +1,7 @@
 import { Injectable, NgZone, inject, signal } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { RealtimeChannel } from '@supabase/supabase-js';
+import { elementLabelKey } from '../i18n/panel-labels';
 import { AuthService } from '../auth/auth.service';
 import { RecordStatus } from '../models/status.enum';
 import { NotificationService } from '../notification/notification.service';
@@ -65,6 +67,7 @@ export class LivestrapService {
   private supabase = inject(SupabaseService).client;
   private auth = inject(AuthService);
   private notification = inject(NotificationService);
+  private readonly transloco = inject(TranslocoService);
   private zone = inject(NgZone);
   private overlayListenChannel: RealtimeChannel | null = null;
   private overlaySendChannels = new Map<string, RealtimeChannel>();
@@ -192,7 +195,7 @@ export class LivestrapService {
         this.loading.set(false);
       });
     } catch (error: unknown) {
-      this.notification.handleError('Fetch packages failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.fetchPackages'), error);
       this.zone.run(() => this.loading.set(false));
     }
   }
@@ -244,7 +247,7 @@ export class LivestrapService {
         };
       });
     } catch (error: unknown) {
-      this.notification.handleError('Fetch package failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.fetchPackage'), error);
       return this.zone.run(() => {
         this.loading.set(false);
         return null;
@@ -290,10 +293,7 @@ export class LivestrapService {
 
     const userId = this.auth.userId();
     if (!userId) {
-      this.notification.handleError(
-        'Save package failed',
-        new Error('Not signed in'),
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.notSignedIn'));
       return null;
     }
 
@@ -463,7 +463,9 @@ export class LivestrapService {
         ]);
         this.loading.set(false);
         if (!options?.quiet) {
-          this.notification.showSuccess(isNew ? 'Package created' : 'On air');
+          this.notification.showSuccess(
+            this.transloco.translate(isNew ? 'panel.toast.packageCreated' : 'panel.toast.onAir'),
+          );
         }
         if (publishPackage) {
           void this.publishOverlayOutputs(
@@ -474,7 +476,7 @@ export class LivestrapService {
         return { packageId, package: saved, layers: savedLayers };
       });
     } catch (error: unknown) {
-      this.notification.handleError('Save package failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.savePackage'), error);
       return this.zone.run(() => {
         this.loading.set(false);
         return null;
@@ -504,7 +506,7 @@ export class LivestrapService {
           list.filter((layer) => layer.package_id !== id),
         );
         this.loading.set(false);
-        this.notification.showSuccess('Package deleted');
+        this.notification.showSuccess(this.transloco.translate('panel.toast.packageDeleted'));
         if (removed) {
           void this.publishOverlayOutputs(
             removed.public_token,
@@ -514,7 +516,7 @@ export class LivestrapService {
         return true;
       });
     } catch (error: unknown) {
-      this.notification.handleError('Delete package failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.deletePackage'), error);
       return this.zone.run(() => {
         this.loading.set(false);
         return false;
@@ -842,7 +844,7 @@ export class LivestrapService {
       }
       return true;
     } catch (error: unknown) {
-      this.notification.handleError('Layer update failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.layerUpdate'), error);
       return false;
     } finally {
       this.layerContentPersistInFlight.delete(clientId);
@@ -1028,7 +1030,7 @@ export class LivestrapService {
       ]);
       return true;
     } catch (error: unknown) {
-      this.notification.handleError('Cue subtitle failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.cueSubtitle'), error);
       return false;
     }
   }
@@ -1092,7 +1094,7 @@ export class LivestrapService {
       ]);
       return true;
     } catch (error: unknown) {
-      this.notification.handleError('Cue fade failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.cueFade'), error);
       return false;
     }
   }
@@ -1106,19 +1108,18 @@ export class LivestrapService {
       (row) => row.clientId === source.clientId,
     );
     if (index < 0) {
-      this.notification.handleError(
-        'Copy layer',
-        'That layer is not in this package.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.copyLayerMissing'));
       return null;
     }
     const copy = duplicateLayerDraft(source, index + 1);
+    const copiedFrom = source.name?.trim() || this.transloco.translate(elementLabelKey(source.element_type));
+    copy.name = this.transloco.translate('panel.layer.copyName', { name: copiedFrom });
     this.draftLayers.update((list) => {
       const next = [...list];
       next.splice(index + 1, 0, copy);
       return next.map((row, sortOrder) => ({ ...row, sort_order: sortOrder }));
     });
-    this.notification.showSuccess('Layer copied');
+    this.notification.showSuccess(this.transloco.translate('panel.toast.layerCopied'));
     return copy;
   }
 
@@ -1130,10 +1131,7 @@ export class LivestrapService {
       (pkg) => pkg.id === targetPackageId,
     );
     if (!target) {
-      this.notification.handleError(
-        'Copy layer',
-        'That package is not in the list.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.copyTargetMissing'));
       return null;
     }
 
@@ -1176,11 +1174,13 @@ export class LivestrapService {
         void this.publishOverlayOutputs(target.public_token, [
           saved.public_token,
         ]);
-        this.notification.showSuccess(`Copied to ${target.name}`);
+        this.notification.showSuccess(
+          this.transloco.translate('panel.toast.copiedTo', { name: target.name }),
+        );
         return saved;
       });
     } catch (error: unknown) {
-      this.notification.handleError('Copy layer failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.copyLayer'), error);
       return this.zone.run(() => {
         this.loading.set(false);
         return null;
@@ -1195,10 +1195,7 @@ export class LivestrapService {
     // Members only. The bucket policy is the real check; this avoids a raw
     // "row-level security" error for a guest.
     if (!this.auth.hasAccess()) {
-      this.notification.handleError(
-        'Logo upload failed',
-        'Uploading an image needs a member account. Guests can use built-in images only.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.memberUpload'));
       return null;
     }
     const ext = file.type === 'image/webp' ? 'webp' : 'png';
@@ -1218,7 +1215,7 @@ export class LivestrapService {
         .getPublicUrl(path);
       return data.publicUrl;
     } catch (error: unknown) {
-      this.notification.handleError('Logo upload failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.logoUpload'), error);
       return null;
     }
   }
@@ -1292,7 +1289,7 @@ export class LivestrapService {
         );
       }
     } catch (error: unknown) {
-      this.notification.handleError('Cue subtitle failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.cueSubtitle'), error);
     }
   }
 
@@ -1380,7 +1377,7 @@ export class LivestrapService {
         );
       }
     } catch (error: unknown) {
-      this.notification.handleError('Title air failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.titleAir'), error);
     }
   }
 

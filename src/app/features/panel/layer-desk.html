@@ -1,26 +1,25 @@
+<ng-container *transloco="let t">
 @if (layer(); as layer) {
   <!-- Settings page: shared by Title and every other Layer. Layer-level Copy / Delete live only here. -->
   <ng-template #settingsTpl>
     <div class="ls-settings-body">
       <section class="ls-sec ls-layer-name">
-        <h3 class="ls-block-title">Layer name</h3>
+        <h3 class="ls-block-title">{{ t('panel.layer.name') }}</h3>
         <input
           type="text"
           [(ngModel)]="layer.name"
           (ngModelChange)="touchPreview()"
           [placeholder]="elementLabel(layer.element_type)"
-          aria-label="Layer name"
+          [attr.aria-label]="t('panel.layer.name')"
         />
       </section>
       <section class="ls-sec">
-        <h3 class="ls-block-title">Layer Look</h3>
-        <app-segmented label="Layer Look" [options]="lookOptions" [value]="layer.look" (valueChange)="onLayerLookToggle($event)" />
-        <p class="ls-hint">
-          This layer’s own color (color or black and white). Package Look is the master bus: setting the package to black and white greys every layer.
-        </p>
+        <h3 class="ls-block-title">{{ t('panel.layer.look') }}</h3>
+        <app-segmented [label]="t('panel.layer.lookGroup')" [options]="lookOptions()" [value]="layer.look" (valueChange)="onLayerLookToggle($event)" />
+        <p class="ls-hint">{{ t('panel.layer.lookHint') }}</p>
       </section>
       <section class="ls-sec">
-        <h3 class="ls-block-title">Copy to package</h3>
+        <h3 class="ls-block-title">{{ t('panel.layer.copyTo') }}</h3>
         <div class="ls-inline">
           <select
             class="ls-copy-select"
@@ -28,9 +27,9 @@
             [ngModel]="copyTargetId()"
             (ngModelChange)="copyTargetId.set($event)"
             (appWheelChange)="copyTargetId.set($event)"
-            aria-label="Copy to package"
+            [attr.aria-label]="t('panel.layer.copyTo')"
           >
-            <option value="">Choose…</option>
+            <option value="">{{ t('panel.layer.choose') }}</option>
             @for (pkg of copyTargets(); track pkg.id) {
               <option [value]="pkg.id">{{ pkg.label }}</option>
             }
@@ -42,12 +41,12 @@
             [disabled]="!copyTargetId() || livestrap.loading()"
             (click)="copyToPackage()"
           >
-            Copy
+            {{ t('panel.layer.copy') }}
           </button>
         </div>
       </section>
       <section class="ls-sec">
-        <h3 class="ls-block-title">Layer OBS</h3>
+        <h3 class="ls-block-title">{{ t('panel.layer.obs') }}</h3>
         <div class="ls-inline">
           <button appBtn
            
@@ -57,12 +56,12 @@
             (click)="copyLayerOutput(layer)"
           >
             <app-icon name="copy" size="sm" />
-            Copy layer OBS
+            {{ t('panel.layer.copyObs') }}
           </button>
         </div>
       </section>
       <section class="ls-sec ls-danger-zone">
-        <h3 class="ls-block-title">Danger zone</h3>
+        <h3 class="ls-block-title">{{ t('panel.layer.danger') }}</h3>
         <div class="ls-inline">
           <button appBtn variant="danger"
            
@@ -70,7 +69,7 @@
             
             (click)="removeLayer(layer)"
           >
-            Delete layer
+            {{ t('panel.layer.delete') }}
           </button>
         </div>
       </section>
@@ -80,7 +79,7 @@
   <!-- ① Place: a Background image block (Clock / Weather / Breaking / Ticker / Finance). -->
   <ng-template #backgroundTpl>
     <div class="ls-place-block">
-      <h4 class="ls-word-title">Background</h4>
+      <h4 class="ls-word-title">{{ t('panel.layer.background') }}</h4>
       <div class="ls-inline ls-source-pick">
         <button appBtn
          
@@ -88,7 +87,7 @@
           
           (click)="bgFile.click()"
         >
-          Choose local image
+          {{ t('panel.layer.chooseImage') }}
         </button>
         <input
           #bgFile
@@ -107,7 +106,7 @@
             
             (click)="clearBackground(layer)"
           >
-            Clear
+            {{ t('panel.layer.clear') }}
           </button>
         }
       </div>
@@ -116,13 +115,13 @@
         type="text"
         [ngModel]="layer.payload.background?.imageUrl ?? ''"
         (ngModelChange)="onBackgroundUrl(layer, $event)"
-        placeholder="Optional image URL"
-        aria-label="Background image URL"
+        [placeholder]="t('panel.layer.imageUrl')"
+        [attr.aria-label]="t('panel.layer.imageUrlLabel')"
       />
-      <h4 class="ls-word-title">Background place</h4>
+      <h4 class="ls-word-title">{{ t('panel.layer.bgPlace') }}</h4>
       <div class="ls-place-row">
         <app-anchor-grid
-          label="Background anchor"
+          [label]="t('panel.layer.bgAnchor')"
           [value]="backgroundView(layer).anchor"
           (picked)="onBackgroundAnchor(layer, $event)"
         />
@@ -130,7 +129,7 @@
           @if (backgroundIgnores(layer, 'x')) {
             <label class="ls-field">
               <span>{{ backgroundAxisLabel(layer, 'x') }}</span>
-              <input type="text" value="—" disabled aria-label="Background X is ignored when centered" />
+              <input type="text" value="—" disabled [attr.aria-label]="t('panel.layer.bgXIgnored')" />
             </label>
           } @else {
             <label class="ls-field">
@@ -151,7 +150,7 @@
           @if (backgroundIgnores(layer, 'y')) {
             <label class="ls-field">
               <span>{{ backgroundAxisLabel(layer, 'y') }}</span>
-              <input type="text" value="—" disabled aria-label="Background Y is ignored when centered" />
+              <input type="text" value="—" disabled [attr.aria-label]="t('panel.layer.bgYIgnored')" />
             </label>
           } @else {
             <label class="ls-field">
@@ -170,7 +169,7 @@
             </label>
           }
           <label class="ls-field">
-            <span>Scale</span>
+            <span>{{ t('panel.layer.scale') }}</span>
             <input
               type="number"
               appWheel
@@ -195,7 +194,7 @@
         >
           <span class="ls-switch-thumb"></span>
         </button>
-        <span class="ls-outline-label">Outline</span>
+        <span class="ls-outline-label">{{ t('panel.layer.outline') }}</span>
       </div>
     </div>
   </ng-template>
@@ -205,7 +204,7 @@
     @if (ignoresAxis(layer, 'x')) {
       <label class="ls-field">
         <span>{{ placeAxisLabel(layer, 'x') }}</span>
-        <input type="text" value="—" disabled aria-label="X is ignored when centered" />
+        <input type="text" value="—" disabled [attr.aria-label]="t('panel.layer.xIgnored')" />
       </label>
     } @else {
       <label class="ls-field">
@@ -226,7 +225,7 @@
     @if (ignoresAxis(layer, 'y')) {
       <label class="ls-field">
         <span>{{ placeAxisLabel(layer, 'y') }}</span>
-        <input type="text" value="—" disabled aria-label="Y is ignored when centered" />
+        <input type="text" value="—" disabled [attr.aria-label]="t('panel.layer.yIgnored')" />
       </label>
     } @else {
       <label class="ls-field">
@@ -248,16 +247,16 @@
 
   <!-- ① Place: Align (Subtitle / Clock / Weather). -->
   <ng-template #alignTpl>
-    <app-segmented label="Text alignment" [options]="alignOptions" [value]="subtitleAlign(layer)" (valueChange)="onAlignToggle(layer, $event)" />
+    <app-segmented [label]="t('panel.layer.alignGroup')" [options]="alignOptions()" [value]="subtitleAlign(layer)" (valueChange)="onAlignToggle(layer, $event)" />
   </ng-template>
 
   <!-- 3. Layer transition: Fade / Cut + ms for the Layer's own transition (not Package Appear). -->
   <ng-template #transitionTpl>
     <div class="ls-inline ls-fade-row">
-      <app-segmented label="Fade or cut" [options]="[{ value: 'fade', label: 'Fade' }, { value: 'cut', label: 'Cut' }]" [value]="isCueCut(layer) ? 'cut' : 'fade'" (valueChange)="onCueAppearToggle(layer, $event)" />
+      <app-segmented [label]="t('panel.layer.fadeOrCut')" [options]="fadeCutOptions()" [value]="isCueCut(layer) ? 'cut' : 'fade'" (valueChange)="onCueAppearToggle(layer, $event)" />
       @if (!isCueCut(layer)) {
         <label class="ls-field ls-ms-field">
-          <span>ms</span>
+          <span>{{ t('panel.edit.ms') }}</span>
           <input
             type="number"
             appWheel
@@ -282,7 +281,7 @@
                 [class.selected]="cueDurationMs(layer) === ms"
                 (click)="onCueDurationMsChange(layer, ms)"
               >
-                {{ ms }}ms
+                {{ presetLabel(ms) }}
               </button>
             }
           </div>
@@ -317,8 +316,8 @@
   </section>
   } @else {
   <section class="ls-layer-form">
-    <div class="vb-tabs vb-big" role="tablist" aria-label="Layer desk">
-      @for (tab of deskTabs; track tab.value) {
+    <div class="vb-tabs vb-big" role="tablist" [attr.aria-label]="t('panel.layer.desk')">
+      @for (tab of deskTabs(); track tab.value) {
         <button
           type="button"
           class="vb-tab"
@@ -354,20 +353,20 @@
                
                 (click)="toggleMonitor()"
               >
-                {{ monitorCollapsed() ? 'Show monitor' : 'Hide monitor' }}
+                {{ monitorCollapsed() ? t('panel.layer.showMonitor') : t('panel.layer.hideMonitor') }}
               </button>
 
               <!-- On air controls -->
               @if (layer.element_type === Subtitle) {
                 <section class="ls-sec ls-live">
-                  <h3 class="ls-block-title">On air — Cue</h3>
+                  <h3 class="ls-block-title">{{ t('panel.layer.cueTitle') }}</h3>
                   <div class="ls-inline">
                     <button appBtn iconOnly
                      
                       type="button"
                       
-                      title="Cue up"
-                      aria-label="Cue up"
+                      [title]="t('panel.layer.cueUp')"
+                      [attr.aria-label]="t('panel.layer.cueUp')"
                       (click)="cue(-1)"
                     >
                       <app-icon name="chevron-up" size="sm" />
@@ -376,8 +375,8 @@
                      
                       type="button"
                       
-                      title="Cue down"
-                      aria-label="Cue down"
+                      [title]="t('panel.layer.cueDown')"
+                      [attr.aria-label]="t('panel.layer.cueDown')"
                       (click)="cue(1)"
                     >
                       <app-icon name="chevron-down" size="sm" />
@@ -389,17 +388,17 @@
                       [class.selected]="layer.payload.index === null"
                       (click)="blankAir()"
                     >
-                      Blank
+                      {{ t('panel.layer.blank') }}
                     </button>
                   </div>
                   @if (!packageId) {
-                    <p class="ls-hint">Save the package once so cue goes to OBS.</p>
+                    <p class="ls-hint">{{ t('panel.layer.cueNeedsPackage') }}</p>
                   }
                 </section>
               } @else if (layer.element_type === Clock) {
                 <section class="ls-sec ls-live">
-                  <h3 class="ls-block-title">On air — Clock</h3>
-                  <app-segmented label="Clock mode" [options]="[{ value: 'live', label: 'Live' }, { value: 'custom', label: 'Custom' }]" [value]="clockOf(layer).mode" (valueChange)="onClockMode(layer, $event)" />
+                  <h3 class="ls-block-title">{{ t('panel.layer.clockTitle') }}</h3>
+                  <app-segmented [label]="t('panel.layer.clockMode')" [options]="clockModeOptions()" [value]="clockOf(layer).mode" (valueChange)="onClockMode(layer, $event)" />
                   @if (clockOf(layer).mode === 'custom') {
                     <div class="ls-clock-push">
                       <input
@@ -407,7 +406,7 @@
                         step="1"
                         [ngModel]="clockDraft()"
                         (ngModelChange)="clockDraft.set($event)"
-                        aria-label="Custom time"
+                        [attr.aria-label]="t('panel.layer.customTime')"
                       />
                       <button appBtn
                        
@@ -415,7 +414,7 @@
                         
                         (click)="useClockNow(layer)"
                       >
-                        Use now
+                        {{ t('panel.layer.useNow') }}
                       </button>
                       <button appBtn variant="primary"
                        
@@ -424,24 +423,25 @@
                         
                         (click)="pushClock(layer)"
                       >
-                        Push
+                        {{ t('panel.layer.push') }}
                       </button>
                     </div>
-                    <p class="ls-hint">Push sends this time, then it counts up each second.</p>
+                    <p class="ls-hint">{{ clockReadout(layer) }}</p>
+                    <p class="ls-hint">{{ t('panel.layer.clockHint') }}</p>
                   }
                 </section>
               } @else if (layer.element_type === Weather) {
                 <section class="ls-sec ls-live">
-                  <h3 class="ls-block-title">On air — Weather</h3>
-                  <p class="ls-hint">{{ weatherOf(layer).location?.name || 'No place' }}</p>
+                  <h3 class="ls-block-title">{{ t('panel.layer.weatherTitle') }}</h3>
+                  <p class="ls-hint">{{ weatherOf(layer).location?.name || t('panel.layer.noPlace') }}</p>
                   <div class="ls-inline ls-place-search">
                     <input
                       type="text"
                       [ngModel]="placeQuery()"
                       (ngModelChange)="placeQuery.set($event)"
                       (keydown.enter)="searchPlaces()"
-                      placeholder="City, anywhere"
-                      aria-label="Place"
+                      [placeholder]="t('panel.layer.placePlaceholder')"
+                      [attr.aria-label]="t('panel.layer.place')"
                     />
                     <button appBtn
                      
@@ -449,7 +449,7 @@
                       
                       (click)="searchPlaces()"
                     >
-                      Search
+                      {{ t('panel.layer.search') }}
                     </button>
                   </div>
                   @if (placeResults().length) {
@@ -462,16 +462,16 @@
                     </div>
                   }
                   <div class="ls-field">
-                    <span>Temperature</span>
-                    <app-segmented label="Temperature unit" [options]="weatherUnits" [value]="weatherOf(layer).unitMode" (valueChange)="onWeatherUnit(layer, $event)" />
+                    <span>{{ t('panel.layer.temperature') }}</span>
+                    <app-segmented [label]="t('panel.layer.temperatureUnit')" [options]="weatherUnits()" [value]="weatherOf(layer).unitMode" (valueChange)="onWeatherUnit(layer, $event)" />
                   </div>
                 </section>
               } @else if (layer.element_type === Breaking) {
                 <section class="ls-sec ls-live">
-                  <h3 class="ls-block-title">On air — Timing</h3>
+                  <h3 class="ls-block-title">{{ t('panel.layer.timingTitle') }}</h3>
                   <div class="ls-fields">
                     <label class="ls-field">
-                      <span>Seconds each</span>
+                      <span>{{ t('panel.layer.secondsEach') }}</span>
                       <input
                         type="number"
                         appWheel
@@ -486,15 +486,15 @@
                       />
                     </label>
                   </div>
-                  <p class="ls-hint">One line stays up. Several lines loop. Height is fixed, so a longer line uses smaller type.</p>
+                  <p class="ls-hint">{{ t('panel.layer.breakingHint') }}</p>
                 </section>
               } @else if (layer.element_type === Ticker) {
                 <section class="ls-sec ls-live">
-                  <h3 class="ls-block-title">On air — Crawl</h3>
-                  <app-segmented label="Crawl direction" [options]="[{ value: 'horizontal', label: 'Left' }, { value: 'vertical', label: 'Up' }]" [value]="tickerOf(layer).direction" (valueChange)="onTickerDirection(layer, $event)" />
+                  <h3 class="ls-block-title">{{ t('panel.layer.crawlTitle') }}</h3>
+                  <app-segmented [label]="t('panel.layer.direction')" [options]="tickerDirectionOptions()" [value]="tickerOf(layer).direction" (valueChange)="onTickerDirection(layer, $event)" />
                   <div class="ls-fields">
                     <label class="ls-field">
-                      <span>Speed</span>
+                      <span>{{ t('panel.layer.speed') }}</span>
                       <input
                         type="number"
                         appWheel
@@ -509,7 +509,7 @@
                       />
                     </label>
                     <label class="ls-field">
-                      <span>Gap (em)</span>
+                      <span>{{ t('panel.layer.gapEm') }}</span>
                       <input
                         type="number"
                         appWheel
@@ -524,7 +524,7 @@
                       />
                     </label>
                     <label class="ls-field">
-                      <span>Fade width (%)</span>
+                      <span>{{ t('panel.layer.fadeWidth') }}</span>
                       <input
                         type="number"
                         appWheel
@@ -549,7 +549,7 @@
                       >
                         <span class="ls-switch-thumb"></span>
                       </button>
-                      <span class="ls-outline-label">{{ tickerOf(layer).direction === 'vertical' ? 'Fade top' : 'Fade left' }}</span>
+                      <span class="ls-outline-label">{{ tickerOf(layer).direction === 'vertical' ? t('panel.layer.fadeTop') : t('panel.layer.fadeLeft') }}</span>
                     </span>
                     <span class="ls-outline-row">
                       <button
@@ -562,23 +562,23 @@
                       >
                         <span class="ls-switch-thumb"></span>
                       </button>
-                      <span class="ls-outline-label">{{ tickerOf(layer).direction === 'vertical' ? 'Fade bottom' : 'Fade right' }}</span>
+                      <span class="ls-outline-label">{{ tickerOf(layer).direction === 'vertical' ? t('panel.layer.fadeBottom') : t('panel.layer.fadeRight') }}</span>
                     </span>
                   </div>
                   @if (tickerOf(layer).direction === 'vertical') {
-                    <p class="ls-hint">Speed is percent of the Stage height per second. Characters stand upright, one per cell, and move up. Letters and digits do the same. Line height is the gap between cells.</p>
+                    <p class="ls-hint">{{ t('panel.layer.tickerUpHint') }}</p>
                   } @else {
-                    <p class="ls-hint">Speed is percent of the Stage width per second. The fade sits on the text window only.</p>
+                    <p class="ls-hint">{{ t('panel.layer.tickerSideHint') }}</p>
                   }
                 </section>
               } @else if (layer.element_type === Finance) {
                 <section class="ls-sec ls-live">
-                  <h3 class="ls-block-title">On air — Finance</h3>
-                  <app-segmented label="Finance display" [options]="[{ value: 'crawl', label: 'Crawl' }, { value: 'cycle', label: 'One by one' }]" [value]="financeOf(layer).mode" (valueChange)="onFinanceMode(layer, $event)" />
+                  <h3 class="ls-block-title">{{ t('panel.layer.financeTitle') }}</h3>
+                  <app-segmented [label]="t('panel.layer.financeDisplay')" [options]="financeModeOptions()" [value]="financeOf(layer).mode" (valueChange)="onFinanceMode(layer, $event)" />
                   @if (financeOf(layer).mode === 'crawl') {
                     <div class="ls-fields">
                       <label class="ls-field">
-                        <span>Speed</span>
+                        <span>{{ t('panel.layer.speed') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -593,7 +593,7 @@
                         />
                       </label>
                       <label class="ls-field">
-                        <span>Gap (em)</span>
+                        <span>{{ t('panel.layer.gapEm') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -608,7 +608,7 @@
                         />
                       </label>
                       <label class="ls-field">
-                        <span>Fade width (%)</span>
+                        <span>{{ t('panel.layer.fadeWidth') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -633,7 +633,7 @@
                         >
                           <span class="ls-switch-thumb"></span>
                         </button>
-                        <span class="ls-outline-label">Fade left</span>
+                        <span class="ls-outline-label">{{ t('panel.layer.fadeLeft') }}</span>
                       </span>
                       <span class="ls-outline-row">
                         <button
@@ -646,14 +646,14 @@
                         >
                           <span class="ls-switch-thumb"></span>
                         </button>
-                        <span class="ls-outline-label">Fade right</span>
+                        <span class="ls-outline-label">{{ t('panel.layer.fadeRight') }}</span>
                       </span>
                     </div>
-                    <p class="ls-hint">Speed, gap, and fade use the same crawl as Ticker. This layer scrolls the Hong Kong board. Switching mode resets Place.</p>
+                    <p class="ls-hint">{{ t('panel.layer.financeCrawlHint') }}</p>
                   } @else {
                     <div class="ls-fields">
                       <label class="ls-field">
-                        <span>Seconds each</span>
+                        <span>{{ t('panel.layer.secondsEach') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -668,11 +668,11 @@
                         />
                       </label>
                     </div>
-                    <p class="ls-hint">One index or rate stays up, then fades to the next. The clock is the same slot as Breaking. Switching mode resets Place.</p>
+                    <p class="ls-hint">{{ t('panel.layer.financeCycleHint') }}</p>
                   }
                   <div class="ls-field">
-                    <span>Rise</span>
-                    <app-segmented label="Rise colour" [options]="[{ value: 'red', label: 'Red up' }, { value: 'green', label: 'Green up' }]" [value]="financeOf(layer).rise" (valueChange)="onFinanceRise(layer, $event)" />
+                    <span>{{ t('panel.layer.rise') }}</span>
+                    <app-segmented [label]="t('panel.layer.riseGroup')" [options]="riseOptions()" [value]="financeOf(layer).rise" (valueChange)="onFinanceRise(layer, $event)" />
                   </div>
                 </section>
               }
@@ -682,12 +682,9 @@
               @switch (layer.element_type) {
                 @case (Logo) {
                   <section class="ls-sec">
-                    <h3 class="ls-block-title">Source — image</h3>
+                    <h3 class="ls-block-title">{{ t('panel.layer.imageTitle') }}</h3>
                     @if (isEmbeddedLogo(layer)) {
-                      <p class="ls-hint">
-                        This leftover embedded image will not save. Use Choose local
-                        image.
-                      </p>
+                      <p class="ls-hint">{{ t('panel.layer.embedded') }}</p>
                     }
                     <div class="ls-inline ls-source-pick">
                       <button appBtn
@@ -696,7 +693,7 @@
                         
                         (click)="logoFileInput.click()"
                       >
-                        Choose local image
+                        {{ t('panel.layer.chooseImage') }}
                       </button>
                       <input
                         #logoFileInput
@@ -715,16 +712,16 @@
                         type="text"
                         [(ngModel)]="layer.payload.imageUrl"
                         (ngModelChange)="onImageUrlChange(layer)"
-                        placeholder="/icons/3d/apps.png or https://…"
-                        aria-label="Image URL"
+                        [placeholder]="t('panel.layer.logoUrl')"
+                        [attr.aria-label]="t('panel.layer.logoUrlLabel')"
                       />
                     }
                   </section>
                 }
                 @case (Subtitle) {
                   <section class="ls-sec">
-                    <h3 class="ls-block-title">Cue list</h3>
-                    <div class="ls-queue" role="listbox" aria-label="Caption queue">
+                    <h3 class="ls-block-title">{{ t('panel.layer.cueList') }}</h3>
+                    <div class="ls-queue" role="listbox" [attr.aria-label]="t('panel.layer.captionQueue')">
                       @for (line of layer.payload.lines; track $index) {
                         <button
                           type="button"
@@ -748,12 +745,12 @@
                     </div>
                   </section>
                   <section class="ls-sec ls-sub-source">
-                    <h3 class="ls-block-title">Add content</h3>
+                    <h3 class="ls-block-title">{{ t('panel.layer.addContent') }}</h3>
                     <div class="ls-quick-input-box">
                       <input
                         type="text"
                         class="ls-sub-text-input"
-                        placeholder="Type caption (Enter = Append, Ctrl+Enter = Air)..."
+                        [placeholder]="t('panel.layer.captionPlaceholder')"
                         [(ngModel)]="quickInputText"
                         (keydown.enter)="onQuickInputEnter($event, layer)"
                       />
@@ -764,9 +761,9 @@
                           
                           [disabled]="!quickInputText.trim()"
                           (click)="appendQuickText(layer)"
-                          title="Append to bottom of queue"
+                          [title]="t('panel.layer.appendTitle')"
                         >
-                          Append
+                          {{ t('panel.layer.append') }}
                         </button>
                         <button appBtn
                          
@@ -774,9 +771,9 @@
                           
                           [disabled]="!quickInputText.trim()"
                           (click)="insertQuickText(layer)"
-                          title="Insert after current cursor"
+                          [title]="t('panel.layer.insertTitle')"
                         >
-                          Insert
+                          {{ t('panel.layer.insert') }}
                         </button>
                         <button appBtn variant="primary"
                          
@@ -785,20 +782,20 @@
                           
                           [disabled]="!quickInputText.trim()"
                           (click)="airNowQuickText(layer)"
-                          title="Insert and air immediately"
+                          [title]="t('panel.layer.airNowTitle')"
                         >
-                          Air Now
+                          {{ t('panel.layer.airNow') }}
                         </button>
                       </div>
                     </div>
                     <div class="ls-inline ls-source-actions">
-                      <span class="ls-kicker">Source</span>
+                      <span class="ls-kicker">{{ t('panel.layer.source') }}</span>
                       <button appBtn iconOnly
                        
                         type="button"
                         
-                        title="Paste script from clipboard"
-                        aria-label="Paste script"
+                        [title]="t('panel.layer.paste')"
+                        [attr.aria-label]="t('panel.layer.pasteLabel')"
                         (click)="pasteScript()"
                       >
                         <app-icon name="clipboard" size="sm" />
@@ -809,7 +806,7 @@
                         
                         (click)="scriptFileInput.click()"
                       >
-                        Load .txt / .srt
+                        {{ t('panel.layer.loadScript') }}
                       </button>
                       <input
                         #scriptFileInput
@@ -823,38 +820,38 @@
                         type="button"
                         
                         [disabled]="layer.payload.lines.length === 0"
-                        title="Clear caption queue"
+                        [title]="t('panel.layer.clearQueue')"
                         (click)="clearQueue(layer)"
                       >
-                        Clear
+                        {{ t('panel.layer.clear') }}
                       </button>
                     </div>
                   </section>
                 }
                 @case (Clock) {
                   <section class="ls-sec">
-                    <h3 class="ls-block-title">Format</h3>
+                    <h3 class="ls-block-title">{{ t('panel.layer.format') }}</h3>
                     <div class="ls-fields">
                       <label class="ls-field ls-wide-field">
-                        <span>Pattern</span>
+                        <span>{{ t('panel.layer.pattern') }}</span>
                         <select
                           [ngModel]="clockFormatValue(layer)"
                           (ngModelChange)="onClockFormat(layer, $event)"
                         >
-                          @for (option of clockFormats; track option.value) {
+                          @for (option of clockFormats(); track option.value) {
                             <option [value]="option.value">{{ option.label }}</option>
                           }
-                          <option [value]="clockFormatCustom">Custom pattern…</option>
+                          <option [value]="clockFormatCustom">{{ t('panel.layer.customPattern') }}</option>
                         </select>
                       </label>
                       @if (clockOf(layer).mode === 'live') {
                         <label class="ls-field ls-wide-field">
-                          <span>Timezone</span>
+                          <span>{{ t('panel.layer.timezone') }}</span>
                           <select
                             [ngModel]="clockOf(layer).timeZone"
                             (ngModelChange)="clockOf(layer).timeZone = $event; touchPreview()"
                           >
-                            @for (option of clockZones; track option.value) {
+                            @for (option of clockZones(); track option.value) {
                               <option [value]="option.value">{{ option.label }}</option>
                             }
                           </select>
@@ -867,13 +864,13 @@
                         type="text"
                         [ngModel]="clockOf(layer).format"
                         (ngModelChange)="clockOf(layer).format = $event; touchPreview()"
-                        placeholder="yyyy-MM-dd HH:mm:ss"
-                        aria-label="Custom pattern"
+                        [placeholder]="t('panel.layer.patternPlaceholder')"
+                        [attr.aria-label]="t('panel.layer.customPatternLabel')"
                       />
                     }
                     <div class="ls-field">
-                      <span>Language</span>
-                      <app-segmented label="Clock language" [options]="clockLocales" [value]="clockOf(layer).locale" (valueChange)="onClockLocale(layer, $event)" />
+                      <span>{{ t('panel.layer.language') }}</span>
+                      <app-segmented [label]="t('panel.layer.clockLanguage')" [options]="clockLocales()" [value]="clockOf(layer).locale" (valueChange)="onClockLocale(layer, $event)" />
                     </div>
                   </section>
                 }
@@ -896,8 +893,8 @@
                 @case (Finance) {
                   <section class="ls-sec">
                     @if (financeOf(layer).mode === 'crawl') {
-                      <h3 class="ls-block-title">Board — blue chips</h3>
-                      <p class="ls-hint">Turn a name off to take it off the crawl. All start on. A code that is not in this list cannot be added. Prices refresh about once a minute.</p>
+                      <h3 class="ls-block-title">{{ t('panel.layer.boardTitle') }}</h3>
+                      <p class="ls-hint">{{ t('panel.layer.boardHint') }}</p>
                       <div class="ls-inline">
                         @for (item of financeBoard; track item.id) {
                           <span class="ls-outline-row">
@@ -916,9 +913,9 @@
                         }
                       </div>
                     } @else {
-                      <h3 class="ls-block-title">Show — indices and rates</h3>
-                      <p class="ls-hint">Turn on the ones to fade through. Rates are the day's mid price, in HKD. The yen rate is per 100 yen.</p>
-                      <h4 class="ls-word-title">Index</h4>
+                      <h3 class="ls-block-title">{{ t('panel.layer.showTitle') }}</h3>
+                      <p class="ls-hint">{{ t('panel.layer.showHint') }}</p>
+                      <h4 class="ls-word-title">{{ t('panel.layer.index') }}</h4>
                       <div class="ls-inline">
                         @for (item of financeIndices; track item.id) {
                           <span class="ls-outline-row">
@@ -936,7 +933,7 @@
                           </span>
                         }
                       </div>
-                      <h4 class="ls-word-title">Currency</h4>
+                      <h4 class="ls-word-title">{{ t('panel.layer.currency') }}</h4>
                       <div class="ls-inline">
                         @for (item of financeRates; track item.id) {
                           <span class="ls-outline-row">
@@ -966,23 +963,20 @@
           <div class="ls-style-page">
             <!-- ① Place -->
             <section class="ls-sec">
-              <h3 class="ls-block-title">1. Place (px)</h3>
+              <h3 class="ls-block-title">{{ t('panel.layer.placeTitle') }}</h3>
               @switch (layer.element_type) {
                 @case (Logo) {
-                  <p class="ls-hint">
-                    X and Y are inset from the Anchor edge (e.g. Top right + 5, 5 =
-                    5 from the right and top). A centered axis ignores its value.
-                  </p>
+                  <p class="ls-hint">{{ t('panel.layer.logoPlaceHint') }}</p>
                   <div class="ls-place-row">
                     <app-anchor-grid
-                      label="Anchor position"
+                      [label]="t('panel.layer.anchor')"
                       [value]="layer.layout.anchor"
                       (picked)="setAnchor(layer, $event)"
                     />
                     <div class="ls-fields ls-place-fields">
                       <ng-container *ngTemplateOutlet="xyTpl" />
                       <label class="ls-field">
-                        <span>Scale</span>
+                        <span>{{ t('panel.layer.scale') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -1006,20 +1000,20 @@
                     >
                       <span class="ls-switch-thumb"></span>
                     </button>
-                    <span class="ls-outline-label">Outline</span>
+                    <span class="ls-outline-label">{{ t('panel.layer.outline') }}</span>
                   </div>
                 }
                 @case (Subtitle) {
                   <div class="ls-place-row">
                     <app-anchor-grid
-                      label="Anchor position"
+                      [label]="t('panel.layer.anchor')"
                       [value]="layer.layout.anchor"
                       (picked)="setAnchor(layer, $event)"
                     />
                     <div class="ls-fields ls-place-fields">
                       <ng-container *ngTemplateOutlet="xyTpl" />
                       <label class="ls-field">
-                        <span>Scale</span>
+                        <span>{{ t('panel.layer.scale') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -1033,21 +1027,18 @@
                     </div>
                   </div>
                   <div class="ls-field">
-                    <span>Align</span>
+                    <span>{{ t('panel.place.align') }}</span>
                     <ng-container *ngTemplateOutlet="alignTpl" />
                   </div>
-                  <p class="ls-hint">
-                    Align puts the box's left / middle / right on the Anchor point.
-                    A centered axis ignores its value · Scale is type size.
-                  </p>
+                  <p class="ls-hint">{{ t('panel.layer.alignScaleHint') }}</p>
                 }
                 @case (Clock) {
                   <div class="ls-place-blocks">
                     <div class="ls-place-block">
-                      <h4 class="ls-word-title">Text place</h4>
+                      <h4 class="ls-word-title">{{ t('panel.place.textPlace') }}</h4>
                       <div class="ls-place-row">
                         <app-anchor-grid
-                          label="Text anchor"
+                          [label]="t('panel.layer.textAnchor')"
                           [value]="layer.layout.anchor"
                           (picked)="setAnchor(layer, $event)"
                         />
@@ -1056,7 +1047,7 @@
                         </div>
                       </div>
                       <div class="ls-field">
-                        <span>Align</span>
+                        <span>{{ t('panel.place.align') }}</span>
                         <ng-container *ngTemplateOutlet="alignTpl" />
                       </div>
                     </div>
@@ -1066,10 +1057,10 @@
                 @case (Weather) {
                   <div class="ls-place-blocks">
                     <div class="ls-place-block">
-                      <h4 class="ls-word-title">Text place</h4>
+                      <h4 class="ls-word-title">{{ t('panel.place.textPlace') }}</h4>
                       <div class="ls-place-row">
                         <app-anchor-grid
-                          label="Text anchor"
+                          [label]="t('panel.layer.textAnchor')"
                           [value]="layer.layout.anchor"
                           (picked)="setAnchor(layer, $event)"
                         />
@@ -1078,7 +1069,7 @@
                         </div>
                       </div>
                       <div class="ls-field">
-                        <span>Align</span>
+                        <span>{{ t('panel.place.align') }}</span>
                         <ng-container *ngTemplateOutlet="alignTpl" />
                       </div>
                     </div>
@@ -1088,17 +1079,17 @@
                 @case (Breaking) {
                   <div class="ls-place-blocks">
                     <div class="ls-place-block">
-                      <h4 class="ls-word-title">Text place</h4>
+                      <h4 class="ls-word-title">{{ t('panel.place.textPlace') }}</h4>
                       <div class="ls-place-row">
                         <app-anchor-grid
-                          label="Text anchor"
+                          [label]="t('panel.layer.textAnchor')"
                           [value]="layer.layout.anchor"
                           (picked)="setAnchor(layer, $event)"
                         />
                         <div class="ls-fields ls-place-fields">
                           <ng-container *ngTemplateOutlet="xyTpl" />
                           <label class="ls-field">
-                            <span>Height (px)</span>
+                            <span>{{ t('panel.place.height') }}</span>
                             <input
                               type="number"
                               appWheel
@@ -1121,10 +1112,10 @@
                 @case (Ticker) {
                   <div class="ls-place-blocks">
                     <div class="ls-place-block">
-                      <h4 class="ls-word-title">Text window (from the top left)</h4>
+                      <h4 class="ls-word-title">{{ t('panel.place.window') }}</h4>
                       <div class="ls-fields ls-place-fields">
                         <label class="ls-field">
-                          <span>X (px)</span>
+                          <span>{{ t('panel.place.x') }}</span>
                           <input
                             type="number"
                             appWheel
@@ -1139,7 +1130,7 @@
                           />
                         </label>
                         <label class="ls-field">
-                          <span>Y (px)</span>
+                          <span>{{ t('panel.place.y') }}</span>
                           <input
                             type="number"
                             appWheel
@@ -1155,7 +1146,7 @@
                         </label>
                         @if (tickerOf(layer).direction !== 'vertical') {
                           <label class="ls-field">
-                            <span>Width (px)</span>
+                            <span>{{ t('panel.place.width') }}</span>
                             <input
                               type="number"
                               appWheel
@@ -1171,7 +1162,7 @@
                           </label>
                         }
                         <label class="ls-field">
-                          <span>Height (px)</span>
+                          <span>{{ t('panel.place.height') }}</span>
                           <input
                             type="number"
                             appWheel
@@ -1186,7 +1177,7 @@
                           />
                         </label>
                       </div>
-                      <p class="ls-hint">X and Y are pixels from the top left of the 1920×1080 stage. Negative moves past that edge. Up uses Height as the column. Left uses Width as the bar.</p>
+                      <p class="ls-hint">{{ t('panel.place.tickerHint') }}</p>
                     </div>
                     <ng-container *ngTemplateOutlet="backgroundTpl" />
                   </div>
@@ -1195,10 +1186,10 @@
                   <div class="ls-place-blocks">
                   <div class="ls-place-block">
                   @if (financeOf(layer).mode === 'crawl') {
-                    <h4 class="ls-word-title">Text window (from the top left)</h4>
+                    <h4 class="ls-word-title">{{ t('panel.place.window') }}</h4>
                     <div class="ls-fields ls-place-fields">
                       <label class="ls-field">
-                        <span>X (px)</span>
+                        <span>{{ t('panel.place.x') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -1213,7 +1204,7 @@
                         />
                       </label>
                       <label class="ls-field">
-                        <span>Y (px)</span>
+                        <span>{{ t('panel.place.y') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -1228,7 +1219,7 @@
                         />
                       </label>
                       <label class="ls-field">
-                        <span>Width (px)</span>
+                        <span>{{ t('panel.place.width') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -1243,7 +1234,7 @@
                         />
                       </label>
                       <label class="ls-field">
-                        <span>Height (px)</span>
+                        <span>{{ t('panel.place.height') }}</span>
                         <input
                           type="number"
                           appWheel
@@ -1258,11 +1249,11 @@
                         />
                       </label>
                     </div>
-                    <p class="ls-hint">Same stage-pixel window as Ticker. Default is a full-width bar along the top.</p>
+                    <p class="ls-hint">{{ t('panel.place.financeWindowHint') }}</p>
                   } @else {
                     <div class="ls-place-row">
                       <app-anchor-grid
-                        label="Text anchor"
+                        [label]="t('panel.layer.textAnchor')"
                         [value]="layer.layout.anchor"
                         (picked)="setAnchor(layer, $event)"
                       />
@@ -1270,7 +1261,7 @@
                         <ng-container *ngTemplateOutlet="xyTpl" />
                       </div>
                     </div>
-                    <p class="ls-hint">The card sits on the Anchor point. Default is bottom right, above a bottom news crawl.</p>
+                    <p class="ls-hint">{{ t('panel.place.financeCardHint') }}</p>
                   }
                   </div>
                   <ng-container *ngTemplateOutlet="backgroundTpl" />
@@ -1281,10 +1272,10 @@
 
             <!-- ② Style -->
             <section class="ls-sec">
-              <h3 class="ls-block-title">2. Style (font px)</h3>
+              <h3 class="ls-block-title">{{ t('panel.layer.styleTitle') }}</h3>
               @switch (layer.element_type) {
                 @case (Logo) {
-                  <p class="ls-hint">Logo has no text style. Place and size are under Place (Scale).</p>
+                  <p class="ls-hint">{{ t('panel.layer.logoNoStyle') }}</p>
                 }
                 @case (Subtitle) {
                   @let subStyle = getSubtitleStyle(layer);
@@ -1309,7 +1300,7 @@
                 @case (Weather) {
                   <div class="ls-fields">
                     <label class="ls-field">
-                      <span>Temp to humidity (em)</span>
+                      <span>{{ t('panel.layer.gapHum') }}</span>
                       <input
                         type="number"
                         appWheel
@@ -1322,7 +1313,7 @@
                       />
                     </label>
                     <label class="ls-field">
-                      <span>Humidity to icon (em)</span>
+                      <span>{{ t('panel.layer.gapIcon') }}</span>
                       <input
                         type="number"
                         appWheel
@@ -1366,30 +1357,26 @@
 
             <!-- 3. Layer transition -->
             <section class="ls-sec">
-              <h3 class="ls-block-title">3. Layer transition</h3>
+              <h3 class="ls-block-title">{{ t('panel.layer.transitionTitle') }}</h3>
               @switch (layer.element_type) {
                 @case (Subtitle) {
                   <ng-container *ngTemplateOutlet="transitionTpl" />
-                  <p class="ls-hint">Cue fades belong to this layer, not Package Appear.</p>
+                  <p class="ls-hint">{{ t('panel.layer.cueFadeHint') }}</p>
                 }
                 @case (Breaking) {
                   <ng-container *ngTemplateOutlet="transitionTpl" />
-                  <p class="ls-hint">The fade between items belongs to this layer, not Package Appear.</p>
+                  <p class="ls-hint">{{ t('panel.layer.itemFadeHint') }}</p>
                 }
                 @case (Finance) {
                   @if (financeOf(layer).mode === 'cycle') {
                     <ng-container *ngTemplateOutlet="transitionTpl" />
-                    <p class="ls-hint">The fade between indices and rates belongs to this layer, not Package Appear.</p>
+                    <p class="ls-hint">{{ t('panel.layer.financeFadeHint') }}</p>
                   } @else {
-                    <p class="ls-hint">
-                      This layer has no transition of its own. It follows Package Appear in the package settings.
-                    </p>
+                    <p class="ls-hint">{{ t('panel.layer.noOwnTransition') }}</p>
                   }
                 }
                 @default {
-                  <p class="ls-hint">
-                    This layer has no transition of its own. It follows Package Appear in the package settings.
-                  </p>
+                  <p class="ls-hint">{{ t('panel.layer.noOwnTransition') }}</p>
                 }
               }
             </section>
@@ -1406,3 +1393,4 @@
   </section>
   }
 }
+</ng-container>

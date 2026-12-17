@@ -1,3 +1,4 @@
+<ng-container *transloco="let t">
 <div class="ls-panel">
   @if (item(); as pkg) {
     <!-- One monitor bar row: Package + mode | Preview, Take, Program | settings. -->
@@ -7,33 +8,33 @@
           <a
             class="ls-back"
             [routerLink]="returnUrl"
-            title="Back to package list"
-            aria-label="Back to package list"
+            [title]="t('panel.edit.back')"
+            [attr.aria-label]="t('panel.edit.back')"
           >
             <app-icon name="arrow-left" size="sm" />
           </a>
-          <span class="ls-title-label">Package:</span>
+          <span class="ls-title-label">{{ t('panel.edit.packageLabel') }}</span>
           <div class="ls-name-field">
             <input
               class="ls-name"
               appInput
               [(ngModel)]="pkg.name"
               [invalid]="nameTaken()"
-              placeholder="Station One, City Desk, Live show…"
-              aria-label="Package name"
+              [placeholder]="t('panel.edit.namePlaceholder')"
+              [attr.aria-label]="t('panel.edit.packageName')"
               [attr.aria-describedby]="nameTaken() ? 'panel-package-name-error' : null"
             />
             @if (nameTaken()) {
               <span id="panel-package-name-error" class="ls-name-error">
-                You already have a package with this name.
+                {{ t('panel.edit.nameTaken') }}
               </span>
             }
           </div>
         </div>
         <div class="ls-title-row">
           <app-segmented
-            label="Edit mode"
-            [options]="editModeOptions"
+            [label]="t('panel.edit.mode')"
+            [options]="editModeOptions()"
             [value]="editMode()"
             (valueChange)="setEditMode($event)"
           />
@@ -41,17 +42,14 @@
             @if (syncStatus() === 'unsaved') {
               <span class="ls-sync unsaved">
                 <app-icon name="alert" size="sm" />
-                Unsaved
+                {{ t('panel.edit.unsaved') }}
               </span>
             } @else if (syncStatus() === 'loading') {
-              <span class="ls-sync">{{ packageId ? 'Taking…' : 'Creating…' }}</span>
+              <span class="ls-sync">{{ packageId ? t('panel.edit.taking') : t('panel.edit.creating') }}</span>
             } @else if (syncStatus() === 'up-to-date') {
               <span class="ls-sync ok">
                 <app-icon name="cloud-check" size="sm" />
-                On air
-                @if (onAirLayerCount() > 0) {
-                  ×{{ onAirLayerCount() }}
-                }
+                {{ onAirLabel(onAirLayerCount()) }}
               </span>
             }
           </span>
@@ -60,7 +58,7 @@
 
       <!-- Both monitors in both modes. Direct auto-saves, so Take stays but is disabled. -->
       <div class="ls-monitor-bar">
-        <div class="ls-mon" title="Preview">
+        <div class="ls-mon" [title]="t('panel.edit.preview')">
           <app-mix-preview
             [wide]="true"
             [layers]="layers()"
@@ -76,16 +74,16 @@
             type="button"
             class="ls-take-btn"
             [disabled]="isTakeDisabled()"
-            [attr.title]="isDirectMode() && packageId ? 'Direct mode saves by itself' : null"
+            [attr.title]="isDirectMode() && packageId ? t('panel.edit.directSaves') : null"
             (click)="onSave()"
           >
-            {{ packageId ? 'Take' : 'Create' }}
+            {{ packageId ? t('panel.edit.take') : t('panel.edit.create') }}
             @if (packageId) {
               <app-icon name="arrow-right" size="sm" />
             }
           </button>
         </div>
-        <div class="ls-mon" title="Program">
+        <div class="ls-mon" [title]="t('panel.edit.program')">
           <app-livestrap-output-frame
             [wide]="true"
             [token]="onAirToken()"
@@ -101,8 +99,8 @@
         appBtn
         iconOnly
         aria-haspopup="dialog"
-        aria-label="Package settings"
-        title="Package settings"
+        [attr.aria-label]="t('panel.edit.settings')"
+        [title]="t('panel.edit.settings')"
         [attr.aria-expanded]="settingsOpen()"
         (click)="toggleSettings()"
       >
@@ -112,27 +110,31 @@
         <button
           type="button"
           class="ls-settings-scrim"
-          aria-label="Close package settings"
+          [attr.aria-label]="t('panel.edit.closeSettings')"
           (click)="closeSettings()"
         ></button>
       }
 
       <div class="ls-pkg-settings" [class.open]="settingsOpen()">
         <div class="ls-group">
-          <span class="ls-kicker">Channel／Source</span>
+          <span class="ls-kicker">{{ t('common.language') }}</span>
+          <app-language-switcher />
+        </div>
+        <div class="ls-group">
+          <span class="ls-kicker">{{ t('panel.edit.roleGroup') }}</span>
           <app-segmented
-            label="Package role"
-            [options]="roleOptions"
+            [label]="t('panel.edit.role')"
+            [options]="roleOptions()"
             [value]="pkg.role!"
             (valueChange)="setRole($event)"
           />
         </div>
         <div class="ls-group ls-group-appear">
-          <span class="ls-kicker">Appear</span>
+          <span class="ls-kicker">{{ t('panel.edit.appear') }}</span>
           <div class="ls-group-row">
             <app-segmented
-              label="Package appear"
-              [options]="appearOptions"
+              [label]="t('panel.edit.appearGroup')"
+              [options]="appearOptions()"
               [value]="isCut() ? 'cut' : 'fade'"
               (valueChange)="onAppear($event)"
             />
@@ -150,28 +152,28 @@
                   [(ngModel)]="pkg.duration_ms"
                   (ngModelChange)="onDurationMsChange($event)"
                   (appWheelChange)="onDurationMsChange($event)"
-                  aria-label="Appear fade ms"
+                  [attr.aria-label]="t('panel.edit.fadeMs')"
                 />
-                <span>ms</span>
+                <span>{{ t('panel.edit.ms') }}</span>
               </label>
             }
           </div>
         </div>
         <div class="ls-group">
-          <span class="ls-kicker">Look</span>
+          <span class="ls-kicker">{{ t('panel.edit.look') }}</span>
           <app-segmented
-            label="Package look"
-            [options]="lookOptions"
+            [label]="t('panel.edit.lookGroup')"
+            [options]="lookOptions()"
             [value]="pkg.look!"
             (valueChange)="onLook($event)"
           />
         </div>
         <div class="ls-group">
-          <span class="ls-kicker">Monitor</span>
+          <span class="ls-kicker">{{ t('panel.edit.monitor') }}</span>
           <div class="ls-group-row">
             <app-segmented
-              label="Stage backdrop"
-              [options]="backdropOptions"
+              [label]="t('panel.edit.backdrop')"
+              [options]="backdropOptions()"
               [value]="packageBackdrop()"
               (valueChange)="packageBackdrop.set($event)"
             />
@@ -180,8 +182,8 @@
               type="button"
               iconOnly
               [disabled]="!onAirToken()"
-              title="Enlarge Program"
-              aria-label="Enlarge Program"
+              [title]="t('panel.edit.enlarge')"
+              [attr.aria-label]="t('panel.edit.enlarge')"
               (click)="openOnAirDialog()"
             >
               <app-icon name="maximize" size="sm" />
@@ -195,14 +197,14 @@
               appBtn
               type="button"
               [disabled]="!packageOutputUrl()"
-              title="Copy OBS URL"
+              [title]="t('panel.edit.copyObsTitle')"
               (click)="copyPackageOutput()"
             >
-              Copy OBS
+              {{ t('panel.edit.copyObs') }}
             </button>
             @if (packageId) {
               <button appBtn variant="danger" type="button" (click)="onDelete()">
-                Delete package
+                {{ t('panel.edit.deletePackage') }}
               </button>
             }
           </div>
@@ -251,7 +253,7 @@
                   class="ls-drag"
                   cdkDragHandle
                   (click)="$event.stopPropagation()"
-                  aria-label="Reorder layer"
+                  [attr.aria-label]="t('panel.edit.reorder')"
                 >
                   <app-icon name="grip" size="sm" />
                 </button>
@@ -261,13 +263,13 @@
                   [class.on]="layer.visible"
                   role="switch"
                   [attr.aria-checked]="layer.visible"
-                  [attr.aria-label]="'Show ' + layerDisplayName(layer)"
+                  [attr.aria-label]="t('panel.edit.showLayer', { name: layerName(layer) })"
                   (click)="toggleVisible(layer, $event)"
                 >
                   <span class="ls-switch-thumb"></span>
                 </button>
-                <span class="ls-card-name" [title]="layerDisplayName(layer)">
-                  {{ layerDisplayName(layer) }}
+                <span class="ls-card-name" [title]="layerName(layer)">
+                  {{ layerName(layer) }}
                 </span>
               </div>
             </article>
@@ -290,11 +292,11 @@
               [ngModel]="addType()"
               (ngModelChange)="setAddType($event)"
               (appWheelChange)="setAddType($event)"
-              aria-label="Layer type"
+              [attr.aria-label]="t('panel.edit.layerType')"
             >
               @for (el of catalog; track el.type) {
                 <option [value]="el.type" [disabled]="!el.shipped">
-                  {{ el.label }}
+                  {{ t(typeKey(el.type)) }}
                 </option>
               }
             </select>
@@ -303,7 +305,7 @@
               type="button"
               class="ls-add-btn"
               iconOnly
-              aria-label="Add layer"
+              [attr.aria-label]="t('panel.edit.addLayer')"
               (click)="addElement(addType())"
             >
               <app-icon name="plus" size="lg" />
@@ -316,8 +318,9 @@
     <section class="ls-desk">
       <router-outlet />
       @if (!selectedLayerId()) {
-        <p class="ls-hint">Select a layer to edit it here.</p>
+        <p class="ls-hint">{{ t('panel.edit.selectLayer') }}</p>
       }
     </section>
   }
 </div>
+</ng-container>

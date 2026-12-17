@@ -1,10 +1,9 @@
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  BREAKING_WARN_CHARS,
-  NEWS_INSERT_OPTIONS,
-} from '../../core/livestrap/livestrap.constants';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { formatNumber } from '../../core/i18n/format';
+import { BREAKING_WARN_CHARS } from '../../core/livestrap/livestrap.constants';
 import { NewsInsertAt, NewsItem } from '../../core/livestrap/livestrap.model';
 import {
   breakingTextIsTight,
@@ -12,7 +11,6 @@ import {
   editNewsItem,
   insertNewsItems,
   newsCharCount,
-  newsSkipMessage,
   parseNewsLines,
 } from '../../core/livestrap/livestrap.util';
 import { NotificationService } from '../../core/notification/notification.service';
@@ -31,6 +29,7 @@ import { Segmented } from '../../ui/segmented/segmented';
     Icon,
     Segmented,
     FormsModule,
+    TranslocoDirective,
     CdkDropList,
     CdkDrag,
     CdkDragHandle,
@@ -41,6 +40,7 @@ import { Segmented } from '../../ui/segmented/segmented';
 export class NewsQueue {
   private readonly notification = inject(NotificationService);
   private confirm = inject(ConfirmService);
+  private readonly transloco = inject(TranslocoService);
 
   readonly items = input.required<NewsItem[]>();
   /** Breaking passes the hard limit. Ticker passes null (no limit). */
@@ -48,7 +48,33 @@ export class NewsQueue {
   readonly onAir = input(false);
   readonly itemsChange = output<NewsItem[]>();
 
-  readonly insertOptions = NEWS_INSERT_OPTIONS;
+  insertOptions() {
+    return [
+      { value: 'top' as const, label: this.transloco.translate('panel.news.top') },
+      { value: 'after' as const, label: this.transloco.translate('panel.news.after') },
+      { value: 'bottom' as const, label: this.transloco.translate('panel.news.bottom') },
+    ];
+  }
+
+  lineNo(index: number): string {
+    return formatNumber(index + 1, this.transloco.getActiveLang());
+  }
+
+  countLabel(used: number, max: number): string {
+    const lang = this.transloco.getActiveLang();
+    return this.transloco.translate('panel.news.count', {
+      used: formatNumber(used, lang),
+      max: formatNumber(max, lang),
+    });
+  }
+
+  limitLabel(max: number): string {
+    const lang = this.transloco.getActiveLang();
+    return this.transloco.translate('panel.news.limit', {
+      max: formatNumber(max, lang),
+      warn: formatNumber(this.warnAt, lang),
+    });
+  }
   readonly selectedId = signal<string | null>(null);
   readonly editingId = signal<string | null>(null);
   readonly notice = signal('');
@@ -89,21 +115,22 @@ export class NewsQueue {
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result !== 'string') {
-        this.notification.handleError('News', 'Could not read that file.');
+        this.notification.handleError(this.transloco.translate('panel.errors.scriptRead'));
         return;
       }
       this.loadText(reader.result, false);
     };
-    reader.onerror = () => this.notification.handleError('News', 'Could not read that file.');
+    reader.onerror = () =>
+      this.notification.handleError(this.transloco.translate('panel.errors.scriptRead'));
     reader.readAsText(file);
   }
 
   async clearAll(): Promise<void> {
     if (this.items().length === 0) return;
     const confirmed = await this.confirm.confirm({
-      title: 'Clear all news lines',
-      message: 'Clear all news lines?',
-      confirmLabel: 'Delete',
+      title: this.transloco.translate('panel.confirm.clearNews'),
+      message: this.transloco.translate('panel.confirm.clearNewsMessage'),
+      confirmLabel: this.transloco.translate('panel.confirm.delete'),
       destructive: true,
     });
     if (!confirmed) return;
@@ -132,7 +159,7 @@ export class NewsQueue {
     if (!id) return;
     const text = this.editText.trim();
     if (!text) {
-      this.notification.handleError('News', 'Enter the line text.');
+      this.notification.handleError(this.transloco.translate('panel.errors.newsText'));
       return;
     }
     if (!this.accepts(text)) return;
@@ -194,8 +221,9 @@ export class NewsQueue {
     const max = this.maxChars();
     if (max != null && newsCharCount(text) > max) {
       this.notification.handleError(
-        'Breaking',
-        `Keep each line to ${max} characters (every letter and digit counts).`,
+        this.transloco.translate('panel.errors.breakingLength', {
+          max: formatNumber(max, this.transloco.getActiveLang()),
+        }),
       );
       return false;
     }
@@ -205,10 +233,11 @@ export class NewsQueue {
   private loadText(raw: string, replace: boolean): void {
     const max = this.maxChars();
     const parsed = parseNewsLines(raw, max);
-    const skip = max != null ? newsSkipMessage(parsed.skipped, max) : '';
+    const skip =
+      max != null && parsed.skipped.length > 0 ? this.skipText(parsed.skipped, max) : '';
     if (parsed.accepted.length === 0) {
-      if (skip) this.notification.handleError('News', skip);
-      else if (replace) this.notification.handleError('News', 'Enter at least one line.');
+      if (skip) this.notification.handleError(skip);
+      else if (replace) this.notification.handleError(this.transloco.translate('panel.errors.newsOne'));
       this.notice.set(skip);
       return;
     }
@@ -220,11 +249,32 @@ export class NewsQueue {
     this.bulkText = '';
     this.notice.set(skip);
     if (skip) {
-      const verb = replace ? 'Loaded' : 'Added';
-      this.notification.showSuccess(`${verb} ${parsed.accepted.length}. ${skip}`);
+      const count = formatNumber(parsed.accepted.length, this.transloco.getActiveLang());
+      this.notification.showSuccess(
+        this.transloco.translate(replace ? 'panel.news.loadedSkip' : 'panel.news.addedSkip', {
+          count,
+          skip,
+        }),
+      );
     }
     if (replace) this.selectedId.set(incoming[0]?.id ?? null);
   }
 
   readonly warnAt = BREAKING_WARN_CHARS;
+
+  private skipText(skipped: readonly number[], max: number): string {
+    const lang = this.transloco.getActiveLang();
+    const shown = skipped.slice(0, 12).map((line) => formatNumber(line, lang));
+    const extra = skipped.length > 12 ? skipped.length - 12 : 0;
+    const list =
+      extra > 0 ? `${shown.join(', ')} +${formatNumber(extra, lang)}` : shown.join(', ');
+    return this.transloco.translate('panel.news.skipped', {
+      count: formatNumber(skipped.length, lang),
+      noun: this.transloco.translate(
+        skipped.length === 1 ? 'panel.news.line' : 'panel.news.linesNoun',
+      ),
+      max: formatNumber(max, lang),
+      list,
+    });
+  }
 }

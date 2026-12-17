@@ -185,6 +185,10 @@
   }
 }
 
+.ls-hint-lines {
+  white-space: pre-line;
+}
+
 @container (min-width: 900px) {
   .ls-overview {
     grid-template-columns: repeat(2, minmax(0, 1fr));

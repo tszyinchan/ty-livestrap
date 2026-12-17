@@ -1,32 +1,34 @@
-<app-window title="New package">
-  <form (ngSubmit)="create()">
-    <label class="field">
-      <span>Package name</span>
-      <input
-        appInput
-        name="packageName"
-        required
-        autocomplete="off"
-        [invalid]="duplicate()"
-        [ngModel]="name()"
-        (ngModelChange)="name.set($event)"
-        aria-label="Package name"
-        [attr.aria-describedby]="duplicate() ? 'package-name-error' : null"
-      />
-      <span
-        id="package-name-error"
-        class="error"
-        [class.show]="duplicate()"
-        [attr.aria-hidden]="duplicate() ? null : true"
-      >
-        You already have a package with this name.
-      </span>
-    </label>
-    <div class="buttons">
-      <button appBtn type="button" (click)="cancel()">Cancel</button>
-      <button appBtn variant="primary" type="submit" [disabled]="!name().trim() || duplicate()">
-        Create
-      </button>
-    </div>
-  </form>
-</app-window>
+<ng-container *transloco="let t">
+  <app-window [title]="t('panel.dialog.newPackage')">
+    <form (ngSubmit)="create()">
+      <label class="field">
+        <span>{{ t('panel.dialog.packageName') }}</span>
+        <input
+          appInput
+          name="packageName"
+          required
+          autocomplete="off"
+          [invalid]="duplicate()"
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event)"
+          [attr.aria-label]="t('panel.dialog.packageName')"
+          [attr.aria-describedby]="duplicate() ? 'package-name-error' : null"
+        />
+        <span
+          id="package-name-error"
+          class="error"
+          [class.show]="duplicate()"
+          [attr.aria-hidden]="duplicate() ? null : true"
+        >
+          {{ t('panel.dialog.nameTaken') }}
+        </span>
+      </label>
+      <div class="buttons">
+        <button appBtn type="button" (click)="cancel()">{{ t('common.cancel') }}</button>
+        <button appBtn variant="primary" type="submit" [disabled]="!name().trim() || duplicate()">
+          {{ t('panel.dialog.create') }}
+        </button>
+      </div>
+    </form>
+  </app-window>
+</ng-container>

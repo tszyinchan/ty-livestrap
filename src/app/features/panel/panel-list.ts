@@ -8,19 +8,32 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { formatNumber } from '../../core/i18n/format';
+import { elementLabelKey } from '../../core/i18n/panel-labels';
 import { PackageRole } from '../../core/livestrap/livestrap.constants';
 import { LivestrapService } from '../../core/livestrap/livestrap.service';
-import { layerSummary, packageRoleLabel } from '../../core/livestrap/livestrap.util';
 import { Button } from '../../ui/button/button';
 import { Icon } from '../../ui/icon/icon';
 import { TextInput } from '../../ui/input/input';
+import { LanguageSwitcher } from '../../ui/language-switcher/language-switcher';
 import { Spinner } from '../../ui/spinner/spinner';
 import { Window } from '../../ui/window/window';
 import { PackageNameDialog } from './package-name-dialog';
 
 @Component({
   selector: 'app-panel-list',
-  imports: [FormsModule, RouterLink, Button, Icon, TextInput, Spinner, Window],
+  imports: [
+    FormsModule,
+    RouterLink,
+    TranslocoDirective,
+    Button,
+    Icon,
+    TextInput,
+    LanguageSwitcher,
+    Spinner,
+    Window,
+  ],
   templateUrl: './panel-list.html',
   styleUrl: './panel-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,11 +42,13 @@ export class PanelList implements OnInit {
   readonly livestrap = inject(LivestrapService);
   private readonly router = inject(Router);
   private readonly packageNames = inject(PackageNameDialog);
+  private readonly transloco = inject(TranslocoService);
 
   readonly Source = PackageRole.Source;
   readonly searchQuery = signal('');
 
   readonly listVm = computed(() => {
+    this.transloco.activeLang();
     const q = this.searchQuery().toLowerCase().trim();
     const layers = this.livestrap.layers();
     return this.livestrap
@@ -41,13 +56,27 @@ export class PanelList implements OnInit {
       .filter((pkg) => !q || pkg.name.toLowerCase().includes(q))
       .map((pkg) => {
         const packageLayers = layers.filter((layer) => layer.package_id === pkg.id);
+        const summary =
+          packageLayers.length === 0
+            ? this.transloco.translate('panel.list.noLayers')
+            : packageLayers
+                .map((layer) => this.transloco.translate(elementLabelKey(layer.element_type)))
+                .join(' · ');
         return {
           ...pkg,
-          roleLabel: packageRoleLabel(pkg.role),
-          layerSummary: layerSummary(packageLayers),
+          roleLabel: this.transloco.translate(
+            pkg.role === PackageRole.Source ? 'panel.edit.source' : 'panel.edit.channel',
+          ),
+          layerSummary: summary,
         };
       });
   });
+
+  protected totalLabel(count: number): string {
+    return this.transloco.translate('panel.list.total', {
+      count: formatNumber(count, this.transloco.getActiveLang()),
+    });
+  }
 
   ngOnInit(): void {
     void this.livestrap.fetchAllPackages();

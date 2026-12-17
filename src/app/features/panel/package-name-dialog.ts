@@ -1,6 +1,7 @@
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, Injectable, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { LivestrapService } from '../../core/livestrap/livestrap.service';
 import { Button } from '../../ui/button/button';
@@ -11,12 +12,13 @@ import { Window } from '../../ui/window/window';
 @Injectable({ providedIn: 'root' })
 export class PackageNameDialog {
   private readonly dialog = inject(Dialog);
+  private readonly transloco = inject(TranslocoService);
 
   async ask(): Promise<string | null> {
     const ref = this.dialog.open<string | null, undefined, PackageNameDialogPanel>(
       PackageNameDialogPanel,
       {
-        ariaLabel: 'New package',
+        ariaLabel: this.transloco.translate('panel.dialog.newPackage'),
         backdropClass: 'aero-backdrop',
         panelClass: 'aero-dialog-panel',
         autoFocus: 'first-tabbable',
@@ -29,7 +31,7 @@ export class PackageNameDialog {
 
 @Component({
   selector: 'app-package-name-dialog',
-  imports: [FormsModule, Window, Button, TextInput],
+  imports: [FormsModule, TranslocoDirective, Window, Button, TextInput],
   templateUrl: './package-name-dialog.html',
   styleUrl: './package-name-dialog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

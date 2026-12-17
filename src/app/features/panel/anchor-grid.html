@@ -1,4 +1,4 @@
-<div class="ls-anchor-grid" role="radiogroup" [attr.aria-label]="label()">
+<div class="ls-anchor-grid" role="radiogroup" [attr.aria-label]="label()" *transloco="let t">
   @for (anchor of anchors; track anchor.value) {
     <button
       type="button"
@@ -6,8 +6,8 @@
       role="radio"
       [class.on]="anchor.value === value()"
       [attr.aria-checked]="anchor.value === value()"
-      [attr.aria-label]="anchor.label"
-      [attr.title]="anchor.label"
+      [attr.aria-label]="cellLabel(anchor.value)"
+      [attr.title]="cellLabel(anchor.value)"
       (click)="pick(anchor.value)"
     >
       {{ mark[anchor.value] }}

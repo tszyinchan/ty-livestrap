@@ -21,6 +21,9 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { formatNumber } from '../../core/i18n/format';
+import { elementLabelKey } from '../../core/i18n/panel-labels';
 import {
   ActivatedRoute,
   NavigationEnd,
@@ -36,7 +39,6 @@ import {
   ELEMENT_CATALOG,
   ElementType,
   MAX_DURATION_MS,
-  PACKAGE_ROLE_OPTIONS,
   PackageEditMode,
   PackageLook,
   PackageRole,
@@ -48,10 +50,8 @@ import { LivestrapService } from '../../core/livestrap/livestrap.service';
 import {
   buildOverlayUrl,
   createEmptyLayer,
-  elementLabel,
   isCut,
   isMono,
-  layerDisplayName,
   layerToDraft,
   normalizeDurationMs,
   packageHasUnsavedIdentity,
@@ -66,6 +66,7 @@ import { Button } from '../../ui/button/button';
 import { ConfirmService } from '../../ui/confirm-dialog/confirm.service';
 import { Icon } from '../../ui/icon/icon';
 import { TextInput } from '../../ui/input/input';
+import { LanguageSwitcher } from '../../ui/language-switcher/language-switcher';
 import { Segmented } from '../../ui/segmented/segmented';
 import { SegmentedOption } from '../../ui/ui.model';
 import { OnAirDialog, OnAirDialogData } from './on-air-dialog';
@@ -77,6 +78,7 @@ const DIRECT_AUTOSAVE_MS = 450;
   selector: 'app-panel-edit',
   imports: [
     FormsModule,
+    TranslocoDirective,
     RouterLink,
     RouterOutlet,
     CdkDropList,
@@ -90,6 +92,7 @@ const DIRECT_AUTOSAVE_MS = 450;
     Icon,
     TextInput,
     Segmented,
+    LanguageSwitcher,
   ],
   templateUrl: './panel-edit.html',
   styleUrl: './panel-edit.scss',
@@ -107,9 +110,16 @@ export class PanelEdit implements OnInit, OnDestroy, DoCheck, HasUnsavedChanges 
   private confirm = inject(ConfirmService);
   private dialog = inject(Dialog);
   readonly livestrap = inject(LivestrapService);
+  private readonly transloco = inject(TranslocoService);
 
   readonly catalog = ELEMENT_CATALOG;
-  readonly roleOptions = PACKAGE_ROLE_OPTIONS;
+  readonly roleOptions = computed(() => {
+    this.transloco.activeLang();
+    return [
+      { value: PackageRole.Channel, label: this.transloco.translate('panel.edit.channel') },
+      { value: PackageRole.Source, label: this.transloco.translate('panel.edit.source') },
+    ];
+  });
   readonly backdrops = PreviewBackdrop;
   readonly cutMs = CUT_DURATION_MS;
   readonly maxDurationMs = MAX_DURATION_MS;
@@ -118,22 +128,34 @@ export class PanelEdit implements OnInit, OnDestroy, DoCheck, HasUnsavedChanges 
   readonly editModes = PackageEditMode;
   readonly returnUrl = '/panel';
 
-  readonly editModeOptions: readonly SegmentedOption<PackageEditMode>[] = [
-    { value: PackageEditMode.Studio, label: 'Studio' },
-    { value: PackageEditMode.Direct, label: 'Direct' },
-  ];
-  readonly appearOptions: readonly SegmentedOption<'fade' | 'cut'>[] = [
-    { value: 'fade', label: 'Fade' },
-    { value: 'cut', label: 'Cut' },
-  ];
-  readonly lookOptions: readonly SegmentedOption<PackageLook>[] = [
-    { value: PackageLook.Color, label: 'Color' },
-    { value: PackageLook.Mono, label: 'B&W' },
-  ];
-  readonly backdropOptions: readonly SegmentedOption<PreviewBackdrop>[] = [
-    { value: PreviewBackdrop.Checkerboard, label: 'Alpha' },
-    { value: PreviewBackdrop.Dim, label: 'Dim' },
-  ];
+  readonly editModeOptions = computed((): readonly SegmentedOption<PackageEditMode>[] => {
+    this.transloco.activeLang();
+    return [
+      { value: PackageEditMode.Studio, label: this.transloco.translate('panel.edit.studio') },
+      { value: PackageEditMode.Direct, label: this.transloco.translate('panel.edit.direct') },
+    ];
+  });
+  readonly appearOptions = computed((): readonly SegmentedOption<'fade' | 'cut'>[] => {
+    this.transloco.activeLang();
+    return [
+      { value: 'fade', label: this.transloco.translate('panel.edit.fade') },
+      { value: 'cut', label: this.transloco.translate('panel.edit.cut') },
+    ];
+  });
+  readonly lookOptions = computed((): readonly SegmentedOption<PackageLook>[] => {
+    this.transloco.activeLang();
+    return [
+      { value: PackageLook.Color, label: this.transloco.translate('panel.edit.color') },
+      { value: PackageLook.Mono, label: this.transloco.translate('panel.edit.mono') },
+    ];
+  });
+  readonly backdropOptions = computed((): readonly SegmentedOption<PreviewBackdrop>[] => {
+    this.transloco.activeLang();
+    return [
+      { value: PreviewBackdrop.Checkerboard, label: this.transloco.translate('panel.edit.alpha') },
+      { value: PreviewBackdrop.Dim, label: this.transloco.translate('panel.edit.dim') },
+    ];
+  });
 
   readonly item = this.livestrap.draftItem;
   readonly layers = this.livestrap.draftLayers;
@@ -255,8 +277,25 @@ export class PanelEdit implements OnInit, OnDestroy, DoCheck, HasUnsavedChanges 
     void this.livestrap.releaseOverlaySendChannels();
   }
 
-  elementLabel = elementLabel;
-  layerDisplayName = layerDisplayName;
+  protected typeKey(type: ElementType): string {
+    return elementLabelKey(type);
+  }
+
+  protected layerName(layer: LayerDraft): string {
+    this.transloco.activeLang();
+    const custom = layer.name?.trim();
+    return custom || this.transloco.translate(elementLabelKey(layer.element_type));
+  }
+
+  protected onAirLabel(count: number): string {
+    this.transloco.activeLang();
+    if (count > 0) {
+      return this.transloco.translate('panel.edit.onAirCount', {
+        count: formatNumber(count, this.transloco.getActiveLang()),
+      });
+    }
+    return this.transloco.translate('panel.edit.onAir');
+  }
 
   setEditMode(mode: PackageEditMode): void {
     if (this.editMode() === mode) return;
@@ -280,8 +319,11 @@ export class PanelEdit implements OnInit, OnDestroy, DoCheck, HasUnsavedChanges 
     const def = this.catalog.find((item) => item.type === type);
     if (!def?.shipped) {
       this.notification.handleError(
-        'Element',
-        `${def?.label ?? type} is next — Logo and Subtitle are on this Panel.`,
+        this.transloco.translate('panel.errors.elementNext', {
+          name: def ? this.transloco.translate(elementLabelKey(def.type)) : type,
+          logo: this.transloco.translate('panel.types.logo'),
+          subtitle: this.transloco.translate('panel.types.subtitle'),
+        }),
       );
       return;
     }
@@ -415,17 +457,14 @@ export class PanelEdit implements OnInit, OnDestroy, DoCheck, HasUnsavedChanges 
   async copyPackageOutput(): Promise<void> {
     const url = this.packageOutputUrl();
     if (!url) {
-      this.notification.handleError(
-        'Package output',
-        'Create the package first to get the OBS URL.',
-      );
+      this.notification.handleError(this.transloco.translate('panel.errors.packageOutputFirst'));
       return;
     }
     try {
       await copyTextToClipboard(url);
-      this.notification.showSuccess('OBS URL copied');
+      this.notification.showSuccess(this.transloco.translate('panel.toast.obsCopied'));
     } catch (error: unknown) {
-      this.notification.handleError('Copy failed', error);
+      this.notification.handleError(this.transloco.translate('panel.errors.copyFailed'), error);
     }
   }
 
@@ -479,9 +518,9 @@ export class PanelEdit implements OnInit, OnDestroy, DoCheck, HasUnsavedChanges 
     const id = this.packageId;
     if (!id) return;
     const confirmed = await this.confirm.confirm({
-      title: 'Delete package',
-      message: 'Delete this package and its layers?',
-      confirmLabel: 'Delete',
+      title: this.transloco.translate('panel.confirm.deletePackage'),
+      message: this.transloco.translate('panel.confirm.deletePackageMessage'),
+      confirmLabel: this.transloco.translate('panel.confirm.delete'),
       destructive: true,
     });
     if (!confirmed) return;

@@ -6,7 +6,12 @@
       [attr.role]="toast.kind === ToastKind.Error ? 'alert' : 'status'"
     >
       <app-icon [name]="iconFor(toast.kind)" />
-      <span class="message">{{ toast.message }}</span>
+      <span class="copy">
+        <span class="message">{{ toast.message }}</span>
+        @if (toast.detail) {
+          <span class="detail">{{ toast.detail }}</span>
+        }
+      </span>
       <button
         appBtn
         type="button"

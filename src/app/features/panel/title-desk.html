@@ -1,5 +1,6 @@
-<div class="vb-tabs vb-big" role="tablist" aria-label="Title desk">
-  @for (option of bigTabs; track option.value) {
+<ng-container *transloco="let t">
+<div class="vb-tabs vb-big" role="tablist" [attr.aria-label]="t('panel.title.desk')">
+  @for (option of bigTabs(); track option.value) {
     <button
       type="button"
       class="vb-tab"
@@ -27,37 +28,31 @@
            
             (click)="toggleMonitor()"
           >
-            {{ monitorCollapsed() ? 'Show monitor' : 'Hide monitor' }}
+            {{ monitorCollapsed() ? t('panel.layer.showMonitor') : t('panel.layer.hideMonitor') }}
           </button>
 
           <section class="ls-sec ls-live">
             <div class="ls-sec-head">
-              <h3 class="ls-block-title">Live bar — type straight to air</h3>
+              <h3 class="ls-block-title">{{ t('panel.title.liveTitle') }}</h3>
               <span class="ls-onair-switch">
-                <span class="ls-outline-label">On air</span>
+                <span class="ls-outline-label">{{ t('panel.title.onAir') }}</span>
                 <button
                   type="button"
                   class="ls-switch"
                   [class.on]="title().live.on"
                   role="switch"
                   [attr.aria-checked]="title().live.on"
-                  aria-label="Live bar on"
+                  [attr.aria-label]="t('panel.title.liveOn')"
                   (click)="toggleLive()"
                 >
                   <span class="ls-switch-thumb"></span>
                 </button>
               </span>
             </div>
-            <p class="ls-hint">
-              On sends the Live text to air. Push updates the text only, without Take.<br />
-              The title on the right is the text currently on air. Clear blanks that field immediately.<br />
-              The field suggests this layer’s recent Push text. Choosing one still needs Push.<br />
-              Turning Live on takes Story + locator queue items off air.<br />
-              Live placement is under Item style → Live.
-            </p>
+            <p class="ls-hint ls-hint-lines">{{ t('panel.title.liveHint') }}</p>
             <label class="ls-field">
               <span class="ls-live-label">
-                <span class="ls-live-name">Headline (Primary)</span>
+                <span class="ls-live-name">{{ t('panel.title.headlinePrimary') }}</span>
                 <span class="ls-live-air" [class.empty]="!title().live.a.trim()" [title]="title().live.a">
                   {{ title().live.a.trim() || '—' }}
                 </span>
@@ -68,7 +63,7 @@
                   [(ngModel)]="liveA"
                   [attr.list]="liveHistoryListId('a')"
                   autocomplete="off"
-                  aria-label="Live headline"
+                  [attr.aria-label]="t('panel.title.liveHeadline')"
                   (keydown.enter)="pushLive('a', $event)"
                 />
                 <datalist [id]="liveHistoryListId('a')">
@@ -82,16 +77,16 @@
                   
                   (click)="clearLive('a')"
                 >
-                  Clear
+                  {{ t('panel.title.clear') }}
                 </button>
                 <button appBtn type="button"  (click)="pushLive('a')">
-                  Push
+                  {{ t('panel.title.push') }}
                 </button>
               </div>
             </label>
             <label class="ls-field">
               <span class="ls-live-label">
-                <span class="ls-live-name">Subhead (Secondary)</span>
+                <span class="ls-live-name">{{ t('panel.title.subheadSecondary') }}</span>
                 <span class="ls-live-air" [class.empty]="!title().live.b.trim()" [title]="title().live.b">
                   {{ title().live.b.trim() || '—' }}
                 </span>
@@ -102,7 +97,7 @@
                   [(ngModel)]="liveB"
                   [attr.list]="liveHistoryListId('b')"
                   autocomplete="off"
-                  aria-label="Live subhead"
+                  [attr.aria-label]="t('panel.title.liveSubhead')"
                   (keydown.enter)="pushLive('b', $event)"
                 />
                 <datalist [id]="liveHistoryListId('b')">
@@ -116,16 +111,16 @@
                   
                   (click)="clearLive('b')"
                 >
-                  Clear
+                  {{ t('panel.title.clear') }}
                 </button>
                 <button appBtn type="button"  (click)="pushLive('b')">
-                  Push
+                  {{ t('panel.title.push') }}
                 </button>
               </div>
             </label>
             <label class="ls-field">
               <span class="ls-live-label">
-                <span class="ls-live-name">Locator (Secondary)</span>
+                <span class="ls-live-name">{{ t('panel.title.locatorSecondary') }}</span>
                 <span
                   class="ls-live-air"
                   [class.empty]="!title().live.source.trim()"
@@ -140,7 +135,7 @@
                   [(ngModel)]="liveSource"
                   [attr.list]="liveHistoryListId('source')"
                   autocomplete="off"
-                  aria-label="Live locator"
+                  [attr.aria-label]="t('panel.title.liveLocator')"
                   (keydown.enter)="pushLive('source', $event)"
                 />
                 <datalist [id]="liveHistoryListId('source')">
@@ -154,7 +149,7 @@
                   
                   (click)="clearLive('source')"
                 >
-                  Clear
+                  {{ t('panel.title.clear') }}
                 </button>
                 <button appBtn
                  
@@ -162,7 +157,7 @@
                   
                   (click)="pushLive('source')"
                 >
-                  Push
+                  {{ t('panel.title.push') }}
                 </button>
               </div>
             </label>
@@ -172,8 +167,8 @@
         <div class="ls-content-right">
           <section class="ls-sec">
             <div class="ls-sec-head">
-              <h3 class="ls-block-title">Queue — prepared items</h3>
-              <span class="ls-hint">The switch takes a line to air. Two lines of the same template stack in one place.</span>
+              <h3 class="ls-block-title">{{ t('panel.title.queueTitle') }}</h3>
+              <span class="ls-hint">{{ t('panel.title.queueHint') }}</span>
             </div>
             <div
               class="ls-title-list"
@@ -181,7 +176,7 @@
               cdkDropListLockAxis="y"
               (cdkDropListDropped)="onDrop($event)"
               role="list"
-              aria-label="Title queue"
+              [attr.aria-label]="t('panel.title.queue')"
             >
               @for (item of title().items; track item.id) {
                 <div
@@ -195,7 +190,7 @@
                     type="button"
                     class="ls-drag"
                     cdkDragHandle
-                    aria-label="Reorder"
+                    [attr.aria-label]="t('panel.title.reorder')"
                     (click)="$event.stopPropagation()"
                   >
                     <app-icon name="grip" size="sm" />
@@ -206,20 +201,20 @@
                     [class.on]="isOn(item)"
                     role="switch"
                     [attr.aria-checked]="isOn(item)"
-                    [attr.aria-label]="'On air ' + summary(item)"
+                    [attr.aria-label]="t('panel.title.onAirItem', { name: summary(item) })"
                     (click)="toggleItem(item)"
                   >
                     <span class="ls-switch-thumb"></span>
                   </button>
                   <span class="ls-title-text">{{ summary(item) }}</span>
                   @if (editingId === item.id) {
-                    <span class="ls-editing-tag">Editing</span>
+                    <span class="ls-editing-tag">{{ t('panel.title.editing') }}</span>
                   }
                   <button appBtn type="button"  (click)="beginEdit(item, $event)">
-                    Edit
+                    {{ t('panel.title.edit') }}
                   </button>
                   <button appBtn type="button"  (click)="removeItem(item, $event)">
-                    Delete
+                    {{ t('panel.title.delete') }}
                   </button>
                 </div>
               }
@@ -232,17 +227,17 @@
                 [disabled]="title().items.length === 0"
                 (click)="clearAll()"
               >
-                Clear all
+                {{ t('panel.title.clearAll') }}
               </button>
             </div>
           </section>
 
           <section class="ls-sec">
             <h3 class="ls-block-title">
-              {{ editingId ? 'Edit item' : 'New item' }}
+              {{ editingId ? t('panel.title.editItem') : t('panel.title.newItem') }}
             </h3>
-            <div class="vb-tabs vb-small" role="tablist" aria-label="Template">
-              @for (option of variants; track option.value) {
+            <div class="vb-tabs vb-small" role="tablist" [attr.aria-label]="t('panel.title.template')">
+              @for (option of variantTabs(); track option.value) {
                 <button
                   type="button"
                   class="vb-tab"
@@ -269,18 +264,15 @@
               }
               <div class="ls-inline">
                 <button appBtn type="button"  (click)="pushItem()">
-                  {{ editingId ? 'Update' : 'Push' }}
+                  {{ editingId ? t('panel.title.update') : t('panel.title.push') }}
                 </button>
                 @if (editingId) {
                   <button appBtn type="button"  (click)="cancelEdit()">
-                    Cancel
+                    {{ t('common.cancel') }}
                   </button>
                 }
               </div>
-              <p class="ls-hint">
-                Push adds a row. Turn a row on to show it.<br />
-                The tabs switch the template. The row you are editing stays highlighted.
-              </p>
+              <p class="ls-hint ls-hint-lines">{{ t('panel.title.pushHint') }}</p>
             </div>
           </section>
         </div>
@@ -288,8 +280,8 @@
     }
 
     @case ('text') {
-      <div class="vb-tabs vb-small" role="tablist" aria-label="Text slot">
-        @for (option of styleOptions; track option.value) {
+      <div class="vb-tabs vb-small" role="tablist" [attr.aria-label]="t('panel.title.textSlot')">
+        @for (option of styleOptions(); track option.value) {
           <button
             type="button"
             class="vb-tab"
@@ -304,24 +296,20 @@
       </div>
       <div class="vb-panel vb-small-panel">
         <section class="ls-sec">
-          <h3 class="ls-block-title">Mapping</h3>
+          <h3 class="ls-block-title">{{ t('panel.title.mapping') }}</h3>
           <ul class="ls-map">
-            @for (row of styleMapping; track row.key) {
+            @for (row of styleMapping(); track row.key) {
               <li [class.current]="row.key === styleTab">
                 <strong>{{ row.label }}</strong> → {{ row.uses }}
               </li>
             }
           </ul>
-          <p class="ls-hint">
-            Name, Title, Role, Label, Source and Index follow the current mapping. The slot for each word is the heading under Item style.
-          </p>
+          <p class="ls-hint">{{ t('panel.title.mappingHint') }}</p>
           <p class="ls-brief">{{ otherStylesBrief() }}</p>
         </section>
 
         <section class="ls-sec">
-          <h3 class="ls-block-title">
-            Text style — editing {{ styleMap(styleTab).label }}（{{ styleMap(styleTab).hint }}）
-          </h3>
+          <h3 class="ls-block-title">{{ t('panel.title.editingStyle', { label: styleMap(styleTab).label, hint: styleMap(styleTab).hint }) }}</h3>
           @for (slot of [styleTab]; track slot) {
             <app-text-style-editor
               sizeUnit="px"
@@ -332,13 +320,13 @@
         </section>
 
         <section class="ls-sec">
-          <h3 class="ls-block-title">Three slots (read only)</h3>
+          <h3 class="ls-block-title">{{ t('panel.title.threeSlots') }}</h3>
           <div class="ls-compare-wrap">
             <table class="ls-compare">
               <thead>
                 <tr>
                   <th></th>
-                  @for (row of styleMapping; track row.key) {
+                  @for (row of styleMapping(); track row.key) {
                     <th [class.current]="row.key === styleTab">{{ row.label }}</th>
                   }
                 </tr>
@@ -346,8 +334,8 @@
               <tbody>
                 @for (label of styleCompareRows; track label) {
                   <tr>
-                    <th scope="row">{{ label }}</th>
-                    @for (row of styleMapping; track row.key) {
+                    <th scope="row">{{ compareLabel(label) }}</th>
+                    @for (row of styleMapping(); track row.key) {
                       <td [class.current]="row.key === styleTab">{{ styleCell(row.key, label) }}</td>
                     }
                   </tr>
@@ -360,8 +348,8 @@
     }
 
     @case ('item') {
-      <div class="vb-tabs vb-small" role="tablist" aria-label="Template">
-        @for (option of placeOptions; track option.value) {
+      <div class="vb-tabs vb-small" role="tablist" [attr.aria-label]="t('panel.title.template')">
+        @for (option of placeOptions(); track option.value) {
           <button
             type="button"
             class="vb-tab"
@@ -376,14 +364,14 @@
       </div>
       <div class="vb-panel vb-small-panel">
         @if (placeVariant === liveKey || placeVariant === storyKey) {
-          <p class="ls-note">Live is a separate copy of Story + locator (same numbers, stored on its own).</p>
+          <p class="ls-note">{{ t('panel.title.liveNote') }}</p>
         }
 
         <section class="ls-sec">
-          <h3 class="ls-block-title">Background</h3>
+          <h3 class="ls-block-title">{{ t('panel.title.background') }}</h3>
           <div class="ls-inline">
             <button appBtn type="button"  (click)="bgFile.click()">
-              Choose local image
+              {{ t('panel.layer.chooseImage') }}
             </button>
             <input #bgFile class="ls-file-input" type="file" [accept]="logoAccept" (change)="onBackgroundFile($event)" />
             @if (place().background?.fileName) {
@@ -391,7 +379,7 @@
             }
             @if (hasBackground()) {
               <button appBtn type="button"  (click)="clearBackground()">
-                Clear
+                {{ t('panel.layer.clear') }}
               </button>
             }
           </div>
@@ -400,16 +388,16 @@
             type="text"
             [ngModel]="place().background?.imageUrl ?? ''"
             (ngModelChange)="onBackgroundUrl($event)"
-            placeholder="Optional image URL"
-            aria-label="Background image URL"
+            [placeholder]="t('panel.layer.imageUrl')"
+            [attr.aria-label]="t('panel.layer.imageUrlLabel')"
           />
         </section>
 
         <section class="ls-sec">
-          <h3 class="ls-block-title">Background place</h3>
+          <h3 class="ls-block-title">{{ t('panel.title.bgPlace') }}</h3>
           <div class="ls-place-row">
             <app-anchor-grid
-              label="Background anchor"
+              [label]="t('panel.layer.bgAnchor')"
               [value]="bgLayout().anchor"
               (picked)="onBgAnchor($event)"
             />
@@ -417,7 +405,7 @@
               @if (bgIgnores('x')) {
                 <label class="ls-field">
                   <span>{{ bgAxisLabel('x') }}</span>
-                  <input type="text" value="—" disabled aria-label="Background X is ignored when centered" />
+                  <input type="text" value="—" disabled [attr.aria-label]="t('panel.layer.bgXIgnored')" />
                 </label>
               } @else {
                 <label class="ls-field">
@@ -436,7 +424,7 @@
               @if (bgIgnores('y')) {
                 <label class="ls-field">
                   <span>{{ bgAxisLabel('y') }}</span>
-                  <input type="text" value="—" disabled aria-label="Background Y is ignored when centered" />
+                  <input type="text" value="—" disabled [attr.aria-label]="t('panel.layer.bgYIgnored')" />
                 </label>
               } @else {
                 <label class="ls-field">
@@ -453,7 +441,7 @@
                 </label>
               }
               <label class="ls-field">
-                <span>Scale</span>
+                <span>{{ t('panel.layer.scale') }}</span>
                 <input
                   type="number"
                   appWheel
@@ -470,16 +458,16 @@
         </section>
 
         <section class="ls-sec">
-          <h3 class="ls-block-title">Text — slot for each word</h3>
+          <h3 class="ls-block-title">{{ t('panel.title.words') }}</h3>
           <div class="ls-words">
             @for (field of placeFields(); track field.key) {
               <div class="ls-word">
                 <h4 class="ls-word-title">
-                  {{ field.label }} slot — {{ fieldStyleLabel(field.styleKey) }} ({{ placeLabel() }})
+                  {{ t('panel.title.slotHeading', { label: field.label, style: fieldStyleLabel(field.styleKey), place: placeLabel() }) }}
                 </h4>
                 <div class="ls-place-row">
                   <app-anchor-grid
-                    [label]="field.label + ' anchor'"
+                    [label]="t('panel.title.fieldAnchor', { label: field.label })"
                     [value]="elementSlot(field.key).anchor"
                     (picked)="onSlotAnchor(field.key, $event)"
                   />
@@ -487,7 +475,7 @@
                     @if (slotIgnores(field.key, 'x')) {
                       <label class="ls-field">
                         <span>{{ slotAxisLabel(field.key, 'x') }}</span>
-                        <input type="text" value="—" disabled [attr.aria-label]="field.label + ' X is ignored when centered'" />
+                        <input type="text" value="—" disabled [attr.aria-label]="t('panel.title.fieldIgnoredX', { label: field.label })" />
                       </label>
                     } @else {
                       <label class="ls-field">
@@ -501,14 +489,14 @@
                           [ngModel]="elementSlot(field.key).x"
                           (ngModelChange)="setSlotNumber(field.key, 'x', $event)"
                           (appWheelChange)="setSlotNumber(field.key, 'x', $event)"
-                          [attr.aria-label]="field.label + ' X'"
+                          [attr.aria-label]="t('panel.title.fieldX', { label: field.label })"
                         />
                       </label>
                     }
                     @if (slotIgnores(field.key, 'y')) {
                       <label class="ls-field">
                         <span>{{ slotAxisLabel(field.key, 'y') }}</span>
-                        <input type="text" value="—" disabled [attr.aria-label]="field.label + ' Y is ignored when centered'" />
+                        <input type="text" value="—" disabled [attr.aria-label]="t('panel.title.fieldIgnoredY', { label: field.label })" />
                       </label>
                     } @else {
                       <label class="ls-field">
@@ -522,12 +510,12 @@
                           [ngModel]="elementSlot(field.key).y"
                           (ngModelChange)="setSlotNumber(field.key, 'y', $event)"
                           (appWheelChange)="setSlotNumber(field.key, 'y', $event)"
-                          [attr.aria-label]="field.label + ' Y'"
+                          [attr.aria-label]="t('panel.title.fieldY', { label: field.label })"
                         />
                       </label>
                     }
                     <label class="ls-field">
-                      <span>Width (px)</span>
+                      <span>{{ t('panel.title.widthPx') }}</span>
                       <input
                         type="number"
                         appWheel
@@ -537,22 +525,20 @@
                         [ngModel]="elementSlot(field.key).width"
                         (ngModelChange)="setSlotNumber(field.key, 'width', $event)"
                         (appWheelChange)="setSlotNumber(field.key, 'width', $event)"
-                        [attr.aria-label]="field.label + ' width'"
+                        [attr.aria-label]="t('panel.title.fieldWidth', { label: field.label })"
                       />
                     </label>
                   </div>
                 </div>
-                <app-segmented [label]="field.label + ' align'" [options]="[{ value: 'left', label: 'Left' }, { value: 'center', label: 'Center' }, { value: 'right', label: 'Right' }]" [value]="elementSlot(field.key).align" (valueChange)="setSlotAlign(field.key, $event)" />
+                <app-segmented [label]="t('panel.title.fieldAlign', { label: field.label })" [options]="alignChoices()" [value]="elementSlot(field.key).align" (valueChange)="setSlotAlign(field.key, $event)" />
               </div>
             }
           </div>
-          <p class="ls-hint">
-            X, Y and Width are pixels on a 1920-wide stage. Width is the text box. Align places the text inside it. Text that is too long only squeezes inside the box.
-          </p>
+          <p class="ls-hint">{{ t('panel.title.widthHint') }}</p>
         </section>
 
         <section class="ls-sec">
-          <h3 class="ls-block-title">Outline + Fade</h3>
+          <h3 class="ls-block-title">{{ t('panel.title.outlineFade') }}</h3>
           <div class="ls-inline ls-fade-row">
             <span class="ls-outline-row">
               <button
@@ -561,17 +547,17 @@
                 [class.on]="outline()"
                 role="switch"
                 [attr.aria-checked]="outline()"
-                aria-label="Outline"
+                [attr.aria-label]="t('panel.title.outline')"
                 (click)="toggleOutline()"
               >
                 <span class="ls-switch-thumb"></span>
               </button>
-              <span class="ls-outline-label">Outline</span>
+              <span class="ls-outline-label">{{ t('panel.title.outline') }}</span>
             </span>
-            <app-segmented label="Fade or cut" [options]="[{ value: 'fade', label: 'Fade' }, { value: 'cut', label: 'Cut' }]" [value]="isCut() ? 'cut' : 'fade'" (valueChange)="onAppear($event)" />
+            <app-segmented [label]="t('panel.layer.fadeOrCut')" [options]="fadeCutOptions()" [value]="isCut() ? 'cut' : 'fade'" (valueChange)="onAppear($event)" />
             @if (!isCut()) {
               <label class="ls-field ls-ms-field">
-                <span>ms</span>
+                <span>{{ t('panel.edit.ms') }}</span>
                 <input
                   type="number"
                   appWheel
@@ -588,11 +574,11 @@
               </label>
             }
           </div>
-          <p class="ls-hint">Fade is this Title’s own in and out, not Package Appear.</p>
+          <p class="ls-hint">{{ t('panel.title.fadeHint') }}</p>
         </section>
 
         <section class="ls-sec">
-          <h3 class="ls-block-title">All templates (read only)</h3>
+          <h3 class="ls-block-title">{{ t('panel.title.overview') }}</h3>
           <div class="ls-overview">
             @for (card of overview(); track card.value) {
               <div class="ls-overview-card" [class.current]="card.value === placeVariant">
@@ -601,20 +587,20 @@
                   <thead>
                     <tr>
                       <th></th>
-                      <th>Anchor</th>
-                      <th>X</th>
-                      <th>Y</th>
-                      <th>Width / Scale</th>
-                      <th>Align</th>
+                      <th>{{ t('panel.title.anchor') }}</th>
+                      <th>{{ t('panel.title.x') }}</th>
+                      <th>{{ t('panel.title.y') }}</th>
+                      <th>{{ t('panel.title.widthScale') }}</th>
+                      <th>{{ t('panel.title.align') }}</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <th scope="row">Background</th>
+                      <th scope="row">{{ t('panel.title.backgroundRow') }}</th>
                       <td>{{ card.bgAnchor }}</td>
                       <td>{{ card.bgX }}</td>
                       <td>{{ card.bgY }}</td>
-                      <td>×{{ card.bgScale }}</td>
+                      <td>{{ scaleMark(card.bgScale) }}</td>
                       <td>—</td>
                     </tr>
                     @for (word of card.words; track word.label) {
@@ -623,7 +609,7 @@
                         <td>{{ word.anchor }}</td>
                         <td>{{ word.x }}</td>
                         <td>{{ word.y }}</td>
-                        <td>{{ word.width }}</td>
+                        <td>{{ num(word.width) }}</td>
                         <td>{{ word.align }}</td>
                       </tr>
                     }
@@ -632,7 +618,7 @@
               </div>
             }
           </div>
-          <p class="ls-hint">Every value is px (background position is converted from the stored percent).</p>
+          <p class="ls-hint">{{ t('panel.title.overviewHint') }}</p>
         </section>
       </div>
     }
@@ -644,3 +630,4 @@
     }
   }
 </div>
+</ng-container>

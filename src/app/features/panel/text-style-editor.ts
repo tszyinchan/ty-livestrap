@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { WheelSelect, WheelStep } from '../../core/livestrap/wheel.directive';
 import {
   SUBTITLE_FONT_GROUPS,
@@ -9,6 +10,7 @@ import {
   TEXT_WEIGHT_BOLD,
   TEXT_WEIGHT_REGULAR,
   SubtitleFontGroup,
+  SubtitleFontOption,
 } from '../../core/livestrap/livestrap.constants';
 import { SubtitleStyle } from '../../core/livestrap/livestrap.model';
 import {
@@ -22,11 +24,12 @@ import { Segmented } from '../../ui/segmented/segmented';
 @Component({
   selector: 'app-text-style-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, Button, Segmented, WheelSelect, WheelStep],
+  imports: [FormsModule, TranslocoDirective, Button, Segmented, WheelSelect, WheelStep],
   templateUrl: './text-style-editor.html',
   styleUrl: './text-style-editor.scss',
 })
 export class TextStyleEditor {
+  private readonly transloco = inject(TranslocoService);
   readonly paint = input.required<SubtitleStyle>();
   readonly changed = output<void>();
   /** Size is shown in Stage pixels (stored value stays vh). `vh` is kept only as an opt-in. */
@@ -37,6 +40,25 @@ export class TextStyleEditor {
   readonly sizePxMax = fontVhToDisplayPx(20);
 
   readonly fontGroups = SUBTITLE_FONT_GROUPS;
+
+  groupLabel(id: SubtitleFontGroup): string {
+    return this.transloco.translate(
+      id === 'web' ? 'panel.style.webFonts' : 'panel.style.installed',
+    );
+  }
+
+  fontLabel(font: SubtitleFontOption): string {
+    return font.label === 'Round gothic'
+      ? this.transloco.translate('panel.style.roundGothic')
+      : font.label;
+  }
+
+  fillOptions() {
+    return [
+      { value: 'solid', label: this.transloco.translate('panel.style.solid') },
+      { value: 'gradient', label: this.transloco.translate('panel.style.gradient') },
+    ];
+  }
   readonly fontOptions = SUBTITLE_FONT_OPTIONS;
   readonly textGradientTo = TEXT_GRADIENT_TO;
   readonly textGradientAngle = TEXT_GRADIENT_ANGLE;

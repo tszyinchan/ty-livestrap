@@ -1,5 +1,6 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Button } from '../button/button';
 import { ConfirmDialogData } from '../ui.model';
 import { Window } from '../window/window';
@@ -7,7 +8,7 @@ import { Window } from '../window/window';
 /** Opened through ConfirmService. Closes with `true` (confirm) or `false`. */
 @Component({
   selector: 'app-confirm-dialog',
-  imports: [Window, Button],
+  imports: [Window, Button, TranslocoPipe],
   templateUrl: './confirm-dialog.html',
   styleUrl: './confirm-dialog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

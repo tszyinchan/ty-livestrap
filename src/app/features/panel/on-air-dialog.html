@@ -1,12 +1,12 @@
-<div class="on-air-dialog">
+<div class="on-air-dialog" *transloco="let t">
   <header class="on-air-head">
-    <h2 class="on-air-title">On air</h2>
+    <h2 class="on-air-title">{{ t('panel.onAir.title') }}</h2>
     @if (data.packageName) {
       <span class="on-air-name">{{ data.packageName }}</span>
     }
     <app-segmented
-      label="On air backdrop"
-      [options]="backdropOptions"
+      [label]="t('panel.onAir.backdrop')"
+      [options]="backdropOptions()"
       [value]="livestrap.packageBackdrop()"
       (valueChange)="livestrap.packageBackdrop.set($event)"
     />
@@ -14,8 +14,8 @@
       appBtn
       type="button"
       iconOnly
-      title="Close"
-      aria-label="Close"
+      [title]="t('panel.onAir.close')"
+      [attr.aria-label]="t('panel.onAir.close')"
       (click)="close()"
     >
       <app-icon name="close" size="sm" />
