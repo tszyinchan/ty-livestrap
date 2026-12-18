@@ -7,13 +7,24 @@
  */
 export const APP_RELEASE = {
   major: 0,
-  minor: 3,
-  patch: 5,
+  minor: 4,
+  patch: 0,
   versionDate: '2026-12-18',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 4,
+    patch: 0,
+    versionDate: '2026-12-18',
+    changes: [
+      'Add a signed-in Account page for guest linking, invite codes, sign-out, and giving up a guest.',
+      'Move Sign out from the landing header to the Account page.',
+      'Let a guest delete that guest account and its packages from the Account page.',
+    ],
+  },
   {
     major: 0,
     minor: 3,
