@@ -61,7 +61,7 @@ Do not introduce unless asked: layered service architecture (api/state/facade/re
 
 # Git and versioning
 - Commit only when the owner asks. Do not push unless the owner asks.
-- When a finished batch should be committed, follow `.cursor/rules/release.mdc` in the reply. Do not edit the version or the log until the owner agrees.
+- When a finished batch should be committed, follow `.cursor/rules/release.mdc`. If the owner asks to commit and push, update the development log in that same ship.
 - `APP_RELEASE` in `src/app/core/app-release.ts` is the only product version (`major`, `minor`, `patch`, `versionDate`). `package.json` and the root of `package-lock.json` must equal that triple. Do not write the version anywhere else.
 - Commit messages are plain English imperative sentences (for example `Add project skeleton`). No `feat:` or `fix:` prefixes.
 - Never commit secrets. `.env*`, `*.local.json` and `*.pem` are git-ignored.
