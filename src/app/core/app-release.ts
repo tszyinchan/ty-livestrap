@@ -8,12 +8,24 @@
 export const APP_RELEASE = {
   major: 0,
   minor: 3,
-  patch: 2,
+  patch: 3,
   versionDate: '2026-12-18',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 3,
+    patch: 3,
+    versionDate: '2026-12-18',
+    changes: [
+      'Update landing hero copy in all four languages and remove redundant hero lines.',
+      'Add a narrow-viewport Panel crossing notice with optional acknowledgement and sign-in vs enter Panel actions.',
+      'Update Privacy to describe language preference and desktop-layout notice storage in browser storage.',
+      'Clear Public and Panel zone classes on the overlay route.',
+    ],
+  },
   {
     major: 0,
     minor: 3,
