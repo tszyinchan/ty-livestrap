@@ -7,13 +7,24 @@
  */
 export const APP_RELEASE = {
   major: 0,
-  minor: 1,
-  patch: 1,
-  versionDate: '2026-12-17',
+  minor: 2,
+  patch: 0,
+  versionDate: '2026-12-18',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 2,
+    patch: 0,
+    versionDate: '2026-12-18',
+    changes: [
+      'Prerender the homepage, terms, privacy, and development log.',
+      'Add robots.txt, sitemap.xml, and search metadata for public pages.',
+      'Keep the panel and overlay out of search results.',
+    ],
+  },
   {
     major: 0,
     minor: 1,
