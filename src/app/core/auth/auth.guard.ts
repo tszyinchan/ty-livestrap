@@ -6,7 +6,7 @@ import { AuthService } from './auth.service';
 
 /**
  * Lets anyone with a session through (guest or registered). Visitors without
- * a session go to the landing page, where they can start as a guest or sign in.
+ * a session go to the landing page, where they can try the product or sign in.
  * The overlay route does not use this guard.
  */
 export const authGuard = async (): Promise<boolean | UrlTree> => {

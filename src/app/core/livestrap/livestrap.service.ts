@@ -30,6 +30,7 @@ import {
   TitleLive,
   PublicOutput,
 } from './livestrap.model';
+import { buildDemoLayers } from './demo-package.util';
 import {
   outputChannelName,
   createPublicToken,
@@ -142,7 +143,7 @@ export class LivestrapService {
     return this.editMode() === PackageEditMode.Direct;
   }
 
-  async fetchAllPackages(force = false): Promise<void> {
+  async fetchAllPackages(force = false): Promise<boolean> {
     const userId = this.auth.userId();
     if (!userId) {
       this.zone.run(() => {
@@ -150,9 +151,9 @@ export class LivestrapService {
         this.layers.set([]);
         this.loading.set(false);
       });
-      return;
+      return false;
     }
-    if (this.packages().length > 0 && !force) return;
+    if (this.packages().length > 0 && !force) return true;
 
     this.loading.set(true);
     try {
@@ -194,9 +195,11 @@ export class LivestrapService {
         );
         this.loading.set(false);
       });
+      return true;
     } catch (error: unknown) {
       this.notification.handleError(this.transloco.translate('panel.errors.fetchPackages'), error);
       this.zone.run(() => this.loading.set(false));
+      return false;
     }
   }
 
@@ -522,6 +525,39 @@ export class LivestrapService {
         return false;
       });
     }
+  }
+
+  /**
+   * First-run demo: Title, Subtitle, and Logo with sample copy in the active
+   * language. Does not change `beginNewDraft()` for ordinary new packages.
+   */
+  async createDemoPackage(): Promise<string | null> {
+    const layers = buildDemoLayers({
+      titleName: this.transloco.translate('landing.demoPackage.titleName'),
+      titleRole: this.transloco.translate('landing.demoPackage.titleRole'),
+      subtitleLines: [
+        this.transloco.translate('landing.demoPackage.subtitle1'),
+        this.transloco.translate('landing.demoPackage.subtitle2'),
+        this.transloco.translate('landing.demoPackage.subtitle3'),
+      ],
+    });
+    if (!layers) {
+      this.notification.handleError(this.transloco.translate('panel.errors.savePackage'));
+      return null;
+    }
+    this.clearDraft();
+    const saved = await this.savePackage(
+      {
+        name: this.transloco.translate('landing.demoPackage.name'),
+        role: PackageRole.Channel,
+        public_token: createPublicToken(),
+        duration_ms: DEFAULT_DURATION_MS,
+        look: PackageLook.Color,
+        status: RecordStatus.Active,
+      },
+      layers,
+    );
+    return saved?.packageId ?? null;
   }
 
   beginNewDraft(): void {

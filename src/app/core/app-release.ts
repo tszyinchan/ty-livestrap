@@ -7,13 +7,24 @@
  */
 export const APP_RELEASE = {
   major: 0,
-  minor: 2,
+  minor: 3,
   patch: 0,
   versionDate: '2026-12-18',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 3,
+    patch: 0,
+    versionDate: '2026-12-18',
+    changes: [
+      'Replace the landing hero actions with Give it a try and an entry dialog.',
+      'Open a first-run demo package for a guest or a new sign-in.',
+      'Send GitHub and Google sign-in to the panel after return.',
+    ],
+  },
   {
     major: 0,
     minor: 2,

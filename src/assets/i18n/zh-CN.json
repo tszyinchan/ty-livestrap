@@ -3,6 +3,7 @@
     "signIn": "登录",
     "signOut": "退出",
     "tryAsGuest": "以访客试用",
+    "giveItATry": "试试看",
     "openPanel": "打开面板",
     "checkingSession": "正在检查登录状态",
     "continueGitHub": "使用 GitHub 继续",
@@ -45,7 +46,21 @@
     "hero": {
       "eyebrow": "免费的 OBS 网页 CG 面板",
       "title": "OBS 广播图形\n在浏览器里控制",
-      "subline": "人名条、字幕、走马灯和台标，放在一个轻量面板里。做好一套套装，在 OBS 里加为 Browser Source，就能播出。"
+      "subline": "人名条、字幕、走马灯和台标，放在一个轻量面板里。做好一套套装，在 OBS 里加为 Browser Source，就能播出。",
+      "computerRecommended": "建议使用电脑，因为手机上的编辑空间有限。"
+    },
+    "entry": {
+      "title": "试试看",
+      "tryInstantly": "立即试用",
+      "signInSaves": "登录后会保存套装，并可在另一台设备上使用。"
+    },
+    "demoPackage": {
+      "name": "演示",
+      "titleName": "王小明",
+      "titleRole": "主持人",
+      "subtitle1": "这是一行演示字幕。",
+      "subtitle2": "在面板播出下一行。",
+      "subtitle3": "空白会清掉字幕。"
     },
     "legal": {
       "continue": "继续即表示你同意{{terms}}和{{privacy}}。"

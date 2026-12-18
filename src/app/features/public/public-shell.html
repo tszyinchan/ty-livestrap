@@ -19,15 +19,8 @@
               {{ t('common.signOut') }}
             </button>
           } @else {
-            <a class="ls-btn" routerLink="/" fragment="sign-in">{{ t('common.signIn') }}</a>
-            <button
-              class="ls-btn ls-btn-dark"
-              type="button"
-              [disabled]="auth.busy()"
-              [attr.aria-busy]="auth.busy()"
-              (click)="startAsGuest()"
-            >
-              {{ t('common.tryAsGuest') }}
+            <button class="ls-btn" type="button" (click)="openEntry()">
+              {{ t('common.signIn') }}
             </button>
           }
         </div>

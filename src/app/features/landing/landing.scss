@@ -121,6 +121,14 @@ h3 {
   font-size: 13px;
 }
 
+.computer-note {
+  display: none;
+  width: 100%;
+  margin: 0;
+  color: #5f6368;
+  font-size: 13px;
+}
+
 .demo-block {
   padding-top: 48px;
 }
@@ -578,6 +586,10 @@ input:focus-visible {
 }
 
 @media (max-width: 767px) {
+  .computer-note {
+    display: block;
+  }
+
   h1 {
     font-size: 38px;
   }

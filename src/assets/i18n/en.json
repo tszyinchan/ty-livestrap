@@ -3,6 +3,7 @@
     "signIn": "Sign in",
     "signOut": "Sign out",
     "tryAsGuest": "Try as guest",
+    "giveItATry": "Give it a try",
     "openPanel": "Open Panel",
     "checkingSession": "Checking session",
     "continueGitHub": "Continue with GitHub",
@@ -45,7 +46,21 @@
     "hero": {
       "eyebrow": "Free web CG panel for OBS",
       "title": "Broadcast graphics for OBS\nControlled from your browser",
-      "subline": "Lower thirds, subtitles, tickers and logo bugs in one lightweight panel. Build a package, add it to OBS as a Browser Source, and cue it live."
+      "subline": "Lower thirds, subtitles, tickers and logo bugs in one lightweight panel. Build a package, add it to OBS as a Browser Source, and cue it live.",
+      "computerRecommended": "A computer is recommended because editing space on a phone is limited."
+    },
+    "entry": {
+      "title": "Give it a try",
+      "tryInstantly": "Try instantly",
+      "signInSaves": "Signing in saves packages and makes them available on another device."
+    },
+    "demoPackage": {
+      "name": "Demo",
+      "titleName": "Jane Doe",
+      "titleRole": "Host",
+      "subtitle1": "This is a sample subtitle line.",
+      "subtitle2": "Cue the next line from the Panel.",
+      "subtitle3": "Blank clears the caption."
     },
     "legal": {
       "continue": "By continuing, you agree to the {{terms}} and {{privacy}}."

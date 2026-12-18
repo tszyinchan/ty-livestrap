@@ -3,6 +3,7 @@
     "signIn": "登入",
     "signOut": "登出",
     "tryAsGuest": "用訪客試下",
+    "giveItATry": "試吓先",
     "openPanel": "開面板",
     "checkingSession": "檢查緊登入狀態",
     "continueGitHub": "用 GitHub 繼續",
@@ -45,7 +46,21 @@
     "hero": {
       "eyebrow": "免費嘅 OBS 網頁 CG 面板",
       "title": "OBS 廣播圖形\n喺瀏覽器度控制",
-      "subline": "人名條、字幕、走馬燈同台標，一個輕量面板搞掂。整一套套裝，喺 OBS 加做 Browser Source，就可以出街。"
+      "subline": "人名條、字幕、走馬燈同台標，一個輕量面板搞掂。整一套套裝，喺 OBS 加做 Browser Source，就可以出街。",
+      "computerRecommended": "建議用電腦，因為手機位唔夠，改嘢唔方便。"
+    },
+    "entry": {
+      "title": "試吓先",
+      "tryInstantly": "即刻試",
+      "signInSaves": "登入之後會儲低套裝，喺另一部機都可以用。"
+    },
+    "demoPackage": {
+      "name": "示範",
+      "titleName": "王小明",
+      "titleRole": "主持人",
+      "subtitle1": "呢句係示範字幕。",
+      "subtitle2": "喺面板度出下一句。",
+      "subtitle3": "空白就會清走字幕。"
     },
     "legal": {
       "continue": "繼續即係同意{{terms}}同{{privacy}}。"

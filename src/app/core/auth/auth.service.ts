@@ -13,6 +13,8 @@ import {
 
 const SECONDS_PER_MINUTE = 60;
 const UNEXPECTED_REDEEM = 'UNEXPECTED_REDEEM';
+/** Set before GitHub / Google redirect so `/` can send the user onward. */
+const AFTER_SIGN_IN_KEY = 'livestrap-after-sign-in';
 
 function parseRedeemResult(raw: unknown): RedeemResult {
   const value = typeof raw === 'object' && raw !== null ? raw : {};
@@ -95,8 +97,12 @@ export class AuthService {
   async continueAsGuest(): Promise<boolean> {
     this.busy.set(true);
     try {
-      const { error } = await this.supabase.auth.signInAnonymously();
+      const { data, error } = await this.supabase.auth.signInAnonymously();
       if (error) throw error;
+      // `onAuthStateChange` also writes this. Apply it now so the caller can
+      // load packages before that callback runs.
+      if (data.session) this.sessionState.set(data.session);
+      this.clearAfterSignIn();
       return true;
     } catch (error: unknown) {
       this.notification.handleError(this.transloco.translate('auth.guestFailed'), error);
@@ -121,12 +127,14 @@ export class AuthService {
         if (signOutError) throw signOutError;
       }
       const options = { redirectTo: `${this.document.location.origin}/` };
+      this.rememberAfterSignIn();
       const { error } = link
         ? await this.supabase.auth.linkIdentity({ provider, options })
         : await this.supabase.auth.signInWithOAuth({ provider, options });
       if (error) throw error;
       return true;
     } catch (error: unknown) {
+      this.clearAfterSignIn();
       this.notification.handleError(this.transloco.translate('auth.signInFailed'), error);
       return false;
     } finally {
@@ -227,9 +235,40 @@ export class AuthService {
   }
 
   async signOut(): Promise<void> {
+    this.clearAfterSignIn();
     const { error } = await this.supabase.auth.signOut();
     if (error) {
       this.notification.handleError(this.transloco.translate('auth.signOutFailed'), error);
+    }
+  }
+
+  /** True once after a GitHub / Google redirect. Clears the stored flag. */
+  takeAfterSignIn(): boolean {
+    if (!this.browser) return false;
+    try {
+      const pending = sessionStorage.getItem(AFTER_SIGN_IN_KEY) === '1';
+      sessionStorage.removeItem(AFTER_SIGN_IN_KEY);
+      return pending;
+    } catch {
+      return false;
+    }
+  }
+
+  private rememberAfterSignIn(): void {
+    if (!this.browser) return;
+    try {
+      sessionStorage.setItem(AFTER_SIGN_IN_KEY, '1');
+    } catch {
+      // Private mode can block sessionStorage. The user stays on the landing page.
+    }
+  }
+
+  private clearAfterSignIn(): void {
+    if (!this.browser) return;
+    try {
+      sessionStorage.removeItem(AFTER_SIGN_IN_KEY);
+    } catch {
+      // Same as rememberAfterSignIn: storage may be unavailable.
     }
   }
 }
