@@ -22,7 +22,7 @@ Package names in this script are fictional. Do not use real broadcaster branding
 
 - [ ] `http://localhost:4200` opens (`npm start`)
 - [ ] The app is talking to a Supabase project whose tables already exist. That is either the hosted project (same habit as Jaxfr) or the local Docker stack. You do not need both
-- [ ] Signed in as a member. The landing page says all elements are unlocked. A guest session fails image upload and Finance on purpose
+- [ ] Signed in as a member. A guest session fails image upload and Finance on purpose
 - [ ] `/panel` has no package whose name starts with `[TEST]`
 
 ## A — Two packages

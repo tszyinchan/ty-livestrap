@@ -121,11 +121,6 @@
     "account": {
       "title": "訪客、帳號與受邀",
       "lede": "訪客和帳號使用相同的圖形，輸出都會帶 LiveStrap 浮水印。受邀會拿掉浮水印，並解除這些限制。",
-      "guestSession": "你正在使用訪客工作階段。",
-      "signedInFullEmail": "已以 {{email}} 登入，並擁有完整使用權。",
-      "signedInFull": "已登入，並擁有完整使用權。",
-      "signedInLimitedEmail": "已以 {{email}} 登入。在邀請碼生效前，限制與訪客相同。",
-      "signedInLimited": "已登入。在邀請碼生效前，限制與訪客相同。",
       "guestLead": "不用登入。資料留在這個瀏覽器。",
       "guestPackage": "{{count}} 個套裝",
       "guestLayers": "該套裝內 {{count}} 個圖層",
@@ -145,8 +140,7 @@
       "invitedUpload": "上傳 PNG 或 WebP 標誌",
       "invitedLimits": "套裝、圖層與文字行數沒有上限",
       "invitedWatermark": "沒有 LiveStrap 浮水印",
-      "inviteAsk": "邀請碼由人工發放。索取請寄信至 {{email}}。",
-      "apply": "套用邀請碼"
+      "inviteAsk": "邀請碼由人工發放。索取請寄信至 {{email}}。"
     },
     "faq": {
       "obsQ": "怎樣接到 OBS？",

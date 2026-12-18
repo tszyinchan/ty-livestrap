@@ -424,63 +424,8 @@ h3 {
   color: #1f6fe0;
 }
 
-.status,
 .lede {
   color: #5f6368;
-}
-
-.status {
-  margin: -12px 0 20px;
-}
-
-.invite {
-  margin-top: 28px;
-}
-
-.invite,
-.email {
-  display: grid;
-  justify-items: start;
-  gap: 12px;
-  width: min(420px, 100%);
-}
-
-.email {
-  margin-top: 12px;
-}
-
-.invite label,
-.email label {
-  display: grid;
-  gap: 6px;
-  width: 100%;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-input {
-  width: 100%;
-  height: 44px;
-  padding: 0 12px;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #fff;
-  color: #17181c;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.email-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.error {
-  color: #17181c;
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .faq {

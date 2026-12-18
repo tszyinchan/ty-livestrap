@@ -121,11 +121,6 @@
     "account": {
       "title": "Guest, Account, and Invited",
       "lede": "Guest and Account use the same graphics, and both put a LiveStrap watermark on the output. Invited takes the watermark off and lifts the limits.",
-      "guestSession": "You are in a guest session.",
-      "signedInFullEmail": "Signed in as {{email}} with full access.",
-      "signedInFull": "Signed in with full access.",
-      "signedInLimitedEmail": "Signed in as {{email}}. The same limits as a guest apply until an invite code is accepted.",
-      "signedInLimited": "Signed in. The same limits as a guest apply until an invite code is accepted.",
       "guestLead": "No sign-in. Kept in this browser.",
       "guestPackage": "{{count}} package",
       "guestLayers": "{{count}} layers in that package",
@@ -145,8 +140,7 @@
       "invitedUpload": "Upload a PNG or WebP logo",
       "invitedLimits": "No cap on packages, layers, or text lines",
       "invitedWatermark": "No LiveStrap watermark",
-      "inviteAsk": "Invite codes are given out manually. Email {{email}} to ask for one.",
-      "apply": "Apply invite code"
+      "inviteAsk": "Invite codes are given out manually. Email {{email}} to ask for one."
     },
     "faq": {
       "obsQ": "How does it connect to OBS?",

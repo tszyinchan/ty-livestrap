@@ -8,7 +8,7 @@ LiveStrap is a personal, noncommercial portfolio project.
 
 | URL | What it is |
 |---|---|
-| `/` | Landing. Try as a guest, or sign in and unlock the product with an invite code |
+| `/` | Landing. Try as a guest, or sign in |
 | `/privacy` | Privacy |
 | `/terms` | Terms |
 | `/development-log` | Public development log (version notes) |

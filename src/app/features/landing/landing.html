@@ -163,23 +163,6 @@
       <div class="wrap">
         <h2>{{ t('landing.account.title') }}</h2>
         <p class="lede">{{ t('landing.account.lede') }}</p>
-        @if (auth.ready() && auth.isSignedIn()) {
-          <p class="status">
-            @if (auth.isGuest()) {
-              {{ t('landing.account.guestSession') }}
-            } @else if (auth.hasAccess()) {
-              @if (auth.email(); as email) {
-                {{ t('landing.account.signedInFullEmail', { email: email }) }}
-              } @else {
-                {{ t('landing.account.signedInFull') }}
-              }
-            } @else if (auth.email(); as email) {
-              {{ t('landing.account.signedInLimitedEmail', { email: email }) }}
-            } @else {
-              {{ t('landing.account.signedInLimited') }}
-            }
-          </p>
-        }
         <div class="plans">
           <article class="plan">
             <h3>{{ t('common.guest') }}</h3>
@@ -247,28 +230,6 @@
             </p>
           </article>
         </div>
-        @if (auth.ready() && auth.isSignedIn() && !auth.isGuest() && !auth.hasAccess()) {
-          <form class="invite" (ngSubmit)="redeem()">
-            <label>
-              <span>{{ t('common.inviteCode') }}</span>
-              <input
-                name="inviteCode"
-                autocomplete="off"
-                spellcheck="false"
-                required
-                [(ngModel)]="inviteCode"
-              />
-            </label>
-            <button
-              class="ls-btn"
-              type="submit"
-              [disabled]="auth.busy() || !inviteCode().trim()"
-              [attr.aria-busy]="auth.busy()"
-            >
-              {{ t('landing.account.apply') }}
-            </button>
-          </form>
-        }
       </div>
     </section>
 

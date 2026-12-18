@@ -8,12 +8,21 @@
 export const APP_RELEASE = {
   major: 0,
   minor: 3,
-  patch: 4,
+  patch: 5,
   versionDate: '2026-12-18',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 3,
+    patch: 5,
+    versionDate: '2026-12-18',
+    changes: [
+      'Remove invite-code entry and session status from the landing page.',
+    ],
+  },
   {
     major: 0,
     minor: 3,
