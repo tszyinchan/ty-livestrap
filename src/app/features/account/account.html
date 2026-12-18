@@ -34,6 +34,10 @@
         <section>
           <h2>{{ t('account.keepTitle') }}</h2>
           <p>{{ t('account.keepLead') }}</p>
+          @if (auth.identityTakenNotice()) {
+            <p class="notice">{{ t('auth.identityTaken') }}</p>
+            <p>{{ t('auth.identityTakenDetail') }}</p>
+          }
           <div class="providers">
             <button
               class="ls-btn"

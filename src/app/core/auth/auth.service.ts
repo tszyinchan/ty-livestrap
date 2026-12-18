@@ -55,7 +55,7 @@ export class AuthService {
   private readonly sessionState = signal<Session | null>(null);
   private readonly readyState = signal(false);
   private readonly accessState = signal(false);
-  private readonly existingAccountHintState = signal(false);
+  private readonly identityTakenNoticeState = signal(false);
   /** Read before Supabase finishes the redirect, then cleared from the URL. */
   private pendingCallbackError: AuthCallbackError | null = null;
   private callbackErrorReported = false;
@@ -71,8 +71,8 @@ export class AuthService {
   readonly isSignedIn = computed(() => this.sessionState() !== null);
   readonly isGuest = computed(() => this.sessionState()?.user.is_anonymous === true);
   readonly email = computed(() => this.sessionState()?.user.email ?? null);
-  /** Guest link hit an existing Google / GitHub account. Account opens Sign in. */
-  readonly existingAccountHint = this.existingAccountHintState.asReadonly();
+  /** Guest link hit an existing Google / GitHub account. Account shows this inline. */
+  readonly identityTakenNotice = this.identityTakenNoticeState.asReadonly();
 
   constructor() {
     // Prerender has no stored session. Leave `ready` false so the HTML matches
@@ -89,13 +89,6 @@ export class AuthService {
         });
       }, 0);
     });
-  }
-
-  /** True once. The Account page uses this to open Sign in to an existing account. */
-  consumeExistingAccountHint(): boolean {
-    if (!this.existingAccountHintState()) return false;
-    this.existingAccountHintState.set(false);
-    return true;
   }
 
   /** Reads `core_has_product`. Guests never hold a product. */
@@ -147,7 +140,10 @@ export class AuthService {
         const { error: signOutError } = await this.supabase.auth.signOut();
         if (signOutError) throw signOutError;
       }
-      const options = { redirectTo: `${this.document.location.origin}/` };
+      this.identityTakenNoticeState.set(false);
+      const origin = this.document.location.origin;
+      // Guest linking returns to Account. Sign-in still returns to `/`.
+      const options = { redirectTo: link ? `${origin}/account` : `${origin}/` };
       this.rememberAfterSignIn();
       const { error } = link
         ? await this.supabase.auth.linkIdentity({ provider, options })
@@ -157,11 +153,11 @@ export class AuthService {
     } catch (error: unknown) {
       this.clearAfterSignIn();
       const taken = link && identityAlreadyLinked(error);
-      if (taken) this.existingAccountHintState.set(true);
-      this.notification.handleError(
-        this.transloco.translate(taken ? 'auth.identityTaken' : 'auth.signInFailed'),
-        taken ? new Error(this.transloco.translate('auth.identityTakenDetail')) : error,
-      );
+      if (taken) {
+        this.identityTakenNoticeState.set(true);
+        return false;
+      }
+      this.notification.handleError(this.transloco.translate('auth.signInFailed'), error);
       return false;
     } finally {
       this.busy.set(false);
@@ -340,15 +336,18 @@ export class AuthService {
     this.pendingCallbackError = null;
     this.clearAfterSignIn();
     const taken = identityAlreadyLinked(callback);
-    if (taken) this.existingAccountHintState.set(true);
+    if (taken && this.isGuest()) {
+      this.identityTakenNoticeState.set(true);
+      void this.router.navigateByUrl('/account', { replaceUrl: true });
+      return;
+    }
     this.notification.handleError(
-      this.transloco.translate(taken ? 'auth.identityTaken' : 'auth.signInFailed'),
-      taken
-        ? new Error(this.transloco.translate('auth.identityTakenDetail'))
-        : new Error(callback.message || callback.code),
+      this.transloco.translate('auth.signInFailed'),
+      new Error(callback.message || callback.code),
     );
-    const next = taken && this.isGuest() ? '/account' : this.document.location.pathname || '/';
-    void this.router.navigateByUrl(next, { replaceUrl: true });
+    void this.router.navigateByUrl(this.document.location.pathname || '/', {
+      replaceUrl: true,
+    });
   }
 }
 
