@@ -13,12 +13,13 @@ import { PanelCrossing } from '../panel-crossing/panel-crossing.service';
  * in-Panel moves never use this.
  */
 export const panelCrossingGuard = async (): Promise<boolean | UrlTree> => {
+  // inject() must run before the first await: the injection context ends there.
   if (!isPlatformBrowser(inject(PLATFORM_ID))) return true;
   const auth = inject(AuthService);
-  await firstValueFrom(toObservable(auth.ready).pipe(filter((ready) => ready)));
-  if (!auth.isSignedIn()) return true;
   const crossing = inject(PanelCrossing);
   const router = inject(Router);
+  await firstValueFrom(toObservable(auth.ready).pipe(filter((ready) => ready)));
+  if (!auth.isSignedIn()) return true;
   if (await crossing.allowPanelEntry()) return true;
   return router.parseUrl(crossing.backUrl());
 };
