@@ -1,9 +1,8 @@
-<ng-container *transloco="let t">
-  <app-window [title]="t('landing.entry.title')">
+<div class="dialog" *transloco="let t">
+  <header class="title-row">
+    <h2 class="title">{{ t('landing.entry.title') }}</h2>
     <button
-      windowActions
-      appBtn
-      iconOnly
+      class="close"
       type="button"
       [attr.aria-label]="t('common.close')"
       [title]="t('common.close')"
@@ -11,41 +10,38 @@
     >
       <app-icon name="close" size="sm" />
     </button>
+  </header>
 
-    <p class="phone">{{ t('landing.entry.phoneWarning') }}</p>
+  <app-sign-in-options [showEmail]="false" [fullWidth]="true" [googleFirst]="true" />
 
-    <app-sign-in-options [showEmail]="false" [fullWidth]="true" [googleFirst]="true" />
+  <div class="or" role="separator">
+    <span>{{ t('landing.entry.or') }}</span>
+  </div>
 
-    <div class="or" role="separator">
-      <span>{{ t('landing.entry.or') }}</span>
-    </div>
+  <button
+    class="ls-btn guest"
+    type="button"
+    [disabled]="auth.busy() || entry.busy()"
+    [attr.aria-busy]="auth.busy() || entry.busy()"
+    (click)="continueAsGuest()"
+  >
+    {{ t('landing.entry.continueAsGuest') }}
+  </button>
 
-    <button
-      appBtn
-      type="button"
-      class="guest"
-      [disabled]="auth.busy() || entry.busy()"
-      [loading]="auth.busy() || entry.busy()"
-      (click)="continueAsGuest()"
-    >
-      {{ t('landing.entry.continueAsGuest') }}
-    </button>
+  <p class="hint">{{ t('landing.entry.guestNote') }}</p>
 
-    <p class="hint">{{ t('landing.entry.guestNote') }}</p>
-
-    <p class="fine">
-      <app-i18n-text messageKey="landing.legal.continue">
-        <ng-template appI18nSlot="terms"
-          ><a class="text-link" routerLink="/terms" (click)="close()">{{
-            'common.terms' | transloco
-          }}</a></ng-template
-        >
-        <ng-template appI18nSlot="privacy"
-          ><a class="text-link" routerLink="/privacy" (click)="close()">{{
-            'common.privacy' | transloco
-          }}</a></ng-template
-        >
-      </app-i18n-text>
-    </p>
-  </app-window>
-</ng-container>
+  <p class="fine">
+    <app-i18n-text messageKey="landing.legal.continue">
+      <ng-template appI18nSlot="terms"
+        ><a class="text-link" routerLink="/terms" (click)="close()">{{
+          'common.terms' | transloco
+        }}</a></ng-template
+      >
+      <ng-template appI18nSlot="privacy"
+        ><a class="text-link" routerLink="/privacy" (click)="close()">{{
+          'common.privacy' | transloco
+        }}</a></ng-template
+      >
+    </app-i18n-text>
+  </p>
+</div>

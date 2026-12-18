@@ -1,11 +1,18 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  ViewEncapsulation,
+  inject,
+} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ToastHost } from '../toast/toast-host';
+import { ZoneService } from '../../core/zone/zone.service';
+import { ToastHost, ToastLook } from '../toast/toast-host';
 
 /**
  * Shell for every screen that uses the Aero look: wallpaper, toasts, and the
- * global Aero tokens. The overlay route (/o/:token) is NOT a child of this
- * shell, so it never receives any of this CSS.
+ * global Aero tokens. Public pages and the overlay route (/o/:token) are NOT
+ * children of this shell, so they never receive any of this CSS.
  *
  * ViewEncapsulation.None on purpose: this component's styles are the global
  * Aero layer (tokens, base font, CDK overlay and backdrop styles).
@@ -18,4 +25,15 @@ import { ToastHost } from '../toast/toast-host';
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AeroShell {}
+export class AeroShell implements OnDestroy {
+  private readonly zone = inject(ZoneService);
+  protected readonly toastLook = ToastLook;
+
+  constructor() {
+    this.zone.enterPanel();
+  }
+
+  ngOnDestroy(): void {
+    this.zone.leavePanel();
+  }
+}

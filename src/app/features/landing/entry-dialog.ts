@@ -5,9 +5,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService } from '@jsverse/tr
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { I18nSlot, I18nText } from '../../core/i18n/i18n-text';
-import { Button } from '../../ui/button/button';
 import { Icon } from '../../ui/icon/icon';
-import { Window } from '../../ui/window/window';
 import { EntryFlow } from './entry-flow';
 import { SignInOptions } from './sign-in-options';
 
@@ -20,8 +18,8 @@ export class EntryDialog {
   async open(): Promise<void> {
     const ref = this.dialog.open<void, undefined, EntryDialogPanel>(EntryDialogPanel, {
       ariaLabel: this.transloco.translate('landing.entry.title'),
-      backdropClass: 'aero-backdrop',
-      panelClass: 'aero-dialog-panel',
+      backdropClass: 'public-backdrop',
+      panelClass: 'public-dialog-panel',
       autoFocus: 'first-tabbable',
     });
     await firstValueFrom(ref.closed);
@@ -36,8 +34,6 @@ export class EntryDialog {
     TranslocoPipe,
     I18nText,
     I18nSlot,
-    Window,
-    Button,
     Icon,
     SignInOptions,
   ],

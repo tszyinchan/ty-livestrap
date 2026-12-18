@@ -1,0 +1,18 @@
+<div class="dialog">
+  <h2 class="title">{{ data.title }}</h2>
+  <p class="message">{{ data.message }}</p>
+  <div class="buttons">
+    <button class="ls-btn" type="button" (click)="cancel()">
+      {{ data.cancelLabel ?? ('common.cancel' | transloco) }}
+    </button>
+    <button
+      class="ls-btn"
+      type="button"
+      [class.ls-btn-dark]="!data.destructive"
+      [class.danger]="data.destructive"
+      (click)="confirm()"
+    >
+      {{ data.confirmLabel ?? ('common.ok' | transloco) }}
+    </button>
+  </div>
+</div>

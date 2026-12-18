@@ -1,14 +1,14 @@
 // Aero design tokens (Win7-style blue glass, one theme, no dark mode).
 //
-// These are CSS variables on :root so they also reach CDK overlays (dialogs),
-// which live outside the app root. They are only emitted when AeroShell is
-// created. The overlay route (/o/:token) never creates the shell, so it never
-// receives any Aero CSS.
+// These are CSS variables on html.ls-zone-panel so they also reach CDK overlays
+// (dialogs), which live outside the app root. They are only emitted when
+// AeroShell is created. Public pages and the overlay route (/o/:token) never
+// create the shell, so they never receive any Aero CSS.
 //
 // No Microsoft assets. The wallpaper is our own CSS gradient. Segoe UI is only
 // named in the font stack and is not bundled.
 
-:root {
+html.ls-zone-panel {
   // Type
   --aero-font:
     'Segoe UI', 'Segoe UI Variable', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;

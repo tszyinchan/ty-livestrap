@@ -22,22 +22,29 @@ const layerDeskRoute = {
  * `/panel` (package list), `/panel/:id`, `/panel/:id/layer/:layerId`.
  * A new package is named and saved from the list, then opened here.
  * The Layer desk is a child of the Panel, so it renders inside the Panel's desk area.
+ * AeroShell wraps these pages so Public routes never load Panel CSS.
  */
 export const PANEL_ROUTES: Routes = [
   {
     path: '',
-    pathMatch: 'full',
-    loadComponent: () => import('./panel-list').then((m) => m.PanelList),
-  },
-  {
-    path: 'new',
-    redirectTo: '/panel',
-    pathMatch: 'full',
-  },
-  {
-    path: ':id',
-    loadComponent: () => import('./panel-edit').then((m) => m.PanelEdit),
-    canDeactivate: [packageUnsavedGuard],
-    children: [layerDeskRoute],
+    loadComponent: () => import('../../ui/aero/aero-shell').then((m) => m.AeroShell),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () => import('./panel-list').then((m) => m.PanelList),
+      },
+      {
+        path: 'new',
+        redirectTo: '/panel',
+        pathMatch: 'full',
+      },
+      {
+        path: ':id',
+        loadComponent: () => import('./panel-edit').then((m) => m.PanelEdit),
+        canDeactivate: [packageUnsavedGuard],
+        children: [layerDeskRoute],
+      },
+    ],
   },
 ];

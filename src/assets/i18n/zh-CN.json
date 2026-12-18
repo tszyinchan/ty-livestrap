@@ -52,10 +52,15 @@
     },
     "entry": {
       "title": "登录或创建账号",
-      "phoneWarning": "面板是为电脑设计的。在手机上，编辑空间有限。",
       "or": "或",
       "continueAsGuest": "以访客继续",
       "guestNote": "访客套装只能在此设备的这个浏览器中使用。"
+    },
+    "panelNotice": {
+      "title": "面板使用桌面布局",
+      "body": "在此屏幕上，控件可能较小，编辑时可能需要滚动。建议使用电脑。",
+      "continueAnyway": "仍然继续",
+      "goBack": "返回"
     },
     "demoPackage": {
       "name": "演示",

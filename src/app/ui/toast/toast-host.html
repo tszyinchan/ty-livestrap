@@ -1,7 +1,9 @@
-<div class="stack">
+<div class="stack" [class.stack-public]="look() === looks.Public">
   @for (toast of notifications.toasts(); track toast.id) {
     <div
       class="toast"
+      [class.toast-aero]="look() === looks.Aero"
+      [class.toast-public]="look() === looks.Public"
       [attr.data-kind]="toast.kind"
       [attr.role]="toast.kind === ToastKind.Error ? 'alert' : 'status'"
     >
@@ -12,15 +14,26 @@
           <span class="detail">{{ toast.detail }}</span>
         }
       </span>
-      <button
-        appBtn
-        type="button"
-        iconOnly
-        [attr.aria-label]="'common.dismiss' | transloco"
-        (click)="notifications.dismiss(toast.id)"
-      >
-        <app-icon name="close" size="sm" />
-      </button>
+      @if (look() === looks.Public) {
+        <button
+          class="dismiss"
+          type="button"
+          [attr.aria-label]="'common.dismiss' | transloco"
+          (click)="notifications.dismiss(toast.id)"
+        >
+          <app-icon name="close" size="sm" />
+        </button>
+      } @else {
+        <button
+          appBtn
+          type="button"
+          iconOnly
+          [attr.aria-label]="'common.dismiss' | transloco"
+          (click)="notifications.dismiss(toast.id)"
+        >
+          <app-icon name="close" size="sm" />
+        </button>
+      }
     </div>
   }
 </div>

@@ -1,5 +1,3 @@
-@use '../aero/mixins' as aero;
-
 // No backdrop blur here: toasts can sit over the On air iframe.
 .stack {
   position: fixed;
@@ -18,14 +16,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 8px 8px 12px;
-  border: 1px solid var(--aero-border-strong);
-  border-left-width: 5px;
-  border-radius: var(--aero-radius-md);
-  background: linear-gradient(180deg, #ffffff 0%, #eef3f9 100%);
-  box-shadow: var(--aero-shadow-pop);
-  color: var(--aero-text);
-  font-size: var(--aero-font-size);
   pointer-events: auto;
 }
 
@@ -42,13 +32,24 @@
   overflow-wrap: anywhere;
 }
 
-.detail {
+.toast-aero {
+  padding: 8px 8px 8px 12px;
+  border: 1px solid var(--aero-border-strong);
+  border-left-width: 5px;
+  border-radius: var(--aero-radius-md);
+  background: linear-gradient(180deg, #ffffff 0%, #eef3f9 100%);
+  box-shadow: var(--aero-shadow-pop);
+  color: var(--aero-text);
+  font-size: var(--aero-font-size);
+}
+
+.toast-aero .detail {
   color: var(--aero-text-muted);
   font-size: 12px;
   line-height: 1.35;
 }
 
-.toast[data-kind='success'] {
+.toast-aero[data-kind='success'] {
   border-left-color: var(--aero-success);
 
   app-icon {
@@ -56,7 +57,7 @@
   }
 }
 
-.toast[data-kind='error'] {
+.toast-aero[data-kind='error'] {
   border-left-color: var(--aero-danger);
 
   app-icon {
@@ -64,10 +65,63 @@
   }
 }
 
-.toast[data-kind='info'] {
+.toast-aero[data-kind='info'] {
   border-left-color: var(--aero-accent);
 
   app-icon {
     color: var(--aero-accent-strong);
   }
+}
+
+.toast-public {
+  padding: 10px 10px 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(23 24 28 / 0.12);
+  color: #17181c;
+  font-size: 14px;
+}
+
+.toast-public .detail {
+  color: #5f6368;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.toast-public[data-kind='success'] app-icon {
+  color: #1f6fe0;
+}
+
+.toast-public[data-kind='error'] app-icon {
+  color: #b42318;
+}
+
+.toast-public[data-kind='info'] app-icon {
+  color: #1f6fe0;
+}
+
+.dismiss {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5f6368;
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  background: #f3f4f6;
+  color: #17181c;
+}
+
+.dismiss:focus-visible {
+  outline: 2px solid #1f6fe0;
+  outline-offset: 2px;
 }

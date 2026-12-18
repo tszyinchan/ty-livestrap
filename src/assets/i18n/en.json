@@ -52,10 +52,15 @@
     },
     "entry": {
       "title": "Sign in or create account",
-      "phoneWarning": "The Panel is designed for a computer. On a phone, editing space is limited.",
       "or": "or",
       "continueAsGuest": "Continue as guest",
       "guestNote": "Guest packages are only available in this browser on this device."
+    },
+    "panelNotice": {
+      "title": "The Panel uses a desktop layout",
+      "body": "On this screen, controls may be small and editing may require scrolling. A computer is recommended.",
+      "continueAnyway": "Continue anyway",
+      "goBack": "Go back"
     },
     "demoPackage": {
       "name": "Demo",
