@@ -41,6 +41,8 @@ export class PublicShell {
 
   constructor() {
     effect(() => {
+      // Only a fresh GitHub / Google return sets this flag. Opening `/` while
+      // already signed in must leave the landing page, including #account.
       if (!this.browser || !this.auth.ready() || !this.auth.isSignedIn()) return;
       if (!this.auth.takeAfterSignIn()) return;
       // A cancelled GitHub / Google link leaves the guest session in place.

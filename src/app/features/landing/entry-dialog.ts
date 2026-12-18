@@ -1,12 +1,5 @@
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  Injectable,
-  effect,
-  inject,
-  untracked,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injectable, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
@@ -54,17 +47,6 @@ class EntryDialogPanel {
   private readonly ref = inject<DialogRef<void, EntryDialogPanel>>(DialogRef);
   protected readonly entry = inject(EntryFlow);
   protected readonly auth = inject(AuthService);
-
-  constructor() {
-    // Email-code sign-in, when enabled, finishes on this page. GitHub / Google leave it.
-    effect(() => {
-      if (!this.auth.ready() || !this.auth.isSignedIn() || this.auth.isGuest()) return;
-      untracked(() => {
-        this.ref.close();
-        void this.entry.openWorkspace();
-      });
-    });
-  }
 
   protected close(): void {
     this.ref.close();

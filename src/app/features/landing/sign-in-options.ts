@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AuthProvider } from '../../core/auth/auth.model';
@@ -26,9 +26,13 @@ export class SignInOptions {
 
   /** Show the "I already have an account" link (guests only). */
   readonly offerExistingAccount = input(false);
+  /** The entry dialog hides email. The landing account section keeps it. */
+  readonly showEmail = input(true);
 
   protected readonly AuthProvider = AuthProvider;
-  protected readonly emailEnabled = environment.emailSignIn === true;
+  protected readonly emailEnabled = computed(
+    () => environment.emailSignIn === true && this.showEmail(),
+  );
 
   protected readonly email = signal('');
   protected readonly emailInvalid = signal(false);

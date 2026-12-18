@@ -18,7 +18,7 @@
       <app-provider-mark [provider]="AuthProvider.Google" />
       {{ t('common.continueGoogle') }}
     </button>
-    @if (emailEnabled) {
+    @if (emailEnabled()) {
       <button
         class="ls-btn"
         type="button"
@@ -31,7 +31,7 @@
     }
   </div>
 
-  @if (emailEnabled && emailOpen()) {
+  @if (emailEnabled() && emailOpen()) {
     <form class="email" (ngSubmit)="codeSent() ? verifyCode() : sendCode()">
       @if (!codeSent()) {
         <label class="field">
