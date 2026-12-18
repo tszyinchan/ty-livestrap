@@ -19,13 +19,13 @@ export const privacyEn: LegalDocument = {
     ]),
     section('collect', 'What we collect, and why', [
       p(
-        text('Account information. You can use LiveStrap as a guest, or sign in with Google or GitHub. A guest account has no name and no email; it is identified by a random identifier stored in a cookie in your browser, so the panel can find your guest packages again in that browser. Google or GitHub sign-in gives LiveStrap the email address on that account and the name the provider sends. LiveStrap has no password of its own. We use account information only to operate your account and keep your packages with you.'),
+        text('Account information. You can use LiveStrap as a guest, or sign in with Google or GitHub. A guest account has no name and no email; it is identified by a random identifier stored in browser storage, so the panel can find your guest packages again in that browser. Google or GitHub sign-in gives LiveStrap the email address on that account and the name the provider sends. LiveStrap has no password of its own. We use account information only to operate your account and keep your packages with you.'),
       ),
       p(
         text('Your content. Packages, layers, and the text you write are stored so the panel and the overlay can show them. A member can upload a logo as a PNG or WebP file. We do not use the contents of a package for anything except showing the panel and the overlay you asked for.'),
       ),
       p(
-        text('Technical information. Like most websites, our hosting and storage providers process technical information needed to serve and secure the site, such as IP address, browser type, request time, and the page requested. We use essential cookies only: the guest identifier and the sign-in session. LiveStrap does not show ads, does not run analytics, does not use advertising or tracking cookies, and does not sell personal information.'),
+        text('Technical information. Like most websites, our hosting and storage providers process technical information needed to serve and secure the site, such as IP address, browser type, request time, and the page requested. The guest identifier and the sign-in session are stored in browser storage. We use only essential browser storage. LiveStrap does not show ads, does not run analytics, does not use advertising or tracking cookies, and does not sell personal information.'),
       ),
     ]),
     section('public', 'Public addresses', [
@@ -53,7 +53,7 @@ export const privacyEn: LegalDocument = {
     ]),
     section('rights', 'Your choices and rights', [
       p(
-        text('Sign out from the account menu to end the session in this browser. Clearing cookies ends a guest session in that browser, and the guest packages may then be unreachable.'),
+        text('Sign out from the account menu to end the session in this browser. Clearing site data ends the guest session, and the guest packages may then be unreachable.'),
       ),
       p(
         text('There is no delete button in the app. Email '),

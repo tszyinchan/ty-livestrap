@@ -17,7 +17,7 @@ export const termsEn: LegalDocument = {
         text('.'),
       ),
       p(
-        text('By clicking "Try as guest", signing in, uploading a file, or otherwise using LiveStrap, you agree to these terms. If you do not agree, do not use the site.'),
+        text('By continuing as a guest, signing in or creating an account, uploading a file, or otherwise using LiveStrap, you agree to these terms. If you do not agree, do not use the site.'),
       ),
     ]),
     section('who', 'Who may use it', [
@@ -71,7 +71,7 @@ export const termsEn: LegalDocument = {
     ]),
     section('others', 'Other services', [
       p(
-        text('Sign-in uses Google or GitHub. The site is hosted on Cloudflare. Accounts, packages, and files are stored at Supabase. Weather uses Open-Meteo. Finance graphics ask Tencent and Frankfurter. The overlay runs in whatever browser or OBS you point at it.'),
+        text('Sign-in uses Google or GitHub. The site is hosted on Cloudflare. Accounts, packages, and files are stored at Supabase. Weather uses Open-Meteo. Finance graphics ask Tencent and Frankfurter. The overlay runs in whatever browser or OBS you point at it. A Google account and a GitHub account are separate LiveStrap accounts. Packages and access do not transfer or merge between them.'),
       ),
       p(
         text('We do not control those services, networks, or programs. We are not responsible for their failure, change, delay, outage, pricing, terms, or for what they do with a request. A failure of any of them is a failure we do not owe you for.'),

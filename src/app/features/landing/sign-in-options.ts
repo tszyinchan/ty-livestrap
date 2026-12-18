@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AuthProvider } from '../../core/auth/auth.model';
@@ -28,10 +36,19 @@ export class SignInOptions {
   readonly offerExistingAccount = input(false);
   /** The entry dialog hides email. The landing account section keeps it. */
   readonly showEmail = input(true);
+  /** The entry dialog stretches the provider buttons. */
+  readonly fullWidth = input(false, { transform: booleanAttribute });
+  /** The entry dialog lists Google before GitHub. */
+  readonly googleFirst = input(false, { transform: booleanAttribute });
 
   protected readonly AuthProvider = AuthProvider;
   protected readonly emailEnabled = computed(
     () => environment.emailSignIn === true && this.showEmail(),
+  );
+  protected readonly providerOrder = computed(() =>
+    this.googleFirst()
+      ? [AuthProvider.Google, AuthProvider.GitHub]
+      : [AuthProvider.GitHub, AuthProvider.Google],
   );
 
   protected readonly email = signal('');

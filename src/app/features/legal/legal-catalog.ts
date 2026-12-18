@@ -13,7 +13,7 @@ export enum LegalPageId {
 }
 
 /** Date on Terms and Privacy, `YYYY-MM-DD`. The label is translated around this value. */
-export const LEGAL_UPDATED = '2026-12-16';
+export const LEGAL_UPDATED = '2026-12-18';
 
 /**
  * Three legal texts. zh-HK uses Traditional Chinese.

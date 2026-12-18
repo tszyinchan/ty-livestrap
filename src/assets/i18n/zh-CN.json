@@ -3,7 +3,8 @@
     "signIn": "登录",
     "signOut": "退出",
     "tryAsGuest": "以访客试用",
-    "giveItATry": "试试看",
+    "getStarted": "开始使用",
+    "close": "关闭",
     "openPanel": "打开面板",
     "checkingSession": "正在检查登录状态",
     "continueGitHub": "使用 GitHub 继续",
@@ -50,9 +51,11 @@
       "computerRecommended": "建议使用电脑，因为手机上的编辑空间有限。"
     },
     "entry": {
-      "title": "试试看",
-      "tryInstantly": "立即试用",
-      "signInSaves": "登录后会保存套装，并可在另一台设备上使用。"
+      "title": "登录或创建账号",
+      "phoneWarning": "面板是为电脑设计的。在手机上，编辑空间有限。",
+      "or": "或",
+      "continueAsGuest": "以访客继续",
+      "guestNote": "访客套装只能在此设备的这个浏览器中使用。"
     },
     "demoPackage": {
       "name": "演示",

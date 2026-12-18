@@ -6,11 +6,12 @@ import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { I18nSlot, I18nText } from '../../core/i18n/i18n-text';
 import { Button } from '../../ui/button/button';
+import { Icon } from '../../ui/icon/icon';
 import { Window } from '../../ui/window/window';
 import { EntryFlow } from './entry-flow';
 import { SignInOptions } from './sign-in-options';
 
-/** Opens the try-or-sign-in dialog. Esc and the backdrop close it. */
+/** Opens the sign-in or guest dialog. Esc, the backdrop, and the close button close it. */
 @Injectable({ providedIn: 'root' })
 export class EntryDialog {
   private readonly dialog = inject(Dialog);
@@ -37,6 +38,7 @@ export class EntryDialog {
     I18nSlot,
     Window,
     Button,
+    Icon,
     SignInOptions,
   ],
   templateUrl: './entry-dialog.html',
@@ -52,7 +54,7 @@ class EntryDialogPanel {
     this.ref.close();
   }
 
-  protected async tryInstantly(): Promise<void> {
+  protected async continueAsGuest(): Promise<void> {
     this.ref.close();
     await this.entry.tryInstantly();
   }

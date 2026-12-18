@@ -68,6 +68,15 @@
   width: min(100%, 280px);
 }
 
+.providers.full {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.providers.full .ls-btn {
+  width: 100%;
+}
+
 @media (max-width: 540px) {
   .providers,
   .row {

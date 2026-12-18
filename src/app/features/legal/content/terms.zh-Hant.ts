@@ -17,7 +17,7 @@ export const termsZhHant: LegalDocument = {
         text('。'),
       ),
       p(
-        text('點選「以訪客試用」、登入、上傳檔案，或以其他方式使用 LiveStrap，即表示你同意本條款。如果你不同意，不得使用本網站。'),
+        text('以訪客身分繼續、登入或建立帳號、上傳檔案，或以其他方式使用 LiveStrap，即表示你同意本條款。如果你不同意，不得使用本網站。'),
       ),
     ]),
     section('who', '誰可以使用', [
@@ -71,7 +71,7 @@ export const termsZhHant: LegalDocument = {
     ]),
     section('others', '其他服務', [
       p(
-        text('登入使用 Google 或 GitHub。本網站託管於 Cloudflare。帳號、套裝及檔案儲存於 Supabase。天氣使用 Open-Meteo。財經圖形向 Tencent 及 Frankfurter 查詢。疊加頁在你把該頁指向的任何瀏覽器或 OBS 中執行。'),
+        text('登入使用 Google 或 GitHub。本網站託管於 Cloudflare。帳號、套裝及檔案儲存於 Supabase。天氣使用 Open-Meteo。財經圖形向 Tencent 及 Frankfurter 查詢。疊加頁在你把該頁指向的任何瀏覽器或 OBS 中執行。Google 帳號與 GitHub 帳號是彼此分開的 LiveStrap 帳號。套裝與存取權不會在兩者之間轉移或合併。'),
       ),
       p(
         text('我們不控制該等服務、網路或程式。對於它們的故障、變更、延遲、中斷、定價、條款，或它們如何處理一項請求，我們不負責。其中任何一項的故障，都是我們無須對你負責的故障。'),

@@ -3,7 +3,8 @@
     "signIn": "登入",
     "signOut": "登出",
     "tryAsGuest": "以訪客試用",
-    "giveItATry": "試試看",
+    "getStarted": "開始使用",
+    "close": "關閉",
     "openPanel": "開啟面板",
     "checkingSession": "正在確認工作階段",
     "continueGitHub": "使用 GitHub 繼續",
@@ -50,9 +51,11 @@
       "computerRecommended": "建議使用電腦，因為手機上的編輯空間有限。"
     },
     "entry": {
-      "title": "試試看",
-      "tryInstantly": "立即試用",
-      "signInSaves": "登入後會儲存套裝，並可在另一部裝置上使用。"
+      "title": "登入或建立帳號",
+      "phoneWarning": "面板是為電腦設計的。在手機上，編輯空間有限。",
+      "or": "或",
+      "continueAsGuest": "以訪客繼續",
+      "guestNote": "訪客套裝僅能在此裝置的這個瀏覽器中使用。"
     },
     "demoPackage": {
       "name": "示範",

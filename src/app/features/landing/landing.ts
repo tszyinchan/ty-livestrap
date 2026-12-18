@@ -11,7 +11,7 @@ import { LandingDemo } from './landing-demo';
 import { SignInOptions } from './sign-in-options';
 
 /**
- * Product page. Visitors open the entry dialog to try instantly or sign in.
+ * Product page. Visitors open the entry dialog to sign in or continue as a guest.
  * A registered user enters an invite code here. The preview is local state only.
  */
 @Component({
