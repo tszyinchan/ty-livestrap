@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
@@ -27,6 +34,16 @@ export class Account {
   protected readonly AuthProvider = AuthProvider;
   protected readonly inviteCode = signal('');
   protected readonly existingOpen = signal(false);
+
+  constructor() {
+    effect(() => {
+      if (!this.auth.ready()) return;
+      if (!this.auth.existingAccountHint()) return;
+      untracked(() => {
+        if (this.auth.consumeExistingAccountHint()) this.existingOpen.set(true);
+      });
+    });
+  }
 
   protected async linkProvider(provider: AuthProvider): Promise<void> {
     await this.auth.signInWithProvider(provider);

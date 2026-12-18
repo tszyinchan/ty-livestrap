@@ -8,12 +8,22 @@
 export const APP_RELEASE = {
   major: 0,
   minor: 4,
-  patch: 0,
+  patch: 1,
   versionDate: '2026-12-18',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 4,
+    patch: 1,
+    versionDate: '2026-12-18',
+    changes: [
+      'Show a message when a guest tries to link a Google or GitHub account that is already in use.',
+      'Open the Account page on Sign in to the existing account after that failed link.',
+    ],
+  },
   {
     major: 0,
     minor: 4,

@@ -1,5 +1,6 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { Session } from '@supabase/supabase-js';
 import { NotificationService } from '../notification/notification.service';
@@ -48,11 +49,16 @@ export class AuthService {
   private readonly notification = inject(NotificationService);
   private readonly transloco = inject(TranslocoService);
   private readonly document = inject(DOCUMENT);
+  private readonly router = inject(Router);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
   private readonly sessionState = signal<Session | null>(null);
   private readonly readyState = signal(false);
   private readonly accessState = signal(false);
+  private readonly existingAccountHintState = signal(false);
+  /** Read before Supabase finishes the redirect, then cleared from the URL. */
+  private pendingCallbackError: AuthCallbackError | null = null;
+  private callbackErrorReported = false;
 
   /** True once the stored session has been read. Guards wait for this. */
   readonly ready = this.readyState.asReadonly();
@@ -65,16 +71,31 @@ export class AuthService {
   readonly isSignedIn = computed(() => this.sessionState() !== null);
   readonly isGuest = computed(() => this.sessionState()?.user.is_anonymous === true);
   readonly email = computed(() => this.sessionState()?.user.email ?? null);
+  /** Guest link hit an existing Google / GitHub account. Account opens Sign in. */
+  readonly existingAccountHint = this.existingAccountHintState.asReadonly();
 
   constructor() {
     // Prerender has no stored session. Leave `ready` false so the HTML matches
     // the browser's first paint ("Checking session") and hydration stays aligned.
     if (!this.browser) return;
+    this.pendingCallbackError = readAuthCallbackError(this.document.location.href);
     this.supabase.auth.onAuthStateChange((_event, session) => {
       this.sessionState.set(session);
       // Supabase advises against awaiting client calls inside this callback.
-      setTimeout(() => void this.refreshAccess().finally(() => this.readyState.set(true)), 0);
+      setTimeout(() => {
+        void this.refreshAccess().finally(() => {
+          this.readyState.set(true);
+          this.reportAuthCallbackError();
+        });
+      }, 0);
     });
+  }
+
+  /** True once. The Account page uses this to open Sign in to an existing account. */
+  consumeExistingAccountHint(): boolean {
+    if (!this.existingAccountHintState()) return false;
+    this.existingAccountHintState.set(false);
+    return true;
   }
 
   /** Reads `core_has_product`. Guests never hold a product. */
@@ -136,6 +157,7 @@ export class AuthService {
     } catch (error: unknown) {
       this.clearAfterSignIn();
       const taken = link && identityAlreadyLinked(error);
+      if (taken) this.existingAccountHintState.set(true);
       this.notification.handleError(
         this.transloco.translate(taken ? 'auth.identityTaken' : 'auth.signInFailed'),
         taken ? new Error(this.transloco.translate('auth.identityTakenDetail')) : error,
@@ -305,15 +327,46 @@ export class AuthService {
       // Same as rememberAfterSignIn: storage may be unavailable.
     }
   }
+
+  /**
+   * `linkIdentity` fails after the provider redirect. The error is only in
+   * the return URL, so the earlier `linkIdentity()` call cannot show it.
+   */
+  private reportAuthCallbackError(): void {
+    if (this.callbackErrorReported) return;
+    const callback = this.pendingCallbackError;
+    if (!callback) return;
+    this.callbackErrorReported = true;
+    this.pendingCallbackError = null;
+    this.clearAfterSignIn();
+    const taken = identityAlreadyLinked(callback);
+    if (taken) this.existingAccountHintState.set(true);
+    this.notification.handleError(
+      this.transloco.translate(taken ? 'auth.identityTaken' : 'auth.signInFailed'),
+      taken
+        ? new Error(this.transloco.translate('auth.identityTakenDetail'))
+        : new Error(callback.message || callback.code),
+    );
+    const next = taken && this.isGuest() ? '/account' : this.document.location.pathname || '/';
+    void this.router.navigateByUrl(next, { replaceUrl: true });
+  }
+}
+
+interface AuthCallbackError {
+  code: string;
+  message: string;
 }
 
 function identityAlreadyLinked(error: unknown): boolean {
-  const code = errorField(error, 'code').toLowerCase();
+  const code = (errorField(error, 'code') || detailsCode(error)).toLowerCase();
   const message = errorField(error, 'message').toLowerCase();
   return (
     code === 'identity_already_exists' ||
+    code === 'email_exists' ||
     message.includes('already linked') ||
-    message.includes('identity is already')
+    message.includes('identity is already') ||
+    message.includes('already been registered') ||
+    message.includes('already registered')
   );
 }
 
@@ -324,4 +377,31 @@ function errorField(error: unknown, key: 'code' | 'message'): string {
     return error.message;
   }
   return '';
+}
+
+function detailsCode(error: unknown): string {
+  if (typeof error !== 'object' || error === null || !('details' in error)) return '';
+  const details = error.details;
+  if (typeof details !== 'object' || details === null || !('code' in details)) return '';
+  return typeof details.code === 'string' ? details.code : '';
+}
+
+/** GoTrue puts the same error on the query string and in the hash. */
+function readAuthCallbackError(href: string): AuthCallbackError | null {
+  const url = new URL(href);
+  const hash = url.hash.startsWith('#') ? url.hash.slice(1) : url.hash;
+  const hashParams = new URLSearchParams(hash);
+  const code = firstParam(url.searchParams, hashParams, 'error_code');
+  const message = firstParam(url.searchParams, hashParams, 'error_description');
+  const error = firstParam(url.searchParams, hashParams, 'error');
+  if (!code && !message && !error) return null;
+  return { code, message: message || error };
+}
+
+function firstParam(
+  search: URLSearchParams,
+  hash: URLSearchParams,
+  key: string,
+): string {
+  return search.get(key) || hash.get(key) || '';
 }
