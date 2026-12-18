@@ -25,8 +25,4 @@ export class Landing {
   protected openEntry(): void {
     void this.entryDialog.open();
   }
-
-  protected async signOut(): Promise<void> {
-    await this.auth.signOut();
-  }
 }

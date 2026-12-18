@@ -12,6 +12,7 @@ LiveStrap is a personal, noncommercial portfolio project.
 | `/privacy` | Privacy |
 | `/terms` | Terms |
 | `/development-log` | Public development log (version notes) |
+| `/account` | Account. Link a guest, redeem an invite code, sign out, or give up a guest |
 | `/panel` | Package list |
 | `/panel/new`, `/panel/:id` | Panel. Preview, Take, and the live On air iframe |
 | `/panel/:id/layer/:layerId` | Layer desk, inside the Panel |

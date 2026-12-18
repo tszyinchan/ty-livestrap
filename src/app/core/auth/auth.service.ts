@@ -120,8 +120,8 @@ export class AuthService {
    */
   async signInWithProvider(provider: AuthProvider, replaceGuest = false): Promise<boolean> {
     this.busy.set(true);
+    const link = this.isGuest() && !replaceGuest;
     try {
-      const link = this.isGuest() && !replaceGuest;
       if (replaceGuest) {
         const { error: signOutError } = await this.supabase.auth.signOut();
         if (signOutError) throw signOutError;
@@ -135,7 +135,11 @@ export class AuthService {
       return true;
     } catch (error: unknown) {
       this.clearAfterSignIn();
-      this.notification.handleError(this.transloco.translate('auth.signInFailed'), error);
+      const taken = link && identityAlreadyLinked(error);
+      this.notification.handleError(
+        this.transloco.translate(taken ? 'auth.identityTaken' : 'auth.signInFailed'),
+        taken ? new Error(this.transloco.translate('auth.identityTakenDetail')) : error,
+      );
       return false;
     } finally {
       this.busy.set(false);
@@ -242,6 +246,36 @@ export class AuthService {
     }
   }
 
+  /**
+   * Deletes this anonymous account and its packages. Registered accounts
+   * are rejected by the database.
+   */
+  async deleteOwnGuest(): Promise<boolean> {
+    if (!this.isGuest()) {
+      this.notification.handleError(
+        this.transloco.translate('auth.guestDeleteFailed'),
+        new Error(this.transloco.translate('auth.guestDeleteOnly')),
+      );
+      return false;
+    }
+    this.busy.set(true);
+    try {
+      const { error } = await this.supabase.rpc('livestrap_delete_own_guest');
+      if (error) throw error;
+      this.clearAfterSignIn();
+      await this.supabase.auth.signOut();
+      this.sessionState.set(null);
+      this.accessState.set(false);
+      this.notification.showSuccess(this.transloco.translate('auth.guestDeleted'));
+      return true;
+    } catch (error: unknown) {
+      this.notification.handleError(this.transloco.translate('auth.guestDeleteFailed'), error);
+      return false;
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
   /** True once after a GitHub / Google redirect. Clears the stored flag. */
   takeAfterSignIn(): boolean {
     if (!this.browser) return false;
@@ -271,4 +305,23 @@ export class AuthService {
       // Same as rememberAfterSignIn: storage may be unavailable.
     }
   }
+}
+
+function identityAlreadyLinked(error: unknown): boolean {
+  const code = errorField(error, 'code').toLowerCase();
+  const message = errorField(error, 'message').toLowerCase();
+  return (
+    code === 'identity_already_exists' ||
+    message.includes('already linked') ||
+    message.includes('identity is already')
+  );
+}
+
+function errorField(error: unknown, key: 'code' | 'message'): string {
+  if (typeof error !== 'object' || error === null) return '';
+  if (key === 'code' && 'code' in error && typeof error.code === 'string') return error.code;
+  if (key === 'message' && 'message' in error && typeof error.message === 'string') {
+    return error.message;
+  }
+  return '';
 }

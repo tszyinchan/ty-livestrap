@@ -8,13 +8,9 @@
         <div class="actions" id="sign-in">
           @if (!auth.ready()) {
             <p class="fine">{{ t('common.checkingSession') }}</p>
-          } @else if (auth.isGuest()) {
-            <a class="ls-btn ls-btn-dark" routerLink="/panel">{{ t('common.openPanel') }}</a>
           } @else if (auth.isSignedIn()) {
             <a class="ls-btn ls-btn-dark" routerLink="/panel">{{ t('common.openPanel') }}</a>
-            <button class="ls-btn" type="button" [disabled]="auth.busy()" (click)="signOut()">
-              {{ t('common.signOut') }}
-            </button>
+            <a class="ls-btn" routerLink="/account">{{ t('common.account') }}</a>
           } @else {
             <button
               class="ls-btn ls-btn-dark ls-btn-lg"

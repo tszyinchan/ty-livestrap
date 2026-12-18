@@ -23,8 +23,8 @@ import { EntryFlow } from '../landing/entry-flow';
 import { PublicZone } from './public-zone';
 
 /**
- * Header and footer for the landing page, Privacy, Terms, and Development log.
- * This shell stays mounted while those pages change.
+ * Header and footer for the landing page, Privacy, Terms, Development log,
+ * and the Account page. This shell stays mounted while those pages change.
  */
 @Component({
   selector: 'app-public-shell',
@@ -71,9 +71,5 @@ export class PublicShell implements OnDestroy {
 
   protected openEntry(): void {
     void this.entryDialog.open();
-  }
-
-  protected async signOut(): Promise<void> {
-    await this.auth.signOut();
   }
 }

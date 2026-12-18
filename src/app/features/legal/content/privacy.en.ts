@@ -53,10 +53,10 @@ export const privacyEn: LegalDocument = {
     ]),
     section('rights', 'Your choices and rights', [
       p(
-        text('Sign out from the account menu to end the session in this browser. Clearing site data ends the guest session, and the guest packages may then be unreachable.'),
+        text('Sign out from the Account page to end the session in this browser. A guest can give up that guest account on the Account page, which deletes the guest and its packages. Clearing site data ends the guest session, and the guest packages may then be unreachable.'),
       ),
       p(
-        text('There is no delete button in the app. Email '),
+        text('There is no delete button for a Google or GitHub account. Email '),
         mail('hello@tychan.net'),
         text(' to ask us to delete a Google or GitHub account and the packages stored with it, or to ask what account information we hold about you or to correct it. We may ask you to show that you control the account before we act. We will respond within a reasonable time. Deletion removes the account from the live service, subject to the backup note above. We do not promise to send you a copy of your data first. Rights that privacy law gives you and does not allow you to waive are not removed by this page.'),
       ),

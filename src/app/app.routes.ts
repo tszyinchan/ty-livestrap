@@ -20,7 +20,8 @@ const lazyPanelCrossingGuard: CanActivateFn = async () => {
 
 /**
  * Route map (see docs/PROJECT-PLAN.md section 7).
- * Every route is lazy. Public pages use PublicShell. Panel pages use AeroShell.
+ * Every route is lazy. Public pages use PublicShell, including `/account`.
+ * Panel pages use AeroShell.
  * The overlay route (`o/:token`) is outside both shells: no auth guard, and it
  * must never load Public or Aero UI styles.
  */
@@ -46,6 +47,11 @@ export const routes: Routes = [
         path: 'development-log',
         loadComponent: () =>
           import('./features/development-log/development-log').then((m) => m.DevelopmentLog),
+      },
+      {
+        path: 'account',
+        canActivate: [lazyAuthGuard],
+        loadComponent: () => import('./features/account/account').then((m) => m.Account),
       },
     ],
   },

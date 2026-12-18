@@ -45,6 +45,7 @@ export default {
  */
 function isPrivateAppPath(pathname) {
   return (
+    pathname === '/account' ||
     pathname === '/panel' ||
     pathname.startsWith('/panel/') ||
     pathname.startsWith('/o/') ||

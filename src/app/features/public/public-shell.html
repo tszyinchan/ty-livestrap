@@ -15,13 +15,9 @@
         <div class="nav-auth">
           @if (!auth.ready()) {
             <span class="pending">{{ t('common.checkingSession') }}</span>
-          } @else if (auth.isGuest()) {
-            <a class="ls-btn ls-btn-dark" routerLink="/panel">{{ t('common.openPanel') }}</a>
           } @else if (auth.isSignedIn()) {
             <a class="ls-btn ls-btn-dark" routerLink="/panel">{{ t('common.openPanel') }}</a>
-            <button class="ls-btn" type="button" [disabled]="auth.busy()" (click)="signOut()">
-              {{ t('common.signOut') }}
-            </button>
+            <a class="ls-btn" routerLink="/account">{{ t('common.account') }}</a>
           } @else {
             <button class="ls-btn" type="button" (click)="openEntry()">
               {{ t('common.signIn') }}

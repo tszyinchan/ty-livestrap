@@ -3,6 +3,7 @@ Allow: /
 Allow: /terms
 Allow: /privacy
 Allow: /development-log
+Disallow: /account
 Disallow: /panel
 Disallow: /panel/
 Disallow: /o/

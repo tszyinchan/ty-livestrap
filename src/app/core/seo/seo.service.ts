@@ -15,7 +15,7 @@ import {
 } from './site';
 
 /**
- * Document head for public pages, plus noindex on panel, overlay, and local
+ * Document head for public pages, plus noindex on account, panel, overlay, and local
  * dev routes. English copy is the indexed default; runtime language still
  * updates the tab title and the landing description.
  */

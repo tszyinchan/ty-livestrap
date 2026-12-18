@@ -31,7 +31,7 @@
 
 | # | 做什麼 | 預期 |
 |---|---|---|
-| A1 | 打開 `/panel` | 一個標題為 Packages 的視窗。上面有搜尋、Refresh、New package。沒有側邊選單 |
+| A1 | 打開 `/panel` | 一個標題為 Packages 的視窗。上面有搜尋、Account、Refresh、New package。沒有側邊選單 |
 | A2 | New package。輸入 PKG_A 並確認 | 套件立刻存檔，Panel 在 `/panel/:id` 以 Studio 打開。狀態是 On air。Copy OBS 可按。Take 可按。沒有另一步 Create |
 | A3 | 再 New。名稱 = PKG_B。Role = Source。Create | 兩個套件同時存在 |
 | A3b | 看清單 | 只有這個使用者自己的套件 |

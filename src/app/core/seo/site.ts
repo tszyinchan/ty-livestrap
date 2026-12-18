@@ -62,6 +62,7 @@ export function canonicalUrl(path: string): string {
 
 export function isPrivatePath(path: string): boolean {
   return (
+    path === '/account' ||
     path === '/panel' ||
     path.startsWith('/panel/') ||
     path.startsWith('/o/') ||
