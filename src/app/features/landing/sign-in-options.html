@@ -87,15 +87,4 @@
       }
     </form>
   }
-
-  @if (offerExistingAccount()) {
-    <label class="existing">
-      <input
-        type="checkbox"
-        [checked]="existingAccount()"
-        (change)="existingAccount.set(!existingAccount())"
-      />
-      <span>{{ t('auth.existingAccount') }}</span>
-    </label>
-  }
 </div>

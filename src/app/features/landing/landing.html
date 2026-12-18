@@ -247,15 +247,7 @@
             </p>
           </article>
         </div>
-        <p class="note">{{ t('landing.account.linkNote') }}</p>
-
-        @if (auth.ready() && auth.isGuest()) {
-          <div class="session">
-            <h3>{{ t('landing.account.linkTitle') }}</h3>
-            <p class="note">{{ t('landing.account.linkBody') }}</p>
-            <app-sign-in-options [offerExistingAccount]="true" />
-          </div>
-        } @else if (auth.ready() && auth.isSignedIn() && !auth.hasAccess()) {
+        @if (auth.ready() && auth.isSignedIn() && !auth.isGuest() && !auth.hasAccess()) {
           <form class="invite" (ngSubmit)="redeem()">
             <label>
               <span>{{ t('common.inviteCode') }}</span>

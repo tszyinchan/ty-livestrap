@@ -8,7 +8,6 @@ import { I18nSlot, I18nText } from '../../core/i18n/i18n-text';
 import { Icon } from '../../ui/icon/icon';
 import { EntryDialog } from './entry-dialog';
 import { LandingDemo } from './landing-demo';
-import { SignInOptions } from './sign-in-options';
 
 /**
  * Product page. Visitors open the entry dialog to sign in or continue as a guest.
@@ -24,7 +23,6 @@ import { SignInOptions } from './sign-in-options';
     I18nText,
     I18nSlot,
     LandingDemo,
-    SignInOptions,
   ],
   templateUrl: './landing.html',
   styleUrl: './landing.scss',

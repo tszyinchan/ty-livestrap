@@ -146,9 +146,6 @@
       "invitedLimits": "套裝、圖層與文字行數沒有上限",
       "invitedWatermark": "沒有 LiveStrap 浮水印",
       "inviteAsk": "邀請碼由人工發放。索取請寄信至 {{email}}。",
-      "linkNote": "從訪客以 GitHub 或 Google 繼續，會保留該訪客的套裝。若登入你已有的帳號，訪客套裝會留在原處。",
-      "linkTitle": "連結帳號",
-      "linkBody": "連結後，這個訪客的套裝會留在同一個帳號。如果你已經有帳號，請勾選方塊。系統會先登出訪客工作階段。",
       "apply": "套用邀請碼"
     },
     "faq": {
@@ -175,9 +172,6 @@
     }
   },
   "auth": {
-    "switchTitle": "改用你的帳號",
-    "switchMessage": "你將離開這個訪客工作階段。以訪客製作的內容會留在訪客，不會移到你的帳號。",
-    "existingAccount": "我已經有 LiveStrap 帳號（離開這個訪客工作階段）",
     "guestFailed": "訪客登入失敗",
     "signInFailed": "登入失敗",
     "accessFailed": "無法確認使用權",

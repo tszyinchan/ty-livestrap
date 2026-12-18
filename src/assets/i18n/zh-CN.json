@@ -146,9 +146,6 @@
       "invitedLimits": "套装、图层和文字行数没有上限",
       "invitedWatermark": "没有 LiveStrap 水印",
       "inviteAsk": "邀请码由人工发放。索取请发邮件至 {{email}}。",
-      "linkNote": "从访客使用 GitHub 或 Google 继续，会保留该访客的套装。如果登录你已有的账号，访客套装会留在原地。",
-      "linkTitle": "关联账号",
-      "linkBody": "关联后，这个访客的套装会留在同一个账号。如果你已经有账号，请勾选复选框。系统会先退出访客会话。",
       "apply": "使用邀请码"
     },
     "faq": {
@@ -175,9 +172,6 @@
     }
   },
   "auth": {
-    "switchTitle": "改用你的账号",
-    "switchMessage": "你将离开这个访客会话。以访客制作的内容会留在访客，不会移到你的账号。",
-    "existingAccount": "我已经有 LiveStrap 账号（离开这个访客会话）",
     "guestFailed": "访客登录失败",
     "signInFailed": "登录失败",
     "accessFailed": "检查权限失败",

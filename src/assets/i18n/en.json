@@ -146,9 +146,6 @@
       "invitedLimits": "No cap on packages, layers, or text lines",
       "invitedWatermark": "No LiveStrap watermark",
       "inviteAsk": "Invite codes are given out manually. Email {{email}} to ask for one.",
-      "linkNote": "Continuing with GitHub or Google from a guest keeps that guest's packages. Signing in to an account you already have leaves the guest packages behind.",
-      "linkTitle": "Link an account",
-      "linkBody": "Linking keeps this guest's packages on the same account. Tick the checkbox if you already have an account. That signs out of the guest session first.",
       "apply": "Apply invite code"
     },
     "faq": {
@@ -175,9 +172,6 @@
     }
   },
   "auth": {
-    "switchTitle": "Switch to your account",
-    "switchMessage": "You will leave this guest session. Anything you made as a guest stays with the guest and will not move to your account.",
-    "existingAccount": "I already have a LiveStrap account (leave this guest session)",
     "guestFailed": "Guest sign-in failed",
     "signInFailed": "Sign-in failed",
     "accessFailed": "Checking access failed",
