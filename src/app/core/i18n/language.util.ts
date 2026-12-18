@@ -51,6 +51,7 @@ export function resolveInitialLang(): AppLang {
 
 export function readSavedLang(): AppLang | null {
   try {
+    if (typeof localStorage === 'undefined') return null;
     const raw = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     return isAppLang(raw) ? raw : null;
   } catch {

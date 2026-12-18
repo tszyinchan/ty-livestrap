@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
-import { Title } from '@angular/platform-browser';
-import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { APP_RELEASES, releaseVersion } from '../../core/app-release';
 import { LanguageService } from '../../core/i18n/language.service';
 import { AppLang } from '../../core/i18n/language.util';
@@ -14,8 +13,6 @@ import { AppLang } from '../../core/i18n/language.util';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DevelopmentLog {
-  private readonly documentTitle = inject(Title);
-  private readonly transloco = inject(TranslocoService);
   private readonly language = inject(LanguageService);
 
   protected readonly notes = APP_RELEASES.map((note) => ({
@@ -25,11 +22,4 @@ export class DevelopmentLog {
   }));
 
   protected readonly showEnglishNotice = computed(() => this.language.current() !== AppLang.En);
-
-  constructor() {
-    effect(() => {
-      this.language.current();
-      this.documentTitle.setTitle(this.transloco.translate('developmentLog.metaTitle'));
-    });
-  }
 }

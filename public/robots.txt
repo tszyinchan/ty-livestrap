@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /terms
+Allow: /privacy
+Allow: /development-log
+Disallow: /panel
+Disallow: /panel/
+Disallow: /o/
+Disallow: /dev/
+
+Sitemap: https://livestrap.tychan.net/sitemap.xml

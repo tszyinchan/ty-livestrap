@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { LanguageService } from '../../core/i18n/language.service';
@@ -15,7 +14,6 @@ import { LegalRunKind } from './legal-document.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LegalPage {
-  private readonly documentTitle = inject(Title);
   private readonly transloco = inject(TranslocoService);
   private readonly language = inject(LanguageService);
 
@@ -29,14 +27,6 @@ export class LegalPage {
     this.language.current();
     return this.transloco.translate('legal.updated', { date: LEGAL_UPDATED });
   });
-
-  constructor() {
-    effect(() => {
-      this.language.current();
-      const key = this.page() === LegalPageId.Terms ? 'legal.termsTitle' : 'legal.privacyTitle';
-      this.documentTitle.setTitle(this.transloco.translate(key));
-    });
-  }
 
   protected mailto(address: string): string {
     return `mailto:${address}`;

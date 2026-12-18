@@ -1,5 +1,12 @@
-import { DOCUMENT } from '@angular/common';
-import { EnvironmentProviders, inject, isDevMode, makeEnvironmentProviders, provideAppInitializer } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import {
+  EnvironmentProviders,
+  inject,
+  isDevMode,
+  makeEnvironmentProviders,
+  PLATFORM_ID,
+  provideAppInitializer,
+} from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import {
   provideTransloco,
@@ -7,18 +14,18 @@ import {
   TranslocoService,
 } from '@jsverse/transloco';
 import { firstValueFrom, forkJoin } from 'rxjs';
+import { SeoService } from '../seo/seo.service';
 import { I18nLoader } from './i18n.loader';
 import { AppLang, resolveInitialLang } from './language.util';
 import { FallbackMissingHandler } from './missing-handler';
 
 /** Transloco, the bundled loader, and a preload that finishes before first render. */
 export function provideI18n(): EnvironmentProviders {
-  const initialLang = resolveInitialLang();
   return makeEnvironmentProviders([
     provideTransloco({
       config: {
         availableLangs: [AppLang.En, AppLang.ZhTw, AppLang.ZhHk, AppLang.ZhCn],
-        defaultLang: initialLang,
+        defaultLang: AppLang.En,
         fallbackLang: AppLang.En,
         reRenderOnLangChange: true,
         prodMode: !isDevMode(),
@@ -39,13 +46,15 @@ function preloadTranslations(): Promise<void> {
   const document = inject(DOCUMENT);
   const title = inject(Title);
   const meta = inject(Meta);
-  const lang = transloco.getDefaultLang();
+  const seo = inject(SeoService);
+  const lang = isPlatformBrowser(inject(PLATFORM_ID)) ? resolveInitialLang() : AppLang.En;
   document.documentElement.lang = lang;
   const loads = [transloco.load(lang)];
   if (lang !== AppLang.En) loads.push(transloco.load(AppLang.En));
   return firstValueFrom(forkJoin(loads)).then(() => {
     transloco.setActiveLang(lang);
     applyRouteText(document, title, meta, transloco);
+    seo.start();
   });
 }
 

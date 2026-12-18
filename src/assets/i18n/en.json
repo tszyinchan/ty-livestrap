@@ -36,8 +36,8 @@
   },
   "landing": {
     "meta": {
-      "title": "LiveStrap - Broadcast graphics for OBS, controlled from your browser",
-      "description": "Lower thirds, subtitles, tickers and logo bugs for OBS in one lightweight web panel. Free, no install, try as a guest."
+      "title": "LiveStrap - Free OBS Broadcast Graphics in Your Browser",
+      "description": "Free web CG panel for OBS. Control lower thirds, subtitles and logo from one panel, then add it to OBS as a Browser Source. No install. Try as a guest without an account. Ticker and more with an invite."
     },
     "nav": {
       "aria": "On this page"

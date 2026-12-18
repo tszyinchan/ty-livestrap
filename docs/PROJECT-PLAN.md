@@ -28,7 +28,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - Angular 22 (latest stable was 22.3.3 on 2026-12-10), standalone components, signals, inject(), new control flow, SCSS.
 - NO Angular Material. NO Tailwind. Keep @angular/cdk for behavior only (dialog, focus trap, drag-drop); all visuals are our own.
 - @supabase/supabase-js latest (>= 2.105.0 required for passkeys; passkey API is experimental, wrap it in one thin auth service).
-- Hosting: Cloudflare Workers with static assets (not Pages): wrangler.jsonc with assets.directory = dist/<app>/browser and not_found_handling = "single-page-application".
+- Hosting: Cloudflare Workers with static assets (not Pages): wrangler.jsonc with assets.directory = dist/<app>/browser. Public files (`robots.txt`, `sitemap.xml`, favicon, prerendered HTML) are served as assets. Unknown app routes fall back to the client-rendered shell (`index.csr.html`). The Worker runs first so `/panel` and `/o/:token` never receive the prerendered homepage.
 - Carry over conventions from Jaxfr: no any, enums not magic numbers, no !important, no inline styles, no direct DOM access, one service per feature with loading signal and NotificationService-style feedback, soft deletes and RLS-safe queries, no silent error swallowing, ESLint for no-explicit-any / no-console.
 - Pin versions with the lockfile. Stable releases only (no RC/next).
 
@@ -51,7 +51,8 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - Not building now: admin panel (create invite codes in the Supabase table editor), cross-subdomain SSO, shared UI package, profile table.
 
 ## 7. App structure and URLs
-- One host. `/` landing + live demo, `/privacy`, `/terms`, `/development-log`, `/panel` (list), `/panel/:id`, `/panel/:id/layer/:layerId`, `/o/:token` (overlay).
+- One host. `/` landing + live demo, `/privacy`, `/terms`, `/development-log`, `/panel` (list), `/panel/:id`, `/panel/:id/layer/:layerId`, `/o/:token` (overlay). There is no separate login route: sign-in stays on `/`.
+- Public pages `/`, `/terms`, `/privacy`, and `/development-log` are prerendered at build time (Angular SSG, `outputMode: static`). English is the indexed HTML. Runtime language switching stays in the browser; there are no language-specific URLs. `/panel`, `/o/:token`, and `/dev/kitchen-sink` stay client-rendered.
 - The overlay is a separate lazy route: no shell, no auth guard, no UI styles, transparent background, runs inside OBS (CEF). It must never load Aero CSS.
 - Port the Panel behavior locked in Jaxfr cg.mdc without simplifying it: vocabulary (Package, Element, Layer, Panel, Output, Stage, On air, Pending, Direct, Studio mode), fixed 1920x1080 Stage scaled by ResizeObserver, On air = the real overlay in an iframe, shared wall-clock playback for Breaking and Ticker, content rev + 30s state poll + Realtime broadcast/Presence, publish-only-what-changed rules, token model (one /o/:token space).
 
@@ -156,4 +157,5 @@ Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, 
 - Turnstile stays off for this launch. `signInAnonymously` sends no captcha token. Turning captcha on in the Auth dashboard rejects every guest sign-in until the client is wired.
 - Email one-time code stays off on the hosted project until SMTP exists. Whether to ship it at launch is still open.
 - Development log is at `/development-log` (`features/development-log`). The page lists `APP_RELEASES`, newest first. The public footer links there from the version line and from the Development log nav label. Change sentences stay English; the title and version label follow the active language.
+- Technical SEO: `public/robots.txt` allows the public pages and disallows `/panel`, `/o/`, and `/dev/`. `public/sitemap.xml` lists only `/`, `/terms`, `/privacy`, and `/development-log`. Public pages carry a unique English title, description, canonical URL on `https://livestrap.tychan.net`, Open Graph, and Twitter tags. The homepage includes SoftwareApplication JSON-LD. Favicon files are rasterized from `livestrap-icon.svg`. Panel and overlay responses send `noindex`. Overlay links still open for anyone who has the URL.
 - Privacy is at `/privacy` and terms are at `/terms` (`features/legal`), linked from the landing footer and from each other. The body follows the active language: English, Traditional Chinese for zh-TW and zh-HK, and Simplified Chinese for zh-CN. English prevails if a translation differs. Switching language on the page does not reload it. The Google OAuth branding screen uses `https://livestrap.tychan.net/privacy` and `https://livestrap.tychan.net/terms`. Privacy describes accounts, packages, public logo files, and the overlay token. Terms limit the operator's liability for the free hosted service to the fullest extent the law allows. A later product gets its own pages.

@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Meta, Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
-import { TranslocoDirective, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoPipe } from '@jsverse/transloco';
 import { environment } from '../../../environments/environment';
 import { AuthProvider, RedeemStatus } from '../../core/auth/auth.model';
 import { AuthService } from '../../core/auth/auth.service';
@@ -38,9 +37,6 @@ import { SignInOptions } from './sign-in-options';
 export class Landing {
   protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly documentTitle = inject(Title);
-  private readonly meta = inject(Meta);
-  private readonly transloco = inject(TranslocoService);
 
   protected readonly AuthProvider = AuthProvider;
   protected readonly emailEnabled = environment.emailSignIn === true;
@@ -51,17 +47,6 @@ export class Landing {
   protected readonly code = signal('');
   protected readonly emailOpen = signal(false);
   protected readonly codeSent = signal(false);
-
-  constructor() {
-    effect(() => {
-      this.transloco.activeLang();
-      this.documentTitle.setTitle(this.transloco.translate('landing.meta.title'));
-      this.meta.updateTag({
-        name: 'description',
-        content: this.transloco.translate<string>('landing.meta.description'),
-      });
-    });
-  }
 
   protected async startAsGuest(): Promise<void> {
     if (await this.auth.continueAsGuest()) {

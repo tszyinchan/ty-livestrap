@@ -85,7 +85,9 @@ export class LandingDemo {
   });
 
   constructor() {
-    this.destroyRef.onDestroy(() => window.clearTimeout(this.cueTimer));
+    this.destroyRef.onDestroy(() => {
+      if (typeof window !== 'undefined') window.clearTimeout(this.cueTimer);
+    });
   }
 
   protected toggle(id: DemoLayerId): void {

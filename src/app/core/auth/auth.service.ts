@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { Session } from '@supabase/supabase-js';
 import { NotificationService } from '../notification/notification.service';
@@ -46,6 +46,7 @@ export class AuthService {
   private readonly notification = inject(NotificationService);
   private readonly transloco = inject(TranslocoService);
   private readonly document = inject(DOCUMENT);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
   private readonly sessionState = signal<Session | null>(null);
   private readonly readyState = signal(false);
@@ -64,6 +65,9 @@ export class AuthService {
   readonly email = computed(() => this.sessionState()?.user.email ?? null);
 
   constructor() {
+    // Prerender has no stored session. Leave `ready` false so the HTML matches
+    // the browser's first paint ("Checking session") and hydration stays aligned.
+    if (!this.browser) return;
     this.supabase.auth.onAuthStateChange((_event, session) => {
       this.sessionState.set(session);
       // Supabase advises against awaiting client calls inside this callback.
