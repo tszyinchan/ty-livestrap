@@ -45,10 +45,9 @@
       "aria": "On this page"
     },
     "hero": {
-      "eyebrow": "Free web CG panel for OBS",
-      "title": "Broadcast graphics for OBS\nControlled from your browser",
-      "subline": "Lower thirds, subtitles, tickers and logo bugs in one lightweight panel. Build a package, add it to OBS as a Browser Source, and cue it live.",
-      "computerRecommended": "A computer is recommended because editing space on a phone is limited."
+      "eyebrow": "Free web CG panel. No install.",
+      "title": "OBS graphics, controlled from your browser.",
+      "subline": "Lower thirds, subtitles, tickers and logo bugs in one lightweight panel. Build a package, add it to OBS as a Browser Source, and cue it live."
     },
     "entry": {
       "title": "Sign in or create account",
@@ -59,7 +58,9 @@
     "panelNotice": {
       "title": "The Panel uses a desktop layout",
       "body": "On this screen, controls may be small and editing may require scrolling. A computer is recommended.",
-      "continueAnyway": "Continue anyway",
+      "dontShowAgain": "Don't show this again",
+      "continueSignIn": "Continue to sign in",
+      "enterPanel": "Enter Panel",
       "goBack": "Go back"
     },
     "demoPackage": {
@@ -81,8 +82,7 @@
       "sent": "We sent a {{digits}}-digit code to {{email}}.",
       "code": "Code",
       "verify": "Verify",
-      "another": "Use another email",
-      "freeNote": "Free. No install. No account needed to try."
+      "another": "Use another email"
     },
     "demo": {
       "aria": "Interactive preview",

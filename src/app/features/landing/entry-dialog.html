@@ -12,7 +12,12 @@
     </button>
   </header>
 
-  <app-sign-in-options [showEmail]="false" [fullWidth]="true" [googleFirst]="true" />
+  <app-sign-in-options
+    [showEmail]="false"
+    [fullWidth]="true"
+    [googleFirst]="true"
+    [fromEntry]="true"
+  />
 
   <div class="or" role="separator">
     <span>{{ t('landing.entry.or') }}</span>

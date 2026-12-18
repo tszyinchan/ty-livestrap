@@ -25,6 +25,18 @@
     sans-serif;
 }
 
+.heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.warn {
+  flex: none;
+  margin-top: 2px;
+  color: #b45309;
+}
+
 .title {
   margin: 0;
   font-size: 20px;
@@ -40,6 +52,24 @@
   line-height: 1.5;
 }
 
+.remember {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  color: #17181c;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  flex: none;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -48,6 +78,7 @@
   margin-top: 24px;
 }
 
+.remember input:focus-visible,
 .ls-btn:focus-visible {
   outline: 2px solid #1f6fe0;
   outline-offset: 2px;

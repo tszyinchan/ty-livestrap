@@ -25,7 +25,7 @@ export const privacyEn: LegalDocument = {
         text('Your content. Packages, layers, and the text you write are stored so the panel and the overlay can show them. A member can upload a logo as a PNG or WebP file. We do not use the contents of a package for anything except showing the panel and the overlay you asked for.'),
       ),
       p(
-        text('Technical information. Like most websites, our hosting and storage providers process technical information needed to serve and secure the site, such as IP address, browser type, request time, and the page requested. The guest identifier and the sign-in session are stored in browser storage. We use only essential browser storage. LiveStrap does not show ads, does not run analytics, does not use advertising or tracking cookies, and does not sell personal information.'),
+        text('Technical information. Like most websites, our hosting and storage providers process technical information needed to serve and secure the site, such as IP address, browser type, request time, and the page requested. The guest identifier and the sign-in session are stored in browser storage. Your language preference is also stored in browser storage. If you choose not to see the desktop-layout notice again, that choice is stored in browser storage too. We use browser storage only for these purposes. LiveStrap does not show ads, does not run analytics, does not use advertising or tracking cookies, and does not sell personal information.'),
       ),
     ]),
     section('public', 'Public addresses', [

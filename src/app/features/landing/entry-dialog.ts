@@ -5,6 +5,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService } from '@jsverse/tr
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { I18nSlot, I18nText } from '../../core/i18n/i18n-text';
+import { PanelCrossing } from '../../core/panel-crossing/panel-crossing.service';
 import { Icon } from '../../ui/icon/icon';
 import { EntryFlow } from './entry-flow';
 import { SignInOptions } from './sign-in-options';
@@ -14,8 +15,10 @@ import { SignInOptions } from './sign-in-options';
 export class EntryDialog {
   private readonly dialog = inject(Dialog);
   private readonly transloco = inject(TranslocoService);
+  private readonly crossing = inject(PanelCrossing);
 
   async open(): Promise<void> {
+    if (!(await this.crossing.allowSignInCrossing())) return;
     const ref = this.dialog.open<void, undefined, EntryDialogPanel>(EntryDialogPanel, {
       ariaLabel: this.transloco.translate('landing.entry.title'),
       backdropClass: 'public-backdrop',
@@ -43,6 +46,7 @@ export class EntryDialog {
 })
 class EntryDialogPanel {
   private readonly ref = inject<DialogRef<void, EntryDialogPanel>>(DialogRef);
+  private readonly crossing = inject(PanelCrossing);
   protected readonly entry = inject(EntryFlow);
   protected readonly auth = inject(AuthService);
 
@@ -51,7 +55,9 @@ class EntryDialogPanel {
   }
 
   protected async continueAsGuest(): Promise<void> {
+    this.crossing.rememberSameFlow();
     this.ref.close();
-    await this.entry.tryInstantly();
+    const entered = await this.entry.tryInstantly();
+    if (!entered) this.crossing.forgetSameFlow();
   }
 }

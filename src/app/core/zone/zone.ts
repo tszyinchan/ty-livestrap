@@ -14,3 +14,9 @@ export const PANEL_NARROW_MEDIA = `(max-width: ${PANEL_NARROW_MAX_WIDTH_PX}px)`;
 
 /** localStorage flag: this browser already accepted the narrow Panel notice. */
 export const PANEL_NARROW_ACK_KEY = 'livestrap-panel-narrow-acknowledged';
+
+/**
+ * sessionStorage flag: this tab already continued the notice in the current
+ * crossing, so the Panel guard does not ask again after sign-in or OAuth.
+ */
+export const PANEL_NARROW_FLOW_KEY = 'livestrap-panel-narrow-crossing-passed';

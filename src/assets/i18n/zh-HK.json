@@ -45,10 +45,9 @@
       "aria": "呢頁導覽"
     },
     "hero": {
-      "eyebrow": "免費嘅 OBS 網頁 CG 面板",
-      "title": "OBS 廣播圖形\n喺瀏覽器度控制",
-      "subline": "人名條、字幕、走馬燈同台標，一個輕量面板搞掂。整一套套裝，喺 OBS 加做 Browser Source，就可以出街。",
-      "computerRecommended": "建議用電腦，因為手機位唔夠，改嘢唔方便。"
+      "eyebrow": "免費網頁 CG 面板，唔使安裝。",
+      "title": "喺瀏覽器，控制 OBS 圖形。",
+      "subline": "人名條、字幕、走馬燈同台標，一個輕量面板搞掂。整一套套裝，喺 OBS 加做 Browser Source，就可以出街。"
     },
     "entry": {
       "title": "登入或者開帳號",
@@ -57,10 +56,12 @@
       "guestNote": "訪客套裝只可以喺呢部機嘅呢個瀏覽器度用。"
     },
     "panelNotice": {
-      "title": "面板用桌面版面",
-      "body": "喺呢個畫面，掣可能會細，改嘢可能要捲動。建議用電腦。",
-      "continueAnyway": "仍然繼續",
-      "goBack": "返去"
+      "title": "Panel 係桌面版面",
+      "body": "喺呢個螢幕，控制項可能較細，編輯嗰陣可能要捲動。建議用電腦。",
+      "dontShowAgain": "唔好再顯示",
+      "continueSignIn": "繼續登入",
+      "enterPanel": "入 Panel",
+      "goBack": "返回"
     },
     "demoPackage": {
       "name": "示範",
@@ -81,8 +82,7 @@
       "sent": "我哋傳咗一組 {{digits}} 位驗證碼去 {{email}}。",
       "code": "驗證碼",
       "verify": "驗證",
-      "another": "換另一個電郵",
-      "freeNote": "免費。唔使裝。試唔使有帳號。"
+      "another": "換另一個電郵"
     },
     "demo": {
       "aria": "互動預覽",

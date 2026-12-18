@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AuthProvider } from '../../core/auth/auth.model';
 import { AuthService } from '../../core/auth/auth.service';
+import { PanelCrossing } from '../../core/panel-crossing/panel-crossing.service';
 import { environment } from '../../../environments/environment';
 import { ConfirmService } from '../../ui/confirm-dialog/confirm.service';
 import { ProviderMark } from './provider-mark';
@@ -31,6 +32,7 @@ export class SignInOptions {
   protected readonly auth = inject(AuthService);
   private readonly confirmService = inject(ConfirmService);
   private readonly transloco = inject(TranslocoService);
+  private readonly crossing = inject(PanelCrossing);
 
   /** Show the "I already have an account" link (guests only). */
   readonly offerExistingAccount = input(false);
@@ -40,6 +42,8 @@ export class SignInOptions {
   readonly fullWidth = input(false, { transform: booleanAttribute });
   /** The entry dialog lists Google before GitHub. */
   readonly googleFirst = input(false, { transform: booleanAttribute });
+  /** True in the entry dialog, so OAuth can skip a second narrow-screen notice. */
+  readonly fromEntry = input(false, { transform: booleanAttribute });
 
   protected readonly AuthProvider = AuthProvider;
   protected readonly emailEnabled = computed(
@@ -72,7 +76,9 @@ export class SignInOptions {
 
   protected async signInWith(provider: AuthProvider): Promise<void> {
     if (!(await this.confirmLeavingGuest())) return;
-    await this.auth.signInWithProvider(provider, this.existingAccount());
+    if (this.fromEntry()) this.crossing.rememberSameFlow();
+    const started = await this.auth.signInWithProvider(provider, this.existingAccount());
+    if (!started && this.fromEntry()) this.crossing.forgetSameFlow();
   }
 
   protected async sendCode(): Promise<void> {

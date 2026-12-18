@@ -25,12 +25,8 @@
             >
               {{ t('common.getStarted') }}
             </button>
-            <p class="computer-note">{{ t('landing.hero.computerRecommended') }}</p>
           }
         </div>
-        @if (auth.ready() && !auth.isSignedIn()) {
-          <p class="fine">{{ t('landing.email.freeNote') }}</p>
-        }
       </div>
     </section>
 

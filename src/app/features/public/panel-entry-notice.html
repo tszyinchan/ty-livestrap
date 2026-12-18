@@ -1,13 +1,20 @@
 <div class="notice" *transloco="let t">
   <app-public-zone />
-  <h2 class="title">{{ t('landing.panelNotice.title') }}</h2>
+  <div class="heading">
+    <app-icon class="warn" name="alert" size="md" />
+    <h2 class="title">{{ t('landing.panelNotice.title') }}</h2>
+  </div>
   <p class="body">{{ t('landing.panelNotice.body') }}</p>
+  <label class="remember">
+    <input type="checkbox" [checked]="remember()" (change)="toggleRemember()" />
+    <span>{{ t('landing.panelNotice.dontShowAgain') }}</span>
+  </label>
   <div class="actions">
     <button class="ls-btn" type="button" (click)="goBack()">
       {{ t('landing.panelNotice.goBack') }}
     </button>
     <button class="ls-btn ls-btn-dark" type="button" (click)="continueAnyway()">
-      {{ t('landing.panelNotice.continueAnyway') }}
+      {{ t(continueKey) }}
     </button>
   </div>
 </div>

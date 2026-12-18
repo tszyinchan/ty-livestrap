@@ -31,4 +31,8 @@ export class ZoneService {
   isPublic(): boolean {
     return this.document.documentElement.classList.contains(PUBLIC_ZONE_CLASS);
   }
+
+  isPanel(): boolean {
+    return this.document.documentElement.classList.contains(PANEL_ZONE_CLASS);
+  }
 }

@@ -26,6 +26,7 @@ import {
   TitleLive,
 } from '../../core/livestrap/livestrap.model';
 import { LivestrapService } from '../../core/livestrap/livestrap.service';
+import { PANEL_ZONE_CLASS, PUBLIC_ZONE_CLASS } from '../../core/zone/zone';
 
 /**
  * Added to `<html>` while the overlay is open so its SCSS can make the page
@@ -105,6 +106,7 @@ export class Overlay implements OnInit, OnDestroy {
   private titleDrift = new Map<string, CueDrift>();
 
   ngOnInit(): void {
+    this.document.documentElement.classList.remove(PUBLIC_ZONE_CLASS, PANEL_ZONE_CLASS);
     this.document.documentElement.classList.add(OVERLAY_HTML_CLASS);
     this.title.setTitle('');
     this.token = this.route.snapshot.paramMap.get('token') ?? '';

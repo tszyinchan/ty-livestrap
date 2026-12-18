@@ -45,10 +45,9 @@
       "aria": "本页导航"
     },
     "hero": {
-      "eyebrow": "免费的 OBS 网页 CG 面板",
-      "title": "OBS 广播图形\n在浏览器里控制",
-      "subline": "人名条、字幕、走马灯和台标，放在一个轻量面板里。做好一套套装，在 OBS 里加为 Browser Source，就能播出。",
-      "computerRecommended": "建议使用电脑，因为手机上的编辑空间有限。"
+      "eyebrow": "免费网页 CG 面板，免安装。",
+      "title": "在浏览器，控制 OBS 图形。",
+      "subline": "人名条、字幕、走马灯和台标，放在一个轻量面板里。做好一套套装，在 OBS 里加为 Browser Source，就能播出。"
     },
     "entry": {
       "title": "登录或创建账号",
@@ -57,9 +56,11 @@
       "guestNote": "访客套装只能在此设备的这个浏览器中使用。"
     },
     "panelNotice": {
-      "title": "面板使用桌面布局",
-      "body": "在此屏幕上，控件可能较小，编辑时可能需要滚动。建议使用电脑。",
-      "continueAnyway": "仍然继续",
+      "title": "Panel 是桌面布局",
+      "body": "在这个屏幕上，控件可能较小，编辑时可能需要滚动。建议使用电脑。",
+      "dontShowAgain": "不要再显示",
+      "continueSignIn": "继续登录",
+      "enterPanel": "进入 Panel",
       "goBack": "返回"
     },
     "demoPackage": {
@@ -81,8 +82,7 @@
       "sent": "已向 {{email}} 发送 {{digits}} 位验证码。",
       "code": "验证码",
       "verify": "验证",
-      "another": "换一个邮箱",
-      "freeNote": "免费。免安装。试用不用账号。"
+      "another": "换一个邮箱"
     },
     "demo": {
       "aria": "交互预览",

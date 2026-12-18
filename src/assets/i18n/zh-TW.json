@@ -45,10 +45,9 @@
       "aria": "本頁導覽"
     },
     "hero": {
-      "eyebrow": "免費的 OBS 網頁 CG 面板",
-      "title": "OBS 廣播圖形\n在瀏覽器裡控制",
-      "subline": "人名條、字幕、走馬燈與台標，集中在一個輕量面板。建立一套套裝，在 OBS 加入 Browser Source，就可以播出。",
-      "computerRecommended": "建議使用電腦，因為手機上的編輯空間有限。"
+      "eyebrow": "免費網頁 CG 面板，免安裝。",
+      "title": "在瀏覽器，控制 OBS 圖形。",
+      "subline": "人名條、字幕、走馬燈與台標，集中在一個輕量面板。建立一套套裝，在 OBS 加入 Browser Source，就可以播出。"
     },
     "entry": {
       "title": "登入或建立帳號",
@@ -57,9 +56,11 @@
       "guestNote": "訪客套裝僅能在此裝置的這個瀏覽器中使用。"
     },
     "panelNotice": {
-      "title": "面板使用桌面版面",
-      "body": "在這個畫面上，控制項可能偏小，編輯時可能需要捲動。建議使用電腦。",
-      "continueAnyway": "仍要繼續",
+      "title": "Panel 是桌面版面",
+      "body": "在這個螢幕上，控制項可能較小，編輯時可能需要捲動。建議使用電腦。",
+      "dontShowAgain": "不要再顯示",
+      "continueSignIn": "繼續登入",
+      "enterPanel": "進入 Panel",
       "goBack": "返回"
     },
     "demoPackage": {
@@ -81,8 +82,7 @@
       "sent": "已將 {{digits}} 位數驗證碼傳送到 {{email}}。",
       "code": "驗證碼",
       "verify": "驗證",
-      "another": "改用其他電子郵件",
-      "freeNote": "免費。免安裝。試用不需要帳號。"
+      "another": "改用其他電子郵件"
     },
     "demo": {
       "aria": "互動預覽",
