@@ -34,10 +34,6 @@
         <section>
           <h2>{{ t('account.keepTitle') }}</h2>
           <p>{{ t('account.keepLead') }}</p>
-          @if (auth.identityTakenNotice()) {
-            <p class="notice">{{ t('auth.identityTaken') }}</p>
-            <p>{{ t('auth.identityTakenDetail') }}</p>
-          }
           <div class="providers">
             <button
               class="ls-btn"
@@ -46,7 +42,7 @@
               (click)="linkProvider(AuthProvider.Google)"
             >
               <app-provider-mark [provider]="AuthProvider.Google" />
-              {{ t('common.continueGoogle') }}
+              {{ t('account.connectGoogle') }}
             </button>
             <button
               class="ls-btn"
@@ -55,37 +51,12 @@
               (click)="linkProvider(AuthProvider.GitHub)"
             >
               <app-provider-mark [provider]="AuthProvider.GitHub" />
-              {{ t('common.continueGitHub') }}
+              {{ t('account.connectGitHub') }}
             </button>
           </div>
-          <p>{{ t('account.inviteNeedAccount') }}</p>
-          <p>
-            <button class="text-btn" type="button" (click)="existingOpen.set(!existingOpen())">
-              {{ t('account.existingAsk') }}
-            </button>
-          </p>
-          @if (existingOpen()) {
-            <p>{{ t('account.existingLead') }}</p>
-            <div class="providers">
-              <button
-                class="ls-btn"
-                type="button"
-                [disabled]="auth.busy()"
-                (click)="signInExisting(AuthProvider.Google)"
-              >
-                <app-provider-mark [provider]="AuthProvider.Google" />
-                {{ t('account.signInGoogle') }}
-              </button>
-              <button
-                class="ls-btn"
-                type="button"
-                [disabled]="auth.busy()"
-                (click)="signInExisting(AuthProvider.GitHub)"
-              >
-                <app-provider-mark [provider]="AuthProvider.GitHub" />
-                {{ t('account.signInGitHub') }}
-              </button>
-            </div>
+          @if (auth.identityTakenNotice()) {
+            <p class="warning" role="alert">{{ t('auth.identityTaken') }}</p>
+            <p class="warning">{{ t('auth.identityTakenDetail') }}</p>
           }
         </section>
 

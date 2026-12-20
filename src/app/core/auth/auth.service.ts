@@ -16,6 +16,10 @@ const SECONDS_PER_MINUTE = 60;
 const UNEXPECTED_REDEEM = 'UNEXPECTED_REDEEM';
 /** Set before GitHub / Google redirect so `/` can send the user onward. */
 const AFTER_SIGN_IN_KEY = 'livestrap-after-sign-in';
+/** Set before a guest `linkIdentity` redirect so a taken identity returns to Account. */
+const GUEST_LINK_KEY = 'livestrap-guest-link';
+/** Survives the cleaned callback URL so Account can keep the taken-identity warning. */
+const IDENTITY_TAKEN_KEY = 'livestrap-identity-taken';
 
 function parseRedeemResult(raw: unknown): RedeemResult {
   const value = typeof raw === 'object' && raw !== null ? raw : {};
@@ -79,8 +83,10 @@ export class AuthService {
     // the browser's first paint ("Checking session") and hydration stays aligned.
     if (!this.browser) return;
     this.pendingCallbackError = readAuthCallbackError(this.document.location.href);
+    this.identityTakenNoticeState.set(this.readFlag(IDENTITY_TAKEN_KEY));
     this.supabase.auth.onAuthStateChange((_event, session) => {
       this.sessionState.set(session);
+      if (session && session.user.is_anonymous !== true) this.clearIdentityTaken();
       // Supabase advises against awaiting client calls inside this callback.
       setTimeout(() => {
         void this.refreshAccess().finally(() => {
@@ -127,24 +133,19 @@ export class AuthService {
   }
 
   /**
-   * Redirects to the provider. A guest keeps the same account and data
-   * (`linkIdentity`); anyone else just signs in. `replaceGuest` signs the
-   * guest out first, for people who already have an account: the guest
-   * data stays behind.
+   * Redirects to the provider in this tab. A guest keeps the same account
+   * and data (`linkIdentity`); anyone else just signs in.
    */
-  async signInWithProvider(provider: AuthProvider, replaceGuest = false): Promise<boolean> {
+  async signInWithProvider(provider: AuthProvider): Promise<boolean> {
     this.busy.set(true);
-    const link = this.isGuest() && !replaceGuest;
+    const link = this.isGuest();
     try {
-      if (replaceGuest) {
-        const { error: signOutError } = await this.supabase.auth.signOut();
-        if (signOutError) throw signOutError;
-      }
-      this.identityTakenNoticeState.set(false);
+      this.clearIdentityTaken();
       const origin = this.document.location.origin;
       // Guest linking returns to Account. Sign-in still returns to `/`.
       const options = { redirectTo: link ? `${origin}/account` : `${origin}/` };
-      this.rememberAfterSignIn();
+      if (link) this.rememberGuestLink();
+      else this.rememberAfterSignIn();
       const { error } = link
         ? await this.supabase.auth.linkIdentity({ provider, options })
         : await this.supabase.auth.signInWithOAuth({ provider, options });
@@ -152,9 +153,10 @@ export class AuthService {
       return true;
     } catch (error: unknown) {
       this.clearAfterSignIn();
+      this.clearGuestLink();
       const taken = link && identityAlreadyLinked(error);
       if (taken) {
-        this.identityTakenNoticeState.set(true);
+        this.showIdentityTaken();
         return false;
       }
       this.notification.handleError(this.transloco.translate('auth.signInFailed'), error);
@@ -307,20 +309,55 @@ export class AuthService {
   }
 
   private rememberAfterSignIn(): void {
-    if (!this.browser) return;
-    try {
-      sessionStorage.setItem(AFTER_SIGN_IN_KEY, '1');
-    } catch {
-      // Private mode can block sessionStorage. The user stays on the landing page.
-    }
+    this.writeFlag(AFTER_SIGN_IN_KEY);
   }
 
   private clearAfterSignIn(): void {
+    this.clearFlag(AFTER_SIGN_IN_KEY);
+  }
+
+  private rememberGuestLink(): void {
+    this.writeFlag(GUEST_LINK_KEY);
+  }
+
+  private clearGuestLink(): void {
+    this.clearFlag(GUEST_LINK_KEY);
+  }
+
+  private showIdentityTaken(): void {
+    this.identityTakenNoticeState.set(true);
+    this.writeFlag(IDENTITY_TAKEN_KEY);
+  }
+
+  private clearIdentityTaken(): void {
+    this.identityTakenNoticeState.set(false);
+    this.clearFlag(IDENTITY_TAKEN_KEY);
+  }
+
+  private readFlag(key: string): boolean {
+    if (!this.browser) return false;
+    try {
+      return sessionStorage.getItem(key) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  private writeFlag(key: string): void {
     if (!this.browser) return;
     try {
-      sessionStorage.removeItem(AFTER_SIGN_IN_KEY);
+      sessionStorage.setItem(key, '1');
     } catch {
-      // Same as rememberAfterSignIn: storage may be unavailable.
+      // Private mode can block sessionStorage. The user stays on the current page.
+    }
+  }
+
+  private clearFlag(key: string): void {
+    if (!this.browser) return;
+    try {
+      sessionStorage.removeItem(key);
+    } catch {
+      // Same as writeFlag: storage may be unavailable.
     }
   }
 
@@ -330,14 +367,22 @@ export class AuthService {
    */
   private reportAuthCallbackError(): void {
     if (this.callbackErrorReported) return;
-    const callback = this.pendingCallbackError;
-    if (!callback) return;
+    const callback =
+      this.pendingCallbackError ?? readAuthCallbackError(this.document.location.href);
+    const guestLink = this.readFlag(GUEST_LINK_KEY);
+    if (!callback) {
+      if (!guestLink) return;
+      this.callbackErrorReported = true;
+      this.clearGuestLink();
+      if (!this.isGuest()) this.clearAfterSignIn();
+      return;
+    }
     this.callbackErrorReported = true;
     this.pendingCallbackError = null;
     this.clearAfterSignIn();
-    const taken = identityAlreadyLinked(callback);
-    if (taken && this.isGuest()) {
-      this.identityTakenNoticeState.set(true);
+    this.clearGuestLink();
+    if (identityAlreadyLinked(callback) && this.isGuest()) {
+      this.showIdentityTaken();
       void this.router.navigateByUrl('/account', { replaceUrl: true });
       return;
     }
@@ -345,9 +390,10 @@ export class AuthService {
       this.transloco.translate('auth.signInFailed'),
       new Error(callback.message || callback.code),
     );
-    void this.router.navigateByUrl(this.document.location.pathname || '/', {
-      replaceUrl: true,
-    });
+    void this.router.navigateByUrl(
+      guestLink || this.isGuest() ? '/account' : this.document.location.pathname || '/',
+      { replaceUrl: true },
+    );
   }
 }
 
@@ -364,6 +410,7 @@ function identityAlreadyLinked(error: unknown): boolean {
     code === 'email_exists' ||
     message.includes('already linked') ||
     message.includes('identity is already') ||
+    message.includes('linked to another') ||
     message.includes('already been registered') ||
     message.includes('already registered')
   );

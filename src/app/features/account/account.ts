@@ -26,20 +26,9 @@ export class Account {
 
   protected readonly AuthProvider = AuthProvider;
   protected readonly inviteCode = signal('');
-  protected readonly existingOpen = signal(false);
 
   protected async linkProvider(provider: AuthProvider): Promise<void> {
     await this.auth.signInWithProvider(provider);
-  }
-
-  protected async signInExisting(provider: AuthProvider): Promise<void> {
-    const ok = await this.confirm.confirm({
-      title: this.transloco.translate('account.replaceConfirmTitle'),
-      message: this.transloco.translate('account.replaceConfirm'),
-      confirmLabel: this.transloco.translate('common.continue'),
-    });
-    if (!ok) return;
-    await this.auth.signInWithProvider(provider, true);
   }
 
   protected async giveUpGuest(): Promise<void> {

@@ -54,8 +54,12 @@ p + p,
   margin-bottom: 8px;
 }
 
-.status,
-.notice {
+.status {
+  font-weight: 600;
+}
+
+.warning {
+  color: #b42318;
   font-weight: 600;
 }
 
@@ -93,28 +97,17 @@ p + p,
 }
 
 .field input:focus-visible,
-.text-btn:focus-visible,
 .text-link:focus-visible,
 .ls-btn:focus-visible {
   outline: 2px solid #1f6fe0;
   outline-offset: 2px;
 }
 
-.text-link,
-.text-btn {
+.text-link {
   color: #17181c;
   font-size: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.text-btn {
-  appearance: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: pointer;
 }
 
 .danger {
