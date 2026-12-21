@@ -136,7 +136,7 @@
       "invitedElements": "解鎖走馬燈、快訊列、自選地區天氣，同埋財經報價同匯率圖層",
       "invitedUpload": "可以上傳自訂嘅透明背景 PNG 或者 WebP 台標",
       "invitedLimits": "套裝數量、圖層數同文字行數都冇上限",
-      "inviteAsk": "邀請碼係免費人手發放，如果想開通請寄信去 {{email}}。"
+      "inviteAsk": "邀請碼係人手發放，如果想開通請寄信去 {{email}}。"
     },
     "faq": {
       "obsQ": "點樣接到 OBS？",

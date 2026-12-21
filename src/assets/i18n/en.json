@@ -136,7 +136,7 @@
       "invitedElements": "Scrolling ticker, breaking-news bar, local weather, and market quotes & FX rates",
       "invitedUpload": "Upload your own transparent PNG or WebP logo",
       "invitedLimits": "No cap on packages, layers, or text lines",
-      "inviteAsk": "Invite codes are issued manually and free of charge. Email {{email}} to request one."
+      "inviteAsk": "Invite codes are issued manually. Email {{email}} to request one."
     },
     "faq": {
       "obsQ": "How does it connect to OBS?",
