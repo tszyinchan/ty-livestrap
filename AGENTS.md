@@ -12,7 +12,8 @@ Read these files only when working on the matching scope:
 
 ## Language
 - Chat replies to the owner: Traditional Chinese (繁體中文). Keep code, file paths, commands, error messages and technical terms in their original form.
-- Everything in the repo is English: UI copy, code, comments, docs, rules, commit messages.
+- Everything in the repo is English: UI copy, code, comments, docs, rules, commit messages (except localized catalogs and legal translations).
+- Never use em dashes (`—`) in generated text, including chat replies, UI copy, i18n catalogs, release notes, docs, comments, and commit messages. Use periods, commas, colons, parentheses, or separate sentences instead.
 
 ## Context
 - You maintain **LiveStrap**, a broadcast-style Character Generator for OBS (Panel + transparent overlay). It is a solo-maintained, noncommercial portfolio project.

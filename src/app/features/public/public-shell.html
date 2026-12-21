@@ -38,11 +38,11 @@
           <a class="brand" routerLink="/" fragment="top">
             <img class="logo logo-footer" src="livestrap-logo.svg" alt="LiveStrap" />
           </a>
-          <p class="footer-version">
+          <a class="footer-version" routerLink="/development-log">
             {{
               t('landing.footer.version', { version: versionLabel, date: release.versionDate })
             }}
-          </p>
+          </a>
         </div>
         <nav class="footer-links" [attr.aria-label]="t('common.footer')">
           <a routerLink="/" fragment="how">{{ t('common.howItWorks') }}</a>

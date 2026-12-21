@@ -73,11 +73,12 @@
       </div>
     </section>
 
-    <section class="section" id="features">
+    <section class="section section-tint" id="features">
       <div class="wrap">
         <h2>{{ t('landing.features.title') }}</h2>
+        <p class="lede">{{ t('landing.features.lede') }}</p>
         <ul class="feature-grid">
-          <li class="card">
+          <li class="feature-item">
             <div class="visual visual-strap" aria-hidden="true">
               <div class="mini-strap">
                 <strong>Jane Doe</strong>
@@ -87,22 +88,21 @@
             <h3>{{ t('landing.features.lowerTitle') }}</h3>
             <p>{{ t('landing.features.lowerBody') }}</p>
           </li>
-          <li class="card">
-            <div class="visual visual-ticker" aria-hidden="true">
-              <div class="v-ticker">
-                <div class="v-ticker-track">
-                  <span>Schedules and announcements</span>
-                  <span>Schedules and announcements</span>
-                </div>
-              </div>
+          <li class="feature-item">
+            <div class="visual visual-sub" aria-hidden="true">
+              <span class="mini-sub">Welcome, and thanks for watching.</span>
             </div>
-            <div class="card-head">
-              <h3>{{ t('common.ticker') }}</h3>
-              <span class="card-kicker">{{ t('landing.features.invited') }}</span>
-            </div>
-            <p>{{ t('landing.features.tickerBody') }}</p>
+            <h3>{{ t('common.subtitles') }}</h3>
+            <p>{{ t('landing.features.subtitlesBody') }}</p>
           </li>
-          <li class="card">
+          <li class="feature-item">
+            <div class="visual visual-clock" aria-hidden="true">
+              <span class="mini-clock">19:30:08</span>
+            </div>
+            <h3>{{ t('landing.features.clockTitle') }}</h3>
+            <p>{{ t('landing.features.clockBody') }}</p>
+          </li>
+          <li class="feature-item">
             <div class="visual visual-logo" aria-hidden="true">
               <svg class="mini-bug" viewBox="0 0 200 120">
                 <rect
@@ -121,44 +121,61 @@
             <h3>{{ t('landing.features.logoTitle') }}</h3>
             <p>{{ t('landing.features.logoBody') }}</p>
           </li>
-          <li class="card">
-            <div class="visual visual-sub" aria-hidden="true">
-              <span class="mini-sub">This is a sample subtitle line.</span>
+          <li class="feature-item">
+            <div class="visual visual-breaking" aria-hidden="true">
+              <div class="mini-breaking">
+                <span class="mini-breaking-tag">BREAKING</span>
+                <span class="mini-breaking-text">Special report at 20:00</span>
+              </div>
             </div>
-            <h3>{{ t('common.subtitles') }}</h3>
-            <p>{{ t('landing.features.subtitlesBody') }}</p>
+            <div class="feature-head">
+              <h3>{{ t('landing.features.breakingTitle') }}</h3>
+              <span class="feature-kicker">{{ t('landing.features.invited') }}</span>
+            </div>
+            <p>{{ t('landing.features.breakingBody') }}</p>
           </li>
-          <li class="card">
-            <div class="visual visual-layers" aria-hidden="true">
-              <div class="mini-row">
-                <span>{{ t('common.lowerThird') }}</span>
-                <span class="state-pill state-on">{{ t('common.on') }}</span>
-              </div>
-              <div class="mini-row">
-                <span>{{ t('common.ticker') }}</span>
-                <span class="state-pill state-on">{{ t('common.on') }}</span>
-              </div>
-              <div class="mini-row">
-                <span>{{ t('common.logo') }}</span>
-                <span class="state-pill state-off">{{ t('common.off') }}</span>
+          <li class="feature-item">
+            <div class="visual visual-ticker" aria-hidden="true">
+              <div class="v-ticker">
+                <div class="v-ticker-track">
+                  <span>Schedules and announcements</span>
+                  <span>Schedules and announcements</span>
+                </div>
               </div>
             </div>
-            <h3>{{ t('landing.features.packagesTitle') }}</h3>
-            <p>{{ t('landing.features.packagesBody') }}</p>
+            <div class="feature-head">
+              <h3>{{ t('common.ticker') }}</h3>
+              <span class="feature-kicker">{{ t('landing.features.invited') }}</span>
+            </div>
+            <p>{{ t('landing.features.tickerBody') }}</p>
           </li>
-          <li class="card">
-            <div class="visual visual-queue" aria-hidden="true">
-              <div class="mini-row">
-                <span class="live-tag">LIVE</span>
-                <span>Jane Doe</span>
-              </div>
-              <div class="mini-row">
-                <span class="q-tag">{{ t('landing.features.queue') }}</span>
-                <span>Next guest</span>
+          <li class="feature-item">
+            <div class="visual visual-weather" aria-hidden="true">
+              <div class="mini-weather">
+                <span class="mini-wx-temp">22°C</span>
+                <span class="mini-wx-hum">65%</span>
+                <img class="mini-wx-icon" src="icons/weather/partly.png" alt="" />
               </div>
             </div>
-            <h3>{{ t('landing.features.liveTitle') }}</h3>
-            <p>{{ t('landing.features.liveBody') }}</p>
+            <div class="feature-head">
+              <h3>{{ t('landing.features.weatherTitle') }}</h3>
+              <span class="feature-kicker">{{ t('landing.features.invited') }}</span>
+            </div>
+            <p>{{ t('landing.features.weatherBody') }}</p>
+          </li>
+          <li class="feature-item">
+            <div class="visual visual-finance" aria-hidden="true">
+              <div class="mini-finance">
+                <span class="mini-fin-sym">USD/HKD</span>
+                <span class="mini-fin-val">7.7820</span>
+                <span class="mini-fin-chg">+0.04%</span>
+              </div>
+            </div>
+            <div class="feature-head">
+              <h3>{{ t('landing.features.financeTitle') }}</h3>
+              <span class="feature-kicker">{{ t('landing.features.invited') }}</span>
+            </div>
+            <p>{{ t('landing.features.financeBody') }}</p>
           </li>
         </ul>
       </div>
@@ -168,65 +185,27 @@
       <div class="wrap">
         <h2>{{ t('landing.account.title') }}</h2>
         <p class="lede">{{ t('landing.account.lede') }}</p>
-        <div class="plans">
-          <article class="plan">
-            <h3>{{ t('common.guest') }}</h3>
-            <p class="plan-lead">{{ t('landing.account.guestLead') }}</p>
-            <ul>
+        <div class="access-grid">
+          <article class="access-col">
+            <h3>{{ t('landing.account.openTitle') }}</h3>
+            <p class="access-lead">{{ t('landing.account.openLead') }}</p>
+            <ul class="access-list">
               <li>
-                <app-icon name="check" size="sm" />{{
-                  t('landing.account.guestPackage', { count: 1 })
-                }}
+                {{ t('landing.account.openQuota', { packages: 1, layers: 4, lines: 10 }) }}
               </li>
-              <li>
-                <app-icon name="check" size="sm" />{{
-                  t('landing.account.guestLayers', { count: 4 })
-                }}
-              </li>
-              <li>
-                <app-icon name="check" size="sm" />{{
-                  t('landing.account.guestLines', { count: 10 })
-                }}
-              </li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.guestElements') }}</li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.guestLogo') }}</li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.guestWatermark') }}</li>
-            </ul>
-            <p class="plan-note">{{ t('landing.account.guestNote', { days: 14 }) }}</p>
-          </article>
-          <article class="plan">
-            <h3>{{ t('common.account') }}</h3>
-            <p class="plan-lead">{{ t('landing.account.accountLead') }}</p>
-            <ul>
-              <li>
-                <app-icon name="check" size="sm" />{{
-                  t('landing.account.limits', { packages: 1, layers: 4, lines: 10 })
-                }}
-              </li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.sameAsGuest') }}</li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.guestWatermark') }}</li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.persist') }}</li>
-              <li>
-                <app-icon name="check" size="sm" />{{ t('landing.account.cleanup', { days: 14 }) }}
-              </li>
+              <li>{{ t('landing.account.openElements') }}</li>
+              <li>{{ t('landing.account.openRetention', { days: 14 }) }}</li>
             </ul>
           </article>
-          <article class="plan plan-featured">
-            <h3>{{ t('landing.account.invitedTitle') }}</h3>
-            <p class="plan-lead">{{ t('landing.account.invitedLead') }}</p>
-            <ul>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.invitedLimits') }}</li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.invitedElements') }}</li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.invitedUpload') }}</li>
-              <li>
-                <app-icon name="check" size="sm" />{{ t('landing.account.invitedWatermark') }}
-              </li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.persist') }}</li>
-              <li>
-                <app-icon name="check" size="sm" />{{ t('landing.account.cleanup', { days: 14 }) }}
-              </li>
+          <article class="access-col access-invited">
+            <h3>{{ t('landing.account.fullTitle') }}</h3>
+            <p class="access-lead">{{ t('landing.account.invitedLead') }}</p>
+            <ul class="access-list">
+              <li>{{ t('landing.account.invitedLimits') }}</li>
+              <li>{{ t('landing.account.invitedElements') }}</li>
+              <li>{{ t('landing.account.invitedUpload') }}</li>
             </ul>
-            <p class="plan-note">
+            <p class="access-note">
               <app-i18n-text messageKey="landing.account.inviteAsk">
                 <ng-template appI18nSlot="email"
                   ><a class="text-link" href="mailto:hello@tychan.net"
@@ -249,28 +228,16 @@
             <p>{{ t('landing.faq.obsA') }}</p>
           </div>
           <div class="faq-item">
-            <h3>{{ t('landing.faq.logoQ') }}</h3>
-            <p>{{ t('landing.faq.logoA') }}</p>
-          </div>
-          <div class="faq-item">
             <h3>{{ t('landing.faq.overlayQ') }}</h3>
             <p>{{ t('landing.faq.overlayA') }}</p>
           </div>
           <div class="faq-item">
-            <h3>{{ t('landing.faq.installQ') }}</h3>
-            <p>{{ t('landing.faq.installA') }}</p>
+            <h3>{{ t('landing.faq.logoQ') }}</h3>
+            <p>{{ t('landing.faq.logoA') }}</p>
           </div>
           <div class="faq-item">
-            <h3>{{ t('landing.faq.accountQ') }}</h3>
-            <p>{{ t('landing.faq.accountA') }}</p>
-          </div>
-          <div class="faq-item">
-            <h3>{{ t('landing.faq.freeQ') }}</h3>
-            <p>{{ t('landing.faq.freeA') }}</p>
-          </div>
-          <div class="faq-item">
-            <h3>{{ t('landing.faq.adsQ') }}</h3>
-            <p>{{ t('landing.faq.adsA') }}</p>
+            <h3>{{ t('landing.faq.panelCloseQ') }}</h3>
+            <p>{{ t('landing.faq.panelCloseA') }}</p>
           </div>
         </div>
       </div>

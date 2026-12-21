@@ -47,8 +47,8 @@ router-outlet {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgb(255 255 255 / 0.86);
-  border-bottom: 1px solid #e6e8ec;
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: 0 1px 2px rgb(17 19 24 / 0.04);
   backdrop-filter: blur(12px);
 }
 
@@ -139,15 +139,14 @@ router-outlet {
 
 .footer {
   margin-top: auto;
-  padding: 40px 0 36px;
-  border-top: 1px solid #e6e8ec;
-  background: #fff;
+  padding: 48px 0 40px;
+  background: #f2f4f7;
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .footer-top {
@@ -171,16 +170,18 @@ router-outlet {
 }
 
 .footer-version {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 10px;
-  border: 1px solid #e6e8ec;
-  border-radius: 999px;
-  background: #fafafa;
-  color: #555962;
-  font-size: 12px;
+  color: #6b7280;
+  font-size: 13px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-version:hover {
+  color: #111318;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-links {
@@ -204,8 +205,7 @@ router-outlet {
 }
 
 .footer-bottom {
-  padding-top: 20px;
-  border-top: 1px solid #eef0f4;
+  padding-top: 4px;
 }
 
 .footer-built {
@@ -232,6 +232,7 @@ router-outlet {
 .nav-anchors a:focus-visible,
 .footer-links a:focus-visible,
 .footer-built a:focus-visible,
+.footer-version:focus-visible,
 .brand:focus-visible,
 .ls-btn:focus-visible {
   outline: 2px solid #1f6fe0;
@@ -294,7 +295,8 @@ router-outlet {
 @media (prefers-reduced-motion: reduce) {
   .nav-anchors a,
   .footer-links a,
-  .footer-built a {
+  .footer-built a,
+  .footer-version {
     transition: none;
   }
 }

@@ -38,16 +38,16 @@
   },
   "landing": {
     "meta": {
-      "title": "LiveStrap - Free OBS Broadcast Graphics in Your Browser",
-      "description": "Free web CG panel for OBS. Control lower thirds, subtitles and logo from one panel, then add it to OBS as a Browser Source. No install. Try as a guest without an account. Ticker and more with an invite."
+      "title": "LiveStrap - OBS Broadcast Graphics from Your Browser",
+      "description": "Browser-based CG panel for OBS. Control lower thirds, subtitles, clock, tickers, and corner logos from one lightweight desk, then add a single Browser Source link to OBS. Free to try as a guest."
     },
     "nav": {
       "aria": "On this page"
     },
     "hero": {
-      "eyebrow": "Free web CG panel. No install.",
-      "title": "OBS graphics\ncontrolled from your browser",
-      "subline": "Lower thirds, subtitles, tickers and logo bugs in one lightweight panel. Build a package, add it to OBS as a Browser Source, and cue it live."
+      "eyebrow": "Browser-based CG for OBS",
+      "title": "OBS broadcast graphics,\ncued from your browser",
+      "subline": "Run lower thirds, subtitles, tickers, and corner bugs from one lightweight operator desk. Paste a single Browser Source link into OBS and cue graphics live while you stream."
     },
     "entry": {
       "title": "Sign in or create account",
@@ -96,71 +96,61 @@
       "invite": "Invite"
     },
     "how": {
-      "step1Title": "Build a package",
-      "step1Body": "Build a package, one saved set of graphics: lower thirds, ticker, logo and subtitles, made in the Panel.",
-      "step2Title": "Add the Browser Source",
-      "step2Body": "Copy your package link into OBS as a Browser Source.",
-      "step3Title": "Cue it live",
-      "step3Body": "Trigger graphics from the Panel while you stream. No extra software to install."
+      "step1Title": "Set up a package",
+      "step1Body": "Arrange lower thirds, subtitles, clock, and logo layers inside the web Panel.",
+      "step2Title": "Paste into OBS",
+      "step2Body": "Add your package's overlay URL to OBS as a 1920×1080 Browser Source.",
+      "step3Title": "Cue graphics on air",
+      "step3Body": "Preview edits safely or push titles straight to air from your browser, with nothing to install."
     },
     "features": {
-      "title": "Everything in one panel",
-      "lowerTitle": "Lower thirds",
-      "lowerBody": "Names and titles, styled your way, cued in one click.",
+      "title": "Eight layers in one operator desk",
+      "lede": "Bundle layers into a show package, line up upcoming titles in a queue, and preview changes safely before hitting Take, or switch to Direct mode to update on air right away.",
       "invited": "Invited",
-      "tickerBody": "A scrolling strip for announcements and updates.",
-      "logoTitle": "Logo bug",
-      "logoBody": "Your logo in the corner, on a transparent background.",
-      "subtitlesBody": "Cue one line at a time from a list you write. News, Show and custom styles are in the Panel.",
-      "packagesTitle": "Packages and layers",
-      "packagesBody": "Group your graphics into a package and switch layers on or off.",
-      "liveTitle": "Live and Queue",
-      "liveBody": "Prepare title lines in a queue and switch each one on while you are on air. A Live bar can push a headline straight to air without Take.",
-      "queue": "Queue"
+      "lowerTitle": "Lower thirds",
+      "lowerBody": "Eight title layouts for names, roles, banners, and locators, cued from a prepared queue.",
+      "subtitlesBody": "Step through prepared lines one at a time with News, Show, or custom text styling.",
+      "clockTitle": "Clock",
+      "clockBody": "Display live time in any time zone, or set a custom broadcast clock and date format.",
+      "logoTitle": "Corner bug",
+      "logoBody": "Pin a channel mark to any screen anchor over a clean transparent background.",
+      "breakingTitle": "Breaking",
+      "breakingBody": "Cycle urgent headlines automatically or hold a single breaking line on air.",
+      "tickerBody": "Continuous horizontal crawl strip for schedules, headlines, and stream updates.",
+      "weatherTitle": "Weather",
+      "weatherBody": "Live temperature, humidity, and weather icons for any location you pick.",
+      "financeTitle": "Finance",
+      "financeBody": "Cycle or scroll stock indices, equities, and foreign exchange rates."
     },
     "account": {
-      "title": "Guest, Account, and Invited",
-      "lede": "Guest and Account use the same graphics, and both put a LiveStrap watermark on the output. Invited takes the watermark off and lifts the limits.",
-      "guestLead": "No sign-in. Kept in this browser.",
-      "guestPackage": "{{count}} package",
-      "guestLayers": "{{count}} layers in that package",
-      "guestLines": "{{count}} text lines on a layer",
-      "guestElements": "Logo, a clock (live time or a time you set), subtitles, and a title for a name and role",
-      "guestLogo": "A built-in logo image",
-      "guestWatermark": "A LiveStrap watermark on the output",
-      "guestNote": "Removed after {{days}} days with no use.",
-      "accountLead": "Sign in with GitHub or Google.",
-      "sameAsGuest": "Same elements and built-in logo as Guest",
-      "limits": "Same limits: {{packages}} package, {{layers}} layers, {{lines}} text lines",
-      "persist": "Packages stay between sessions",
-      "cleanup": "Not removed after {{days}} days unused",
+      "title": "Access & invite codes",
+      "lede": "Start as a guest with no sign-in, or connect Google or GitHub to save your package across sessions. An invite code unlocks custom logo uploads, unlimited layers, and live data feeds.",
+      "openTitle": "Guest & signed-in account",
+      "openLead": "Start right away without registering, or sign in with Google or GitHub to keep your work.",
+      "openQuota": "{{packages}} package, up to {{layers}} layers, and {{lines}} text lines per layer",
+      "openElements": "Lower-third titles, subtitles, live or custom clock, and a built-in corner logo",
+      "openRetention": "Guest data stays in this browser (cleared after {{days}} idle days); signed-in accounts keep packages across sessions",
       "invitedTitle": "Invited",
-      "invitedLead": "An account with an invite code.",
-      "invitedElements": "Breaking news lines, a scrolling ticker, weather for a place you pick, and finance quotes and exchange rates",
-      "invitedUpload": "Upload a PNG or WebP logo",
+      "fullTitle": "Invited access",
+      "invitedLead": "Redeem an invite code on your signed-in account to unlock everything.",
+      "invitedElements": "Scrolling ticker, breaking-news bar, local weather, and market quotes & FX rates",
+      "invitedUpload": "Upload your own transparent PNG or WebP logo",
       "invitedLimits": "No cap on packages, layers, or text lines",
-      "invitedWatermark": "No LiveStrap watermark",
-      "inviteAsk": "Invite codes are given out manually. Email {{email}} to ask for one."
+      "inviteAsk": "Invite codes are issued manually and free of charge. Email {{email}} to request one."
     },
     "faq": {
       "obsQ": "How does it connect to OBS?",
-      "obsA": "Paste your package link into OBS as a Browser Source. The link is this site plus /o/ and the package token, the page does not ask you to sign in, and it updates when you cue a graphic in the Panel.",
-      "logoQ": "Can I upload my own logo?",
-      "logoA": "A guest, and an account without an invite, uses a built-in image. An invited account can upload a PNG or WebP. Anyone with the file address can view that file.",
-      "overlayQ": "Who can open the overlay link?",
-      "overlayA": "Anyone who has the address. The overlay page does not ask for a sign-in. Keep the link private.",
-      "installQ": "Do I need to install anything?",
-      "installA": "No. The Panel runs in your browser, and OBS loads your package as a Browser Source.",
-      "accountQ": "Do I need an account?",
-      "accountA": "No. You can try it as a guest first.",
-      "freeQ": "Is it free?",
-      "freeA": "Yes. LiveStrap is a free project.",
-      "adsQ": "Does LiveStrap show ads or track visitors?",
-      "adsA": "No. It does not show ads, does not run analytics, and does not sell data."
+      "obsA": "Copy your package's /o/token link into OBS as a Browser Source. The overlay loads with a transparent background, requires no sign-in inside OBS, and updates live whenever you cue graphics in the Panel.",
+      "logoQ": "Can I upload my own channel logo?",
+      "logoA": "Guest and standard accounts include a built-in mark for testing. Invited accounts can upload custom PNG or WebP logos (note that uploaded logo URLs are publicly readable so OBS can fetch them).",
+      "overlayQ": "Who can open my overlay link?",
+      "overlayA": "Anyone who knows the URL, since OBS loads it without a password prompt. Treat your overlay URL like a stream key and keep it private; you can rotate the token anytime in the Panel.",
+      "panelCloseQ": "What happens if I close or refresh the Panel while live?",
+      "panelCloseA": "Your OBS output stays on air. Active graphics are stored with your package, and OBS reads the independent /o/token page, so closing or reloading the browser Panel will not blank your stream."
     },
     "footer": {
       "builtBy": "LiveStrap is built by TY Chan.",
-      "version": "Version {{version}} (Release date: {{date}})",
+      "version": "v{{version}} · {{date}}",
       "about": "About me",
       "contact": "Contact me via Email"
     }
@@ -226,7 +216,7 @@
       "clearSearch": "Clear search",
       "noLayers": "No layers",
       "emptySearch": "No packages found matching your criteria.",
-      "empty": "No packages yet. Make Station One, City Desk, or any other package — they pick Elements from the same catalog.",
+      "empty": "No packages yet. Make Station One, City Desk, or any other package. They pick Elements from the same catalog.",
       "total": "TOTAL {{count}} ITEMS"
     },
     "dialog": {
@@ -726,7 +716,7 @@
       "packageOutputFirst": "Create the package first to get the OBS URL.",
       "layerOutput": "Layer Output",
       "layerOutputFirst": "Save the package first to get the OBS URL.",
-      "elementNext": "{{name}} is next — {{logo}} and {{subtitle}} are on this Panel.",
+      "elementNext": "{{name}} is next. {{logo}} and {{subtitle}} are on this Panel.",
       "localPath": "The browser cannot open a disk path. Use Choose local image.",
       "embedded": "Pasting an embedded image here would put the file in payload. Use Choose local image instead.",
       "logoType": "Use a PNG or WebP with transparency.",

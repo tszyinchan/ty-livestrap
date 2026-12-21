@@ -16,11 +16,10 @@
   gap: 20px;
   align-items: start;
   padding: 20px;
-  border: 1px solid #dfe3ea;
-  border-radius: 18px;
+  border-radius: 12px;
   background: #fff;
   box-shadow:
-    0 22px 54px rgb(17 19 24 / 0.09),
+    0 18px 44px rgb(17 19 24 / 0.08),
     0 2px 6px rgb(17 19 24 / 0.04);
 }
 
@@ -35,13 +34,11 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid #d6d3d1;
-  border-radius: 12px;
+  border-radius: 8px;
   background:
     radial-gradient(circle at 75% 22%, rgb(253 230 138 / 0.45), transparent 50%),
     radial-gradient(circle at 20% 75%, rgb(203 213 225 / 0.55), transparent 55%),
     linear-gradient(135deg, #f1f5f9 0%, #e7e5e4 55%, #d6d3d1 100%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
 }
 
 .controls {
@@ -223,26 +220,26 @@ input:focus {
 }
 
 .colors {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 
 .swatch {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  width: auto;
+  width: 100%;
   min-height: 34px;
-  padding: 4px 10px 4px 5px;
+  padding: 4px 8px;
   border: 1px solid #dfe3ea;
-  border-radius: 999px;
+  border-radius: 6px;
   background: #fff;
   color: #17181c;
   font: inherit;
   font-size: 13px;
   font-weight: 500;
-  text-align: left;
   cursor: pointer;
   transition:
     border-color 0.15s ease,
@@ -262,11 +259,10 @@ input:focus {
 }
 
 .chip {
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   flex: none;
-  border: 1px solid rgb(17 19 24 / 0.12);
-  border-radius: 999px;
+  border-radius: 3px;
 }
 
 .chip[data-color='blue'] {
@@ -348,14 +344,10 @@ input:focus {
 
 .invite-badge {
   flex: none;
-  padding: 1px 6px;
-  border: 1px solid #c9dffc;
-  border-radius: 999px;
-  background: #edf4ff;
-  color: #1f6fe0;
-  font-size: 10px;
+  color: #1558b8;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   line-height: 1.4;
 }
 
@@ -449,7 +441,7 @@ input:focus-visible {
     flex: 1 1 calc(50% - 8px);
     width: auto;
     border: 1px solid #dfe3ea;
-    border-radius: 999px;
+    border-radius: 8px;
     background: #fff;
     padding: 0 12px;
   }
@@ -477,9 +469,7 @@ input:focus-visible {
   }
 
   .layer-row[aria-checked='true'] .invite-badge {
-    border-color: rgb(255 255 255 / 0.25);
-    background: rgb(255 255 255 / 0.14);
-    color: #fff;
+    color: #93c5fd;
   }
 }
 

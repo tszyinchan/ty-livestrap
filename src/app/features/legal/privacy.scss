@@ -27,9 +27,7 @@ p {
 }
 
 .doc-head {
-  padding-bottom: 24px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid #e6e8ec;
+  margin-bottom: 20px;
 }
 
 h1 {
@@ -41,38 +39,27 @@ h1 {
 }
 
 .updated {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 12px;
-  padding: 3px 10px;
-  border: 1px solid #e6e8ec;
-  border-radius: 999px;
-  background: #fff;
-  color: #555962;
-  font-size: 13px;
-  font-weight: 500;
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .notice {
-  padding: 14px 16px;
-  border: 1px solid #e6e8ec;
-  border-radius: 12px;
-  background: #fff;
-  color: #373b44;
-  font-size: 15px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #f1f3f7;
+  color: #4b505c;
+  font-size: 14px;
   line-height: 1.6;
 }
 
 .legal-section {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid #eef0f4;
+  margin-top: 36px;
 }
 
 .legal-section:first-of-type {
-  border-top: 0;
-  padding-top: 4px;
+  margin-top: 28px;
 }
 
 h2 {

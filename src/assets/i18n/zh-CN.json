@@ -38,16 +38,16 @@
   },
   "landing": {
     "meta": {
-      "title": "LiveStrap - 用浏览器控制的 OBS 广播图形",
-      "description": "人名条、字幕、走马灯和台标，放在一个轻量的网页面板里。免费、免安装，可以先以访客试用。"
+      "title": "LiveStrap - 用浏览器控场的 OBS 直播图卡",
+      "description": "免安装的 OBS 网页 CG 图卡面板。把人名条、字幕、时钟、走马灯与台标收进同一个轻量面板，贴上一条 Browser Source 链接即可播出。免注册即可试用。"
     },
     "nav": {
       "aria": "本页导航"
     },
     "hero": {
-      "eyebrow": "免费网页 CG 面板，免安装",
-      "title": "在浏览器\n控制 OBS 图形",
-      "subline": "人名条、字幕、走马灯和台标，放在一个轻量面板里。做好一套套装，在 OBS 里加为 Browser Source，就能播出。"
+      "eyebrow": "免安装的 OBS 网页图卡面板",
+      "title": "用浏览器就能控场的\nOBS 直播图卡",
+      "subline": "把人名条、字幕、走马灯与台标收进同一个轻量操作台。只需在 OBS 贴上一条 Browser Source 链接，直播时就能随时切换与送出画面。"
     },
     "entry": {
       "title": "登录或创建账号",
@@ -96,71 +96,61 @@
       "invite": "邀请"
     },
     "how": {
-      "step1Title": "创建套装",
-      "step1Body": "创建一套套装，也就是一组保存好的图形：人名条、走马灯、标志和字幕，都在面板里完成。",
-      "step2Title": "添加 Browser Source",
-      "step2Body": "把套装链接粘贴到 OBS，作为 Browser Source。",
-      "step3Title": "即时播出",
-      "step3Body": "直播时从面板触发图形。不用再安装其他软件。"
+      "step1Title": "编排图卡套装",
+      "step1Body": "在网页面板里配好人名条、字幕、时钟与台标等图层样式。",
+      "step2Title": "贴入 OBS",
+      "step2Body": "复制套装专属的叠加页链接，在 OBS 添加为 1920×1080 的 Browser Source。",
+      "step3Title": "直播即时控场",
+      "step3Body": "在浏览器预览修改、排好待播列表，一键送出画面，无需安装任何插件。"
     },
     "features": {
-      "title": "一个面板就够了",
-      "lowerTitle": "人名条",
-      "lowerBody": "姓名和头衔，样式自己定，一点就播出。",
+      "title": "八种直播图层，集中一个操作台",
+      "lede": "将多个图层存为节目套装，事先排好待播队列；可先在预览画面确认再按 Take 送出，或切到直出模式即时更新。",
       "invited": "受邀",
-      "tickerBody": "一条用来滚动公告和更新的横条。",
-      "logoTitle": "台标",
-      "logoBody": "把标志放在角落，背景透明。",
-      "subtitlesBody": "从你写的列表里一次播出一行。新闻、节目和自定义样式都在面板里。",
-      "packagesTitle": "套装和图层",
-      "packagesBody": "把图形编成一套套装，再把图层打开或关掉。",
-      "liveTitle": "直播和队列",
-      "liveBody": "先把标题行排进队列，播出时再逐条打开。Live 条可以直接把标题送上，不用按 Take。",
-      "queue": "队列"
+      "lowerTitle": "人名条",
+      "lowerBody": "内置人名、头衔、横幅与地点标示等八种版型，可排入队列一点播出。",
+      "subtitlesBody": "事先排好台词或提纲并逐行切换，提供新闻、节目与自定义字体样式。",
+      "clockTitle": "时钟",
+      "clockBody": "显示指定时区的实时时间与日期，也可手动设定自定义节目时间。",
+      "logoTitle": "角落台标",
+      "logoBody": "在透明背景上固定频道标志，九宫格位置与缩放比例均可调整。",
+      "breakingTitle": "快讯",
+      "breakingBody": "自动轮播多条重点快讯标题，或固定单条突发消息在画面上。",
+      "tickerBody": "平滑连续滚动的底部走马灯，适合轮播节目表、公告与直播动态。",
+      "weatherTitle": "天气",
+      "weatherBody": "自动获取指定城市或地点的实时气温、湿度与天气图示。",
+      "financeTitle": "财经",
+      "financeBody": "以轮播字卡或滚动条呈现大盘指数、个股报价与外汇汇率。"
     },
     "account": {
-      "title": "访客、账号和受邀",
-      "lede": "访客和账号使用相同的图形，输出都会带 LiveStrap 水印。受邀会去掉水印，并解除这些限制。",
-      "guestLead": "不用登录。数据留在这个浏览器里。",
-      "guestPackage": "{{count}} 个套装",
-      "guestLayers": "该套装内 {{count}} 个图层",
-      "guestLines": "每个图层 {{count}} 行文字",
-      "guestElements": "标志、时钟（实时时间或你设定的时间）、字幕，以及姓名和头衔的标题",
-      "guestLogo": "内置的标志图",
-      "guestWatermark": "输出带有 LiveStrap 水印",
-      "guestNote": "连续 {{days}} 天没有使用就会移除。",
-      "accountLead": "使用 GitHub 或 Google 登录。",
-      "sameAsGuest": "元素和内置标志与访客相同",
-      "limits": "相同限制：{{packages}} 个套装、{{layers}} 个图层、{{lines}} 行文字",
-      "persist": "套装会在不同会话之间保留",
-      "cleanup": "不会在连续 {{days}} 天未使用后移除",
+      "title": "使用权限与邀请码",
+      "lede": "免注册即可直接以访客开始试播；登录 Google 或 GitHub 可长期保存套装。输入邀请码即可解锁自定义台标上传、无限图层与实时数据图卡。",
+      "openTitle": "访客与普通登录",
+      "openLead": "免注册即可在浏览器直接开始；登录 Google 或 GitHub 则可长期保留套装。",
+      "openQuota": "可创建 {{packages}} 组套装、最多 {{layers}} 个图层，每层最多 {{lines}} 行文字",
+      "openElements": "支持人名条标题、字幕、实时或自定义时钟，以及内置台标",
+      "openRetention": "访客数据保存在当前浏览器（闲置 {{days}} 天自动清理）；登录账号后可跨会话保留且不会过期",
       "invitedTitle": "受邀",
-      "invitedLead": "已登录的账号，再加上邀请码。",
-      "invitedElements": "快讯条、滚动的走马灯、自选地点的天气，以及财经报价和汇率",
-      "invitedUpload": "上传 PNG 或 WebP 标志",
-      "invitedLimits": "套装、图层和文字行数没有上限",
-      "invitedWatermark": "没有 LiveStrap 水印",
-      "inviteAsk": "邀请码由人工发放。索取请发邮件至 {{email}}。"
+      "fullTitle": "受邀完整权限",
+      "invitedLead": "登录后在账号页输入邀请码，即可解锁全部图层与上传功能。",
+      "invitedElements": "解锁走马灯、快讯条、自选地区天气，以及财经报价与汇率图层",
+      "invitedUpload": "可上传自定义的透明背景 PNG 或 WebP 台标",
+      "invitedLimits": "套装数量、图层数与文字行数均无上限",
+      "inviteAsk": "邀请码为免费人工发放，如需开通请发邮件至 {{email}}。"
     },
     "faq": {
-      "obsQ": "怎样接到 OBS？",
-      "obsA": "把套装链接粘贴到 OBS，作为 Browser Source。链接是本站网址加上 /o/ 和套装识别码。该页不会要求登录，你在面板播出图形时，画面会跟着更新。",
-      "logoQ": "可以上传自己的标志吗？",
-      "logoA": "访客，以及没有邀请的账号，使用内置图片。受邀账号可以上传 PNG 或 WebP。知道文件地址的人都能看到该文件。",
-      "overlayQ": "谁可以打开叠加页链接？",
-      "overlayA": "任何知道网址的人。叠加页不会要求登录。请保管好链接。",
-      "installQ": "需要安装什么吗？",
-      "installA": "不用。面板在浏览器里运行，OBS 以 Browser Source 加载你的套装。",
-      "accountQ": "需要账号吗？",
-      "accountA": "不用。你可以先以访客试用。",
-      "freeQ": "免费吗？",
-      "freeA": "是。LiveStrap 是免费项目。",
-      "adsQ": "LiveStrap 会显示广告或跟踪访客吗？",
-      "adsA": "不会。它不显示广告、不运行分析，也不出售数据。"
+      "obsQ": "怎样接入 OBS？",
+      "obsA": "在 OBS 中添加一个 Browser Source，贴上套装专属的 /o/识别码 链接即可。叠加页自带透明背景、在 OBS 内无需登录，只要从面板送出图卡就会实时同步更新。",
+      "logoQ": "可以上传自己的频道台标吗？",
+      "logoA": "访客与普通登录账号提供内置图标供试播；获取邀请码后即可上传自定义的 PNG 或 WebP 图档（为供 OBS 读取，上传后的图片链接为公开可读）。",
+      "overlayQ": "谁能打开我的叠加页链接？",
+      "overlayA": "为了让 OBS 免登录直接加载，任何知道该链接的人都能打开画面。请将叠加页链接当作推流密钥妥善保管；若不慎泄露，随时可在面板里更换识别码。",
+      "panelCloseQ": "直播中途关闭或刷新控制面板，OBS 画面会消失吗？",
+      "panelCloseA": "不会。当前的播出状态保存在云端，OBS 读取的是独立的 /o/识别码 页面；就算刷新或关闭控制面板，OBS 上的画面仍会维持原状，不会闪退。"
     },
     "footer": {
       "builtBy": "LiveStrap 由 TY Chan 制作。",
-      "version": "版本 {{version}}（发布日期：{{date}}）",
+      "version": "v{{version}} · {{date}}",
       "about": "关于我",
       "contact": "通过邮件联系我"
     }

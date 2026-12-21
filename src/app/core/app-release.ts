@@ -8,12 +8,22 @@
 export const APP_RELEASE = {
   major: 0,
   minor: 4,
-  patch: 8,
+  patch: 9,
   versionDate: '2026-12-21',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 4,
+    patch: 9,
+    versionDate: '2026-12-21',
+    changes: [
+      'Remove pill badges, section dividers, and nested card borders across the public pages.',
+      'Showcase all eight broadcast layer types on the landing page and replace the three-column plan cards with a two-column access overview.',
+    ],
+  },
   {
     major: 0,
     minor: 4,

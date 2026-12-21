@@ -5,10 +5,10 @@ export const SITE_NAME = 'LiveStrap';
 
 export const OG_IMAGE_PATH = '/og-image.png';
 
-export const HOME_TITLE = 'LiveStrap - Free OBS Broadcast Graphics in Your Browser';
+export const HOME_TITLE = 'LiveStrap - OBS Broadcast Graphics from Your Browser';
 
 export const HOME_DESCRIPTION =
-  'Free web CG panel for OBS. Control lower thirds, subtitles and logo from one panel, then add it to OBS as a Browser Source. No install. Try as a guest without an account. Ticker and more with an invite.';
+  'Browser-based CG panel for OBS. Control lower thirds, subtitles, clock, tickers, and corner logos from one lightweight desk, then add a single Browser Source link to OBS. Free to try as a guest.';
 
 /** Indexable public paths. Keep in sync with sitemap.xml. */
 export const PUBLIC_PATHS = ['/', '/terms', '/privacy', '/development-log'] as const;

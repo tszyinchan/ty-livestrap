@@ -38,16 +38,16 @@
   },
   "landing": {
     "meta": {
-      "title": "LiveStrap - 用瀏覽器控制嘅 OBS 廣播圖形",
-      "description": "人名條、字幕、走馬燈同台標，一個輕量網頁面板搞掂。免費、唔使裝，可以先用訪客試下。"
+      "title": "LiveStrap - 用瀏覽器控場嘅 OBS 直播圖卡",
+      "description": "唔使安裝嘅 OBS 網頁 CG 圖卡面板。將人名條、字幕、時鐘、走馬燈同台標收晒入同一個輕量面板，貼一條 Browser Source 網址就可以出街。唔使註冊即刻試用。"
     },
     "nav": {
       "aria": "呢頁導覽"
     },
     "hero": {
-      "eyebrow": "免費網頁 CG 面板，唔使安裝",
-      "title": "喺瀏覽器\n控制 OBS 圖形",
-      "subline": "人名條、字幕、走馬燈同台標，一個輕量面板搞掂。整一套套裝，喺 OBS 加做 Browser Source，就可以出街。"
+      "eyebrow": "唔使安裝嘅 OBS 網頁圖卡面板",
+      "title": "用瀏覽器就控到場嘅\nOBS 直播圖卡",
+      "subline": "將人名條、字幕、走馬燈同台標收晒入同一個輕量操作台。只要喺 OBS 貼一條 Browser Source 網址，直播嗰陣就可以隨時切換同出街。"
     },
     "entry": {
       "title": "登入或者開帳號",
@@ -96,71 +96,61 @@
       "invite": "邀請"
     },
     "how": {
-      "step1Title": "整一套套裝",
-      "step1Body": "整一套套裝，即係一組存低嘅圖形：人名條、走馬燈、標誌同字幕，喺面板度整。",
-      "step2Title": "加 Browser Source",
-      "step2Body": "將套裝連結貼去 OBS，當 Browser Source。",
-      "step3Title": "即刻出街",
-      "step3Body": "直播嗰陣喺面板度觸發圖形。唔使再裝其他軟件。"
+      "step1Title": "編排圖卡套裝",
+      "step1Body": "喺網頁面板度配好人名條、字幕、時鐘同台標等圖層款式。",
+      "step2Title": "貼入 OBS",
+      "step2Body": "複製套裝專屬嘅疊加頁網址，喺 OBS 加做 1920×1080 嘅 Browser Source。",
+      "step3Title": "直播即時控場",
+      "step3Body": "喺瀏覽器預覽修改、排好待播清單，一撳即刻出街，唔使裝任何外掛。"
     },
     "features": {
-      "title": "一個面板就夠",
-      "lowerTitle": "人名條",
-      "lowerBody": "名同銜頭，款式自己定，一撳就出街。",
+      "title": "八種直播圖層，集中一個操作台",
+      "lede": "將多個圖層存成節目套裝，事先排好待播清單；可以先喺預覽畫面確認再撳 Take 出街，或者轉去直出模式即時更新。",
       "invited": "受邀",
-      "tickerBody": "一條用嚟跑公告同更新嘅橫條。",
-      "logoTitle": "台標",
-      "logoBody": "將標誌放喺角落，背景透明。",
-      "subtitlesBody": "喺你寫嘅清單度一次出街一行。新聞、節目同自訂樣式都喺面板度。",
-      "packagesTitle": "套裝同圖層",
-      "packagesBody": "將圖形編成一套套裝，再將圖層開或者關。",
-      "liveTitle": "直播同排隊",
-      "liveBody": "先將標題行排入排隊，上線嗰陣再逐個打開。Live 列可以直接將標題送出，唔使撳 Take。",
-      "queue": "排隊"
+      "lowerTitle": "人名條",
+      "lowerBody": "內置人名、銜頭、橫幅同地點標示等八種版型，可以排入清單一撳出街。",
+      "subtitlesBody": "事先排好對白或者訪綱並逐行切換，提供新聞、節目同自訂字體款式。",
+      "clockTitle": "時鐘",
+      "clockBody": "顯示指定時區嘅即時時間同日期，亦可以手動設定自訂節目時間。",
+      "logoTitle": "角落台標",
+      "logoBody": "喺透明背景上面固定頻道標誌，九宮格位置同縮放比例都可以調校。",
+      "breakingTitle": "突發",
+      "breakingBody": "自動輪播多則重點突發標題，或者固定單則訊息喺畫面上。",
+      "tickerBody": "順暢連續捲動嘅底部走馬燈，啱晒輪播節目表、公告同直播動態。",
+      "weatherTitle": "天氣",
+      "weatherBody": "自動抓取指定城市或者地點嘅即時氣溫、濕度同天氣圖示。",
+      "financeTitle": "財經",
+      "financeBody": "用輪播字卡或者捲動列顯示大市指數、個股報價同外匯匯率。"
     },
     "account": {
-      "title": "訪客、帳號同受邀",
-      "lede": "訪客同帳號用同一套圖形，輸出都會有 LiveStrap 浮水印。受邀會拎走浮水印，同埋解開呢啲限制。",
-      "guestLead": "唔使登入。資料留喺呢個瀏覽器。",
-      "guestPackage": "{{count}} 個套裝",
-      "guestLayers": "呢套套裝入面 {{count}} 個圖層",
-      "guestLines": "每個圖層 {{count}} 行字",
-      "guestElements": "標誌、時鐘（即時時間或者你定嘅時間）、字幕，同埋名同銜頭嘅標題",
-      "guestLogo": "內置嘅標誌圖",
-      "guestWatermark": "輸出有 LiveStrap 浮水印",
-      "guestNote": "連續 {{days}} 日冇用就會移除。",
-      "accountLead": "用 GitHub 或者 Google 登入。",
-      "sameAsGuest": "元素同內置標誌同訪客一樣",
-      "limits": "一樣限制：{{packages}} 個套裝、{{layers}} 個圖層、{{lines}} 行字",
-      "persist": "套裝會跨階段留低",
-      "cleanup": "連續 {{days}} 日冇用都唔會移除",
+      "title": "使用權限同邀請碼",
+      "lede": "唔使註冊就可以直接用訪客試播；登入 Google 或者 GitHub 可以長期保存套裝。輸入邀請碼就可以解鎖自訂台標上傳、無限圖層同即時資料圖卡。",
+      "openTitle": "訪客同一般登入",
+      "openLead": "唔使註冊就可以喺瀏覽器直接開始；登入 Google 或者 GitHub 就可以長期留低套裝。",
+      "openQuota": "可以整 {{packages}} 組套裝、最多 {{layers}} 個圖層，每層最多 {{lines}} 行字",
+      "openElements": "支援人名條標題、字幕、即時或者自訂時鐘，同埋內置台標",
+      "openRetention": "訪客資料留喺呢個瀏覽器（閒置 {{days}} 日自動清理）；登入帳號之後可以跨階段留低，唔會過期",
       "invitedTitle": "受邀",
-      "invitedLead": "已登入嘅帳號，再加邀請碼。",
-      "invitedElements": "快訊列、會跑嘅走馬燈、自選地點嘅天氣，同埋財經報價同匯率",
-      "invitedUpload": "上傳 PNG 或者 WebP 標誌",
-      "invitedLimits": "套裝、圖層同文字行數冇上限",
-      "invitedWatermark": "冇 LiveStrap 浮水印",
-      "inviteAsk": "邀請碼係人手發嘅。想要就寄信去 {{email}}。"
+      "fullTitle": "受邀完整權限",
+      "invitedLead": "登入後喺帳號頁入邀請碼，就可以解鎖全部圖層同上傳功能。",
+      "invitedElements": "解鎖走馬燈、快訊列、自選地區天氣，同埋財經報價同匯率圖層",
+      "invitedUpload": "可以上傳自訂嘅透明背景 PNG 或者 WebP 台標",
+      "invitedLimits": "套裝數量、圖層數同文字行數都冇上限",
+      "inviteAsk": "邀請碼係免費人手發放，如果想開通請寄信去 {{email}}。"
     },
     "faq": {
       "obsQ": "點樣接到 OBS？",
-      "obsA": "將套裝連結貼去 OBS，當 Browser Source。連結係呢個網站加上 /o/ 同套裝識別碼。呢頁唔會叫你登入，你喺面板出街嗰陣，畫面會跟住更新。",
-      "logoQ": "可唔可以上傳自己嘅標誌？",
-      "logoA": "訪客，同埋未有邀請嘅帳號，用內置圖片。受邀帳號可以上傳 PNG 或者 WebP。知道檔案網址嘅人都可以睇到個檔。",
-      "overlayQ": "邊個可以開疊加頁連結？",
-      "overlayA": "任何知道網址嘅人。疊加頁唔會叫你登入。連結要自己收好。",
-      "installQ": "使唔使裝嘢？",
-      "installA": "唔使。面板喺瀏覽器度行，OBS 用 Browser Source 載入你嘅套裝。",
-      "accountQ": "使唔使有帳號？",
-      "accountA": "唔使。你可以先用訪客試下。",
-      "freeQ": "係唔係免費？",
-      "freeA": "係。LiveStrap 係免費項目。",
-      "adsQ": "LiveStrap 會唔會顯示廣告或者追蹤訪客？",
-      "adsA": "唔會。佢唔顯示廣告、唔跑分析，亦唔賣資料。"
+      "obsA": "喺 OBS 加一個 Browser Source，貼上套裝專屬嘅 /o/識別碼 網址就得。疊加頁自帶透明背景、喺 OBS 入面唔使登入，只要喺面板出街就會即時同步更新。",
+      "logoQ": "可唔可以上傳自己嘅頻道台標？",
+      "logoA": "訪客同一般登入帳號有內置圖示俾你試播；攞到邀請碼之後就可以上傳自訂嘅 PNG 或者 WebP 圖檔（為咗俾 OBS 讀取，上傳後嘅圖片網址係公開可讀嘅）。",
+      "overlayQ": "邊個開到我嘅疊加頁網址？",
+      "overlayA": "為咗令 OBS 唔使登入直接載入，任何知道條網址嘅人都開到個畫面。請將疊加頁網址當做串流金鑰咁收好；如果不小心外洩，隨時可以喺面板度換過組識別碼。",
+      "panelCloseQ": "直播中途閂咗或者重整控制面板，OBS 畫面會唔會消失？",
+      "panelCloseA": "唔會。而家嘅出街狀態保存喺雲端，OBS 讀取嘅係獨立嘅 /o/識別碼 頁面；就算重整或者閂咗控制面板，OBS 上面嘅畫面都會維持原狀，唔會閃走。"
     },
     "footer": {
       "builtBy": "LiveStrap 係 TY Chan 整嘅。",
-      "version": "版本 {{version}}（發布日期：{{date}}）",
+      "version": "v{{version}} · {{date}}",
       "about": "關於我",
       "contact": "用電郵聯絡我"
     }
