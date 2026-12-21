@@ -2,6 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var ret = sessionStorage.getItem('livestrap-auth-return');
+          if (ret !== '/account' && ret !== '/') return;
+          if (location.pathname === ret) return;
+          var packed = location.search + location.hash;
+          if (!/(?:^\?|[&#?])(code|error|error_code|error_description)=/.test(packed)) return;
+          location.replace(ret + location.search + location.hash);
+        } catch (e) {}
+      })();
+    </script>
     <title>LiveStrap - Free OBS Broadcast Graphics in Your Browser</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

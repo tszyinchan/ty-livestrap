@@ -14,5 +14,9 @@ export const authGuard = async (): Promise<boolean | UrlTree> => {
   const router = inject(Router);
   // Wait for the stored session to be read, so a reload does not bounce.
   await firstValueFrom(toObservable(auth.ready).pipe(filter((ready) => ready)));
-  return auth.isSignedIn() ? true : router.createUrlTree(['/']);
+  if (auth.isSignedIn()) return true;
+  // A GitHub / Google return can reach `/account` before the guest session is
+  // restored. Sending that visit to `/` is the landing-page flash.
+  if (auth.holdAccountDuringCallback()) return true;
+  return router.createUrlTree(['/']);
 };

@@ -20,6 +20,8 @@ const AFTER_SIGN_IN_KEY = 'livestrap-after-sign-in';
 const GUEST_LINK_KEY = 'livestrap-guest-link';
 /** Survives the cleaned callback URL so Account can keep the taken-identity warning. */
 const IDENTITY_TAKEN_KEY = 'livestrap-identity-taken';
+/** Page that started GitHub / Google. The callback must land here, not on `/` first. */
+const AUTH_RETURN_KEY = 'livestrap-auth-return';
 
 function parseRedeemResult(raw: unknown): RedeemResult {
   const value = typeof raw === 'object' && raw !== null ? raw : {};
@@ -82,19 +84,34 @@ export class AuthService {
     // Prerender has no stored session. Leave `ready` false so the HTML matches
     // the browser's first paint ("Checking session") and hydration stays aligned.
     if (!this.browser) return;
+    if (this.restoreAuthReturnPath()) return;
     this.pendingCallbackError = readAuthCallbackError(this.document.location.href);
     this.identityTakenNoticeState.set(this.readFlag(IDENTITY_TAKEN_KEY));
+    this.listenForRestoredPage();
     this.supabase.auth.onAuthStateChange((_event, session) => {
-      this.sessionState.set(session);
+      // A failed OAuth return can emit a brief null session. Keep the stored
+      // guest until initialize finishes, otherwise `/account` flashes `/`.
+      if (session || this.readyState()) this.sessionState.set(session);
       if (session && session.user.is_anonymous !== true) this.clearIdentityTaken();
       // Supabase advises against awaiting client calls inside this callback.
       setTimeout(() => {
-        void this.refreshAccess().finally(() => {
+        void this.finishAuthInit().finally(() => {
           this.readyState.set(true);
           this.reportAuthCallbackError();
         });
       }, 0);
     });
+  }
+
+  /** True while `/account` is finishing a GitHub / Google return. */
+  holdAccountDuringCallback(): boolean {
+    if (!this.browser) return false;
+    if (this.readFlag(GUEST_LINK_KEY) || this.readReturnPath() === '/account') return true;
+    return (
+      this.pendingCallbackError !== null ||
+      readAuthCallbackError(this.document.location.href) !== null ||
+      hasAuthCallbackCode(this.document.location.href)
+    );
   }
 
   /** Reads `core_has_product`. Guests never hold a product. */
@@ -138,12 +155,17 @@ export class AuthService {
    */
   async signInWithProvider(provider: AuthProvider): Promise<boolean> {
     this.busy.set(true);
-    const link = this.isGuest();
+    let link = false;
     try {
       this.clearIdentityTaken();
+      this.stripAuthCallbackErrors();
+      await this.restoreSession();
+      link = this.isGuest();
       const origin = this.document.location.origin;
-      // Guest linking returns to Account. Sign-in still returns to `/`.
-      const options = { redirectTo: link ? `${origin}/account` : `${origin}/` };
+      const returnPath = link ? '/account' : '/';
+      // Return to the page that started the provider, success or failure.
+      const options = { redirectTo: `${origin}${returnPath === '/' ? '/' : returnPath}` };
+      this.rememberReturnPath(returnPath);
       if (link) this.rememberGuestLink();
       else this.rememberAfterSignIn();
       const { error } = link
@@ -154,6 +176,7 @@ export class AuthService {
     } catch (error: unknown) {
       this.clearAfterSignIn();
       this.clearGuestLink();
+      this.clearReturnPath();
       const taken = link && identityAlreadyLinked(error);
       if (taken) {
         this.showIdentityTaken();
@@ -316,6 +339,98 @@ export class AuthService {
     this.clearFlag(AFTER_SIGN_IN_KEY);
   }
 
+  private async finishAuthInit(): Promise<void> {
+    await this.restoreSession();
+    await this.refreshAccess();
+  }
+
+  private async restoreSession(): Promise<void> {
+    if (this.sessionState()) return;
+    const { data, error } = await this.supabase.auth.getSession();
+    if (error || !data.session) return;
+    this.sessionState.set(data.session);
+  }
+
+  private listenForRestoredPage(): void {
+    const view = this.document.defaultView;
+    if (!view) return;
+    view.addEventListener('pageshow', (event) => {
+      if (event.persisted) this.busy.set(false);
+    });
+  }
+
+  private restoreAuthReturnPath(): boolean {
+    const ret = this.readReturnPath();
+    if (ret !== '/' && ret !== '/account') return false;
+    const path = this.document.location.pathname;
+    if (path === ret) return false;
+    const href = this.document.location.href;
+    if (
+      !readAuthCallbackError(href) &&
+      !hasAuthCallbackCode(href) &&
+      !this.readFlag(GUEST_LINK_KEY) &&
+      !this.readFlag(AFTER_SIGN_IN_KEY)
+    ) {
+      return false;
+    }
+    const next = `${ret}${this.document.location.search}${this.document.location.hash}`;
+    this.document.location.replace(next);
+    return true;
+  }
+
+  private rememberReturnPath(path: '/' | '/account'): void {
+    if (!this.browser) return;
+    try {
+      sessionStorage.setItem(AUTH_RETURN_KEY, path);
+    } catch {
+      // Private mode can block sessionStorage. Auth still uses redirectTo.
+    }
+  }
+
+  private readReturnPath(): string {
+    if (!this.browser) return '';
+    try {
+      return sessionStorage.getItem(AUTH_RETURN_KEY) ?? '';
+    } catch {
+      return '';
+    }
+  }
+
+  private clearReturnPath(): void {
+    if (!this.browser) return;
+    try {
+      sessionStorage.removeItem(AUTH_RETURN_KEY);
+    } catch {
+      // Same as rememberReturnPath: storage may be unavailable.
+    }
+  }
+
+  private stripAuthCallbackErrors(): void {
+    const view = this.document.defaultView;
+    if (!view) return;
+    const url = new URL(view.location.href);
+    let changed = false;
+    for (const key of AUTH_ERROR_PARAMS) {
+      if (url.searchParams.has(key)) {
+        url.searchParams.delete(key);
+        changed = true;
+      }
+    }
+    if (url.hash.startsWith('#')) {
+      const hashParams = new URLSearchParams(url.hash.slice(1));
+      for (const key of AUTH_ERROR_PARAMS) {
+        if (hashParams.has(key)) {
+          hashParams.delete(key);
+          changed = true;
+        }
+      }
+      const nextHash = hashParams.toString();
+      url.hash = nextHash ? `#${nextHash}` : '';
+    }
+    if (!changed) return;
+    view.history.replaceState(view.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
   private rememberGuestLink(): void {
     this.writeFlag(GUEST_LINK_KEY);
   }
@@ -370,32 +485,46 @@ export class AuthService {
     const callback =
       this.pendingCallbackError ?? readAuthCallbackError(this.document.location.href);
     const guestLink = this.readFlag(GUEST_LINK_KEY);
+    const returnPath = this.readReturnPath();
     if (!callback) {
-      if (!guestLink) return;
+      if (returnPath === '/') this.clearReturnPath();
+      if (!guestLink && returnPath !== '/account') return;
       this.callbackErrorReported = true;
       this.clearGuestLink();
-      if (!this.isGuest()) this.clearAfterSignIn();
+      this.clearReturnPath();
+      this.stripAuthCallbackErrors();
       return;
     }
     this.callbackErrorReported = true;
     this.pendingCallbackError = null;
     this.clearAfterSignIn();
     this.clearGuestLink();
+    this.clearReturnPath();
+    this.stripAuthCallbackErrors();
+    const dest =
+      returnPath === '/account' || guestLink || this.isGuest()
+        ? '/account'
+        : returnPath === '/'
+          ? '/'
+          : this.document.location.pathname || '/';
     if (identityAlreadyLinked(callback) && this.isGuest()) {
       this.showIdentityTaken();
-      void this.router.navigateByUrl('/account', { replaceUrl: true });
+      if (this.document.location.pathname !== '/account') {
+        void this.router.navigateByUrl('/account', { replaceUrl: true });
+      }
       return;
     }
     this.notification.handleError(
       this.transloco.translate('auth.signInFailed'),
       new Error(callback.message || callback.code),
     );
-    void this.router.navigateByUrl(
-      guestLink || this.isGuest() ? '/account' : this.document.location.pathname || '/',
-      { replaceUrl: true },
-    );
+    if (this.document.location.pathname !== dest) {
+      void this.router.navigateByUrl(dest, { replaceUrl: true });
+    }
   }
 }
+
+const AUTH_ERROR_PARAMS = ['error', 'error_code', 'error_description'] as const;
 
 interface AuthCallbackError {
   code: string;
@@ -450,4 +579,11 @@ function firstParam(
   key: string,
 ): string {
   return search.get(key) || hash.get(key) || '';
+}
+
+function hasAuthCallbackCode(href: string): boolean {
+  const url = new URL(href);
+  const hash = url.hash.startsWith('#') ? url.hash.slice(1) : url.hash;
+  const hashParams = new URLSearchParams(hash);
+  return Boolean(firstParam(url.searchParams, hashParams, 'code'));
 }
