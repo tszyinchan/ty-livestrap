@@ -299,11 +299,13 @@ h3 {
 
 .visual-strap,
 .visual-ticker,
-.visual-logo {
-  border-color: #262a34;
-  background-color: #171a21;
-  background-image: repeating-conic-gradient(#20242e 0% 25%, #171a21 0% 50%);
-  background-size: 14px 14px;
+.visual-logo,
+.visual-sub {
+  border-color: #d6d3d1;
+  background:
+    radial-gradient(circle at 75% 22%, rgb(253 230 138 / 0.45), transparent 50%),
+    radial-gradient(circle at 20% 75%, rgb(203 213 225 / 0.55), transparent 55%),
+    linear-gradient(135deg, #f1f5f9 0%, #e7e5e4 55%, #d6d3d1 100%);
 }
 
 .visual-strap {
@@ -380,8 +382,6 @@ h3 {
 .visual-sub {
   align-items: flex-end;
   padding: 12px 14px;
-  border-color: #262a34;
-  background: linear-gradient(180deg, #1d212b 0%, #14171e 100%);
   text-align: center;
 }
 
