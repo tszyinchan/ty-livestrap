@@ -80,6 +80,7 @@ export class SeoService {
 
   private setOpenGraph(title: string, description: string, url: string): void {
     const image = `${SITE_ORIGIN}${OG_IMAGE_PATH}`;
+    this.meta.updateTag({ property: 'og:site_name', content: SITE_NAME });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
@@ -102,7 +103,7 @@ export class SeoService {
       this.jsonLdScript.type = 'application/ld+json';
       this.document.head.appendChild(this.jsonLdScript);
     }
-    this.jsonLdScript.textContent = JSON.stringify(softwareApplicationLd());
+    this.jsonLdScript.textContent = JSON.stringify(homeJsonLd());
   }
 }
 
@@ -119,31 +120,40 @@ function pathOf(url: string): string {
   return path || '/';
 }
 
-function softwareApplicationLd(): Record<string, unknown> {
+function homeJsonLd(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: SITE_NAME,
-    applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Web',
-    url: `${SITE_ORIGIN}/`,
-    description: HOME_DESCRIPTION,
-    offers: {
-      '@type': 'Offer',
-      price: 0,
-      priceCurrency: 'USD',
-    },
-    featureList: [
-      'Lower thirds',
-      'Subtitles',
-      'Clock',
-      'Corner bug',
-      'Breaking news (Invited)',
-      'Ticker (Invited)',
-      'Weather (Invited)',
-      'Finance (Invited)',
-      'OBS Browser Source',
-      'Guest trial without an account',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: SITE_NAME,
+        url: `${SITE_ORIGIN}/`,
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: SITE_NAME,
+        applicationCategory: 'MultimediaApplication',
+        operatingSystem: 'Web',
+        url: `${SITE_ORIGIN}/`,
+        description: HOME_DESCRIPTION,
+        offers: {
+          '@type': 'Offer',
+          price: 0,
+          priceCurrency: 'USD',
+        },
+        featureList: [
+          'Lower thirds',
+          'Subtitles',
+          'Clock',
+          'Corner bug',
+          'Breaking news (Invited)',
+          'Ticker (Invited)',
+          'Weather (Invited)',
+          'Finance (Invited)',
+          'OBS Browser Source',
+          'Guest trial without an account',
+        ],
+      },
     ],
   };
 }

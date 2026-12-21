@@ -8,12 +8,21 @@
 export const APP_RELEASE = {
   major: 0,
   minor: 4,
-  patch: 9,
+  patch: 10,
   versionDate: '2026-12-21',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 4,
+    patch: 10,
+    versionDate: '2026-12-21',
+    changes: [
+      'Add WebSite structured data and og:site_name metadata for search engines, and include LiveStrap in the landing hero eyebrow.',
+    ],
+  },
   {
     major: 0,
     minor: 4,
