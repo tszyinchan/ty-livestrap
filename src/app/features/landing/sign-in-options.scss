@@ -136,3 +136,9 @@ input:focus-visible {
   color: #5f6368;
   font-size: 15px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-btn {
+    transition: none;
+  }
+}

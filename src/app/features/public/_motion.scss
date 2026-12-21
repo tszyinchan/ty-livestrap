@@ -1,0 +1,49 @@
+// Shared public-page motion. Keep travel short. Reduced motion skips every rule.
+
+$ls-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$ls-motion-rise: 12px;
+$ls-motion-rise-ms: 0.5s;
+$ls-motion-hero-ms: 0.55s;
+
+@keyframes ls-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY($ls-motion-rise);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ls-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@mixin rise-in($duration: $ls-motion-rise-ms, $delay: 0s) {
+  animation: ls-rise-in $duration $ls-motion-ease $delay both;
+}
+
+@mixin fade-in($duration: 0.45s, $delay: 0s) {
+  animation: ls-fade-in $duration ease $delay both;
+}
+
+@mixin reveal-host {
+  @media (prefers-reduced-motion: no-preference) {
+    .in-view-pending {
+      opacity: 0;
+      transform: translateY($ls-motion-rise);
+    }
+
+    .in-view-enter {
+      @include rise-in;
+    }
+  }
+}

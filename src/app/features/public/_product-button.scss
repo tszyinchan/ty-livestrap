@@ -74,4 +74,10 @@
     border-color: #1b1f23;
     color: #8b949e;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ls-btn {
+      transition: none;
+    }
+  }
 }

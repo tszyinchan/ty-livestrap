@@ -1,7 +1,9 @@
 // Landing product page. The public shell paints the page and owns the header and footer.
 @use '../public/product-button' as product;
+@use '../public/motion' as motion;
 
 @include product.ls-btn;
+@include motion.reveal-host;
 
 :host {
   // Sticky header min-height (72px) plus a little air below the bar.
@@ -61,6 +63,28 @@ h3 {
 .hero {
   padding-top: 72px;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    @include motion.rise-in(motion.$ls-motion-hero-ms);
+  }
+
+  .hero h1.hero-enter {
+    animation-delay: 0.06s;
+  }
+
+  .hero .subline.hero-enter {
+    animation-delay: 0.12s;
+  }
+
+  .hero .actions.hero-enter {
+    animation-delay: 0.18s;
+  }
+
+  .demo-block.hero-enter {
+    animation-delay: 0.24s;
+  }
 }
 
 .eyebrow {
@@ -218,6 +242,15 @@ h3 {
   border: 1px solid #e5e7eb;
   border-radius: 16px;
   background: #fff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover,
+.plan:hover {
+  border-color: #d0d5dd;
+  box-shadow: 0 10px 28px rgb(23 24 28 / 0.06);
 }
 
 .card-kicker {
@@ -372,6 +405,9 @@ h3 {
   border: 1px solid #e5e7eb;
   border-radius: 16px;
   background: #fff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .plan h3 {
@@ -548,8 +584,77 @@ input:focus-visible {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .card.in-view-pending .mini-strap {
+    transform: translateX(-120%);
+  }
+
+  .card.in-view-ready .mini-strap {
+    animation: strap-in 0.55s motion.$ls-motion-ease both;
+  }
+
+  .card.in-view-pending .visual-sub span,
+  .card.in-view-pending .mini-bug,
+  .card.in-view-pending .mini-row {
+    opacity: 0;
+  }
+
+  .card.in-view-ready .visual-sub span,
+  .card.in-view-ready .mini-bug {
+    @include motion.fade-in;
+  }
+
+  .card.in-view-ready .mini-row {
+    @include motion.fade-in(0.4s);
+  }
+
+  .card.in-view-ready .visual-layers .mini-row:nth-child(2),
+  .card.in-view-ready .visual-queue .mini-row:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .card.in-view-ready .visual-layers .mini-row:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .card.in-view-ready .live-tag {
+    animation: live-pop 0.45s motion.$ls-motion-ease both;
+  }
+}
+
+@keyframes strap-in {
+  from {
+    transform: translateX(-120%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes live-pop {
+  from {
+    transform: scale(0.86);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .v-ticker-track {
+  .v-ticker-track,
+  .hero-enter,
+  .card,
+  .plan,
+  .mini-strap,
+  .mini-bug,
+  .mini-row,
+  .live-tag,
+  .visual-sub span {
     animation: none;
+    transition: none;
   }
 }

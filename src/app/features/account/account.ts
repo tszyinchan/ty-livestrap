@@ -26,6 +26,7 @@ export class Account {
 
   protected readonly AuthProvider = AuthProvider;
   protected readonly inviteCode = signal('');
+  protected readonly inviteAccepted = signal(false);
 
   protected async linkProvider(provider: AuthProvider): Promise<void> {
     await this.auth.signInWithProvider(provider);
@@ -53,6 +54,7 @@ export class Account {
       result?.status === RedeemStatus.AlreadyHasAccess
     ) {
       this.inviteCode.set('');
+      this.inviteAccepted.set(true);
     }
   }
 

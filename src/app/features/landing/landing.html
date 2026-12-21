@@ -2,10 +2,10 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <p class="eyebrow">{{ t('landing.hero.eyebrow') }}</p>
-        <h1>{{ t('landing.hero.title') }}</h1>
-        <p class="subline">{{ t('landing.hero.subline') }}</p>
-        <div class="actions" id="sign-in">
+        <p class="eyebrow hero-enter">{{ t('landing.hero.eyebrow') }}</p>
+        <h1 class="hero-enter">{{ t('landing.hero.title') }}</h1>
+        <p class="subline hero-enter">{{ t('landing.hero.subline') }}</p>
+        <div class="actions hero-enter" id="sign-in">
           @if (!auth.ready()) {
             <p class="fine">{{ t('common.checkingSession') }}</p>
           } @else if (auth.isSignedIn()) {
@@ -26,13 +26,13 @@
       </div>
     </section>
 
-    <section class="demo-block" [attr.aria-label]="t('landing.demo.aria')">
+    <section class="demo-block hero-enter" [attr.aria-label]="t('landing.demo.aria')">
       <div class="wrap">
         <app-landing-demo />
       </div>
     </section>
 
-    <section class="section" id="how">
+    <section class="section" id="how" appInView>
       <div class="wrap">
         <h2>{{ t('common.howItWorks') }}</h2>
         <ol class="steps">
@@ -71,9 +71,9 @@
 
     <section class="section" id="features">
       <div class="wrap">
-        <h2>{{ t('landing.features.title') }}</h2>
+        <h2 appInView>{{ t('landing.features.title') }}</h2>
         <ul class="feature-grid">
-          <li class="card">
+          <li class="card" appInView>
             <div class="visual visual-strap" aria-hidden="true">
               <div class="mini-strap">
                 <strong>Jane Doe</strong>
@@ -83,7 +83,7 @@
             <h3>{{ t('landing.features.lowerTitle') }}</h3>
             <p>{{ t('landing.features.lowerBody') }}</p>
           </li>
-          <li class="card">
+          <li class="card" appInView>
             <div class="visual visual-ticker" aria-hidden="true">
               <div class="v-ticker">
                 <div class="v-ticker-track">
@@ -96,7 +96,7 @@
             <h3>{{ t('common.ticker') }}</h3>
             <p>{{ t('landing.features.tickerBody') }}</p>
           </li>
-          <li class="card">
+          <li class="card" appInView>
             <div class="visual visual-logo" aria-hidden="true">
               <svg class="mini-bug" viewBox="0 0 200 120">
                 <rect
@@ -115,14 +115,14 @@
             <h3>{{ t('landing.features.logoTitle') }}</h3>
             <p>{{ t('landing.features.logoBody') }}</p>
           </li>
-          <li class="card">
+          <li class="card" appInView>
             <div class="visual visual-sub" aria-hidden="true">
               <span>This is a sample subtitle line.</span>
             </div>
             <h3>{{ t('common.subtitles') }}</h3>
             <p>{{ t('landing.features.subtitlesBody') }}</p>
           </li>
-          <li class="card">
+          <li class="card" appInView>
             <div class="visual visual-layers" aria-hidden="true">
               <div class="mini-row">
                 <span>{{ t('common.lowerThird') }}</span><span>{{ t('common.on') }}</span>
@@ -137,7 +137,7 @@
             <h3>{{ t('landing.features.packagesTitle') }}</h3>
             <p>{{ t('landing.features.packagesBody') }}</p>
           </li>
-          <li class="card">
+          <li class="card" appInView>
             <div class="visual visual-queue" aria-hidden="true">
               <div class="mini-row">
                 <span class="live-tag">LIVE</span>
@@ -157,10 +157,10 @@
 
     <section class="section" id="account">
       <div class="wrap">
-        <h2>{{ t('landing.account.title') }}</h2>
-        <p class="lede">{{ t('landing.account.lede') }}</p>
+        <h2 appInView>{{ t('landing.account.title') }}</h2>
+        <p class="lede" appInView>{{ t('landing.account.lede') }}</p>
         <div class="plans">
-          <article class="plan">
+          <article class="plan" appInView>
             <h3>{{ t('common.guest') }}</h3>
             <p class="plan-lead">{{ t('landing.account.guestLead') }}</p>
             <ul>
@@ -185,7 +185,7 @@
             </ul>
             <p class="plan-note">{{ t('landing.account.guestNote', { days: 14 }) }}</p>
           </article>
-          <article class="plan">
+          <article class="plan" appInView>
             <h3>{{ t('common.account') }}</h3>
             <p class="plan-lead">{{ t('landing.account.accountLead') }}</p>
             <ul>
@@ -202,7 +202,7 @@
               </li>
             </ul>
           </article>
-          <article class="plan">
+          <article class="plan" appInView>
             <h3>{{ t('landing.account.invitedTitle') }}</h3>
             <p class="plan-lead">{{ t('landing.account.invitedLead') }}</p>
             <ul>
@@ -229,7 +229,7 @@
       </div>
     </section>
 
-    <section class="section" id="faq">
+    <section class="section" id="faq" appInView>
       <div class="wrap">
         <h2>{{ t('common.faq') }}</h2>
         <div class="faq">
