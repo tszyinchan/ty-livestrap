@@ -1,4 +1,4 @@
-// Plain product buttons on the public header and the landing page.
+// Plain product buttons on the public shell, landing page, account page, and dialogs.
 
 @mixin ls-btn {
   .ls-btn {
@@ -11,15 +11,13 @@
     box-sizing: border-box;
     width: auto;
     height: auto;
-    min-height: 32px;
-    padding: 6px 16px;
-    border: 1px solid rgba(27, 31, 35, 0.15);
-    border-radius: 6px;
-    background-color: #fafbfc;
-    box-shadow:
-      rgba(27, 31, 35, 0.04) 0 1px 0,
-      rgba(255, 255, 255, 0.25) 0 1px 0 inset;
-    color: #24292e;
+    min-height: 36px;
+    padding: 7px 16px;
+    border: 1px solid #d5d9e0;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgb(17 19 24 / 0.05);
+    color: #17181c;
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
@@ -31,48 +29,55 @@
     user-select: none;
     touch-action: manipulation;
     vertical-align: middle;
-    transition: background-color 0.2s cubic-bezier(0.3, 0, 0.5, 1);
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      color 0.15s ease;
   }
 
   .ls-btn:hover {
-    background-color: #f3f4f6;
+    background-color: #f4f6f9;
+    border-color: #c5cbd5;
     text-decoration: none;
-    transition-duration: 0.1s;
   }
 
   .ls-btn:active {
-    background-color: #edeff2;
-    box-shadow: rgba(225, 228, 232, 0.2) 0 1px 0 inset;
+    background-color: #eaeef4;
+    box-shadow: inset 0 1px 2px rgb(17 19 24 / 0.08);
     transition: none;
   }
 
   .ls-btn:disabled {
-    background-color: #fafbfc;
-    border-color: rgba(27, 31, 35, 0.15);
-    color: #959da5;
+    background-color: #f8f9fb;
+    border-color: #e6e8ec;
+    box-shadow: none;
+    color: #9ca3af;
     cursor: default;
   }
 
   .ls-btn-dark {
-    background-color: #24292e;
-    border-color: #1b1f23;
-    color: #fafbfc;
-    box-shadow: rgba(27, 31, 35, 0.2) 0 1px 0;
+    background-color: #17181c;
+    border-color: #17181c;
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(17 19 24 / 0.16);
   }
 
   .ls-btn-dark:hover {
-    background-color: #2f363d;
+    background-color: #292c34;
+    border-color: #292c34;
   }
 
   .ls-btn-dark:active {
-    background-color: #1b1f23;
-    box-shadow: rgba(0, 0, 0, 0.28) 0 1px 0 inset;
+    background-color: #111318;
+    border-color: #111318;
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25);
   }
 
   .ls-btn-dark:disabled {
-    background-color: #24292e;
-    border-color: #1b1f23;
-    color: #8b949e;
+    background-color: #3a3d46;
+    border-color: #3a3d46;
+    color: #9ca3af;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -1,3 +1,5 @@
+@use '../../features/public/motion' as motion;
+
 // No backdrop blur here: toasts can sit over the On air iframe.
 .stack {
   position: fixed;
@@ -74,11 +76,14 @@
 }
 
 .toast-public {
-  padding: 10px 10px 10px 14px;
-  border: 1px solid #e5e7eb;
+  @include motion.toast-in;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid #e6e8ec;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 8px 24px rgb(23 24 28 / 0.12);
+  box-shadow:
+    0 12px 32px rgb(17 19 24 / 0.12),
+    0 2px 6px rgb(17 19 24 / 0.04);
   color: #17181c;
   font-size: 14px;
 }

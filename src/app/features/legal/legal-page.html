@@ -1,20 +1,24 @@
 <main class="doc">
   <div class="narrow">
-    <h1>{{ doc().title }}</h1>
-    <p class="updated">{{ updatedLine() }}</p>
-    <p>{{ doc().notice }}</p>
+    <header class="doc-head">
+      <h1>{{ doc().title }}</h1>
+      <p class="updated">{{ updatedLine() }}</p>
+    </header>
+    <p class="notice">{{ doc().notice }}</p>
     @for (block of doc().sections; track block.id) {
-      @if (block.heading) {
-        <h2>{{ block.heading }}</h2>
-      }
-      @for (paragraph of block.paragraphs; track $index) {
-        <p>@for (part of paragraph.runs; track $index) {@switch (part.kind) {
-          @case (runKind.Text) {{{ part.text }}}
-          @case (runKind.Host) {<span class="host">{{ part.text }}</span>}
-          @case (runKind.Route) {<a class="text-link" [routerLink]="part.path">{{ part.text }}</a>}
-          @case (runKind.Mail) {<a class="text-link" [href]="mailto(part.address)">{{ part.text }}</a>}
-        }}</p>
-      }
+      <section class="legal-section">
+        @if (block.heading) {
+          <h2>{{ block.heading }}</h2>
+        }
+        @for (paragraph of block.paragraphs; track $index) {
+          <p>@for (part of paragraph.runs; track $index) {@switch (part.kind) {
+            @case (runKind.Text) {{{ part.text }}}
+            @case (runKind.Host) {<span class="host">{{ part.text }}</span>}
+            @case (runKind.Route) {<a class="text-link" [routerLink]="part.path">{{ part.text }}</a>}
+            @case (runKind.Mail) {<a class="text-link" [href]="mailto(part.address)">{{ part.text }}</a>}
+          }}</p>
+        }
+      </section>
     }
   </div>
 </main>

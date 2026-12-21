@@ -19,7 +19,7 @@
             <a class="ls-btn ls-btn-dark" routerLink="/panel">{{ t('common.openPanel') }}</a>
             <a class="ls-btn" routerLink="/account">{{ t('common.account') }}</a>
           } @else {
-            <button class="ls-btn" type="button" (click)="openEntry()">
+            <button class="ls-btn ls-btn-dark" type="button" (click)="openEntry()">
               {{ t('common.signIn') }}
             </button>
           }
@@ -32,28 +32,34 @@
   <router-outlet />
 
   <footer class="footer">
-    <div class="wrap footer-stack">
-      <a class="brand" routerLink="/" fragment="top">
-        <img class="logo logo-footer" src="livestrap-logo.svg" alt="LiveStrap" />
-      </a>
-      <p class="footer-version">
-        {{
-          t('landing.footer.version', { version: versionLabel, date: release.versionDate })
-        }}
-      </p>
-      <nav class="footer-links" [attr.aria-label]="t('common.footer')">
-        <a routerLink="/" fragment="how">{{ t('common.howItWorks') }}</a>
-        <a routerLink="/" fragment="features">{{ t('common.features') }}</a>
-        <a routerLink="/" fragment="faq">{{ t('common.faq') }}</a>
-        <a routerLink="/privacy">{{ t('common.privacy') }}</a>
-        <a routerLink="/terms">{{ t('common.terms') }}</a>
-        <a routerLink="/development-log">{{ t('common.developmentLog') }}</a>
-      </nav>
-      <p class="footer-built">
-        <span>{{ t('landing.footer.builtBy') }}</span>
-        <a href="https://tychan.net">{{ t('landing.footer.about') }}</a>
-        <a href="mailto:hello@tychan.net">{{ t('landing.footer.contact') }}</a>
-      </p>
+    <div class="wrap footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" routerLink="/" fragment="top">
+            <img class="logo logo-footer" src="livestrap-logo.svg" alt="LiveStrap" />
+          </a>
+          <p class="footer-version">
+            {{
+              t('landing.footer.version', { version: versionLabel, date: release.versionDate })
+            }}
+          </p>
+        </div>
+        <nav class="footer-links" [attr.aria-label]="t('common.footer')">
+          <a routerLink="/" fragment="how">{{ t('common.howItWorks') }}</a>
+          <a routerLink="/" fragment="features">{{ t('common.features') }}</a>
+          <a routerLink="/" fragment="faq">{{ t('common.faq') }}</a>
+          <a routerLink="/privacy">{{ t('common.privacy') }}</a>
+          <a routerLink="/terms">{{ t('common.terms') }}</a>
+          <a routerLink="/development-log">{{ t('common.developmentLog') }}</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-built">
+          <span>{{ t('landing.footer.builtBy') }}</span>
+          <a href="https://tychan.net">{{ t('landing.footer.about') }}</a>
+          <a href="mailto:hello@tychan.net">{{ t('landing.footer.contact') }}</a>
+        </p>
+      </div>
     </div>
   </footer>
 </div>

@@ -1,19 +1,26 @@
 <main class="doc" *transloco="let t">
   <div class="narrow">
-    <h1>{{ t('developmentLog.title') }}</h1>
-    @if (showEnglishNotice()) {
-      <p class="notice">{{ t('developmentLog.english') }}</p>
-    }
-    @for (note of notes; track note.version) {
-      <section class="release">
-        <h2>{{ t('developmentLog.version', { version: note.version }) }}</h2>
-        <p class="date">{{ note.versionDate }}</p>
-        <ul>
-          @for (change of note.changes; track $index) {
-            <li>{{ change }}</li>
-          }
-        </ul>
-      </section>
-    }
+    <header class="doc-head">
+      <h1>{{ t('developmentLog.title') }}</h1>
+      @if (showEnglishNotice()) {
+        <p class="notice">{{ t('developmentLog.english') }}</p>
+      }
+    </header>
+
+    <div class="timeline">
+      @for (note of notes; track note.version) {
+        <section class="release">
+          <div class="release-head">
+            <h2>{{ t('developmentLog.version', { version: note.version }) }}</h2>
+            <p class="date">{{ note.versionDate }}</p>
+          </div>
+          <ul>
+            @for (change of note.changes; track $index) {
+              <li>{{ change }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
   </div>
 </main>

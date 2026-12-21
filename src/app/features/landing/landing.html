@@ -1,38 +1,42 @@
 <div *transloco="let t">
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow hero-enter">{{ t('landing.hero.eyebrow') }}</p>
-        <h1 class="hero-enter">{{ t('landing.hero.title') }}</h1>
-        <p class="subline hero-enter">{{ t('landing.hero.subline') }}</p>
-        <div class="actions hero-enter" id="sign-in">
-          @if (!auth.ready()) {
-            <p class="fine">{{ t('common.checkingSession') }}</p>
-          } @else if (auth.isSignedIn()) {
-            <a class="ls-btn ls-btn-dark" routerLink="/panel">{{ t('common.openPanel') }}</a>
-            <a class="ls-btn" routerLink="/account">{{ t('common.account') }}</a>
-          } @else {
-            <button
-              class="ls-btn ls-btn-dark ls-btn-lg"
-              type="button"
-              [disabled]="auth.busy()"
-              [attr.aria-busy]="auth.busy()"
-              (click)="openEntry()"
-            >
-              {{ t('common.getStarted') }}
-            </button>
-          }
+    <div class="hero-stage">
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">{{ t('landing.hero.eyebrow') }}</p>
+          <h1>{{ t('landing.hero.title') }}</h1>
+          <p class="subline">{{ t('landing.hero.subline') }}</p>
+          <div class="actions" id="sign-in">
+            @if (!auth.ready()) {
+              <p class="fine">{{ t('common.checkingSession') }}</p>
+            } @else if (auth.isSignedIn()) {
+              <a class="ls-btn ls-btn-dark ls-btn-lg" routerLink="/panel">{{
+                t('common.openPanel')
+              }}</a>
+              <a class="ls-btn ls-btn-lg" routerLink="/account">{{ t('common.account') }}</a>
+            } @else {
+              <button
+                class="ls-btn ls-btn-dark ls-btn-lg"
+                type="button"
+                [disabled]="auth.busy()"
+                [attr.aria-busy]="auth.busy()"
+                (click)="openEntry()"
+              >
+                {{ t('common.getStarted') }}
+              </button>
+            }
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="demo-block hero-enter" [attr.aria-label]="t('landing.demo.aria')">
-      <div class="wrap">
-        <app-landing-demo />
-      </div>
-    </section>
+      <section class="demo-block" [attr.aria-label]="t('landing.demo.aria')">
+        <div class="wrap">
+          <app-landing-demo />
+        </div>
+      </section>
+    </div>
 
-    <section class="section" id="how" appInView>
+    <section class="section section-alt" id="how">
       <div class="wrap">
         <h2>{{ t('common.howItWorks') }}</h2>
         <ol class="steps">
@@ -71,9 +75,9 @@
 
     <section class="section" id="features">
       <div class="wrap">
-        <h2 appInView>{{ t('landing.features.title') }}</h2>
+        <h2>{{ t('landing.features.title') }}</h2>
         <ul class="feature-grid">
-          <li class="card" appInView>
+          <li class="card">
             <div class="visual visual-strap" aria-hidden="true">
               <div class="mini-strap">
                 <strong>Jane Doe</strong>
@@ -83,7 +87,7 @@
             <h3>{{ t('landing.features.lowerTitle') }}</h3>
             <p>{{ t('landing.features.lowerBody') }}</p>
           </li>
-          <li class="card" appInView>
+          <li class="card">
             <div class="visual visual-ticker" aria-hidden="true">
               <div class="v-ticker">
                 <div class="v-ticker-track">
@@ -92,11 +96,13 @@
                 </div>
               </div>
             </div>
-            <p class="card-kicker">{{ t('landing.features.invited') }}</p>
-            <h3>{{ t('common.ticker') }}</h3>
+            <div class="card-head">
+              <h3>{{ t('common.ticker') }}</h3>
+              <span class="card-kicker">{{ t('landing.features.invited') }}</span>
+            </div>
             <p>{{ t('landing.features.tickerBody') }}</p>
           </li>
-          <li class="card" appInView>
+          <li class="card">
             <div class="visual visual-logo" aria-hidden="true">
               <svg class="mini-bug" viewBox="0 0 200 120">
                 <rect
@@ -106,38 +112,41 @@
                   height="92"
                   rx="46"
                   fill="none"
-                  stroke="#1f6fe0"
+                  stroke="#3b8bf6"
                   stroke-width="15"
                 />
-                <path d="M118 38 L118 82 L156 60 Z" fill="#1f6fe0" />
+                <path d="M118 38 L118 82 L156 60 Z" fill="#3b8bf6" />
               </svg>
             </div>
             <h3>{{ t('landing.features.logoTitle') }}</h3>
             <p>{{ t('landing.features.logoBody') }}</p>
           </li>
-          <li class="card" appInView>
+          <li class="card">
             <div class="visual visual-sub" aria-hidden="true">
-              <span>This is a sample subtitle line.</span>
+              <span class="mini-sub">This is a sample subtitle line.</span>
             </div>
             <h3>{{ t('common.subtitles') }}</h3>
             <p>{{ t('landing.features.subtitlesBody') }}</p>
           </li>
-          <li class="card" appInView>
+          <li class="card">
             <div class="visual visual-layers" aria-hidden="true">
               <div class="mini-row">
-                <span>{{ t('common.lowerThird') }}</span><span>{{ t('common.on') }}</span>
+                <span>{{ t('common.lowerThird') }}</span>
+                <span class="state-pill state-on">{{ t('common.on') }}</span>
               </div>
               <div class="mini-row">
-                <span>{{ t('common.ticker') }}</span><span>{{ t('common.on') }}</span>
+                <span>{{ t('common.ticker') }}</span>
+                <span class="state-pill state-on">{{ t('common.on') }}</span>
               </div>
               <div class="mini-row">
-                <span>{{ t('common.logo') }}</span><span>{{ t('common.off') }}</span>
+                <span>{{ t('common.logo') }}</span>
+                <span class="state-pill state-off">{{ t('common.off') }}</span>
               </div>
             </div>
             <h3>{{ t('landing.features.packagesTitle') }}</h3>
             <p>{{ t('landing.features.packagesBody') }}</p>
           </li>
-          <li class="card" appInView>
+          <li class="card">
             <div class="visual visual-queue" aria-hidden="true">
               <div class="mini-row">
                 <span class="live-tag">LIVE</span>
@@ -155,12 +164,12 @@
       </div>
     </section>
 
-    <section class="section" id="account">
+    <section class="section section-alt" id="account">
       <div class="wrap">
-        <h2 appInView>{{ t('landing.account.title') }}</h2>
-        <p class="lede" appInView>{{ t('landing.account.lede') }}</p>
+        <h2>{{ t('landing.account.title') }}</h2>
+        <p class="lede">{{ t('landing.account.lede') }}</p>
         <div class="plans">
-          <article class="plan" appInView>
+          <article class="plan">
             <h3>{{ t('common.guest') }}</h3>
             <p class="plan-lead">{{ t('landing.account.guestLead') }}</p>
             <ul>
@@ -185,7 +194,7 @@
             </ul>
             <p class="plan-note">{{ t('landing.account.guestNote', { days: 14 }) }}</p>
           </article>
-          <article class="plan" appInView>
+          <article class="plan">
             <h3>{{ t('common.account') }}</h3>
             <p class="plan-lead">{{ t('landing.account.accountLead') }}</p>
             <ul>
@@ -202,14 +211,16 @@
               </li>
             </ul>
           </article>
-          <article class="plan" appInView>
+          <article class="plan plan-featured">
             <h3>{{ t('landing.account.invitedTitle') }}</h3>
             <p class="plan-lead">{{ t('landing.account.invitedLead') }}</p>
             <ul>
               <li><app-icon name="check" size="sm" />{{ t('landing.account.invitedLimits') }}</li>
               <li><app-icon name="check" size="sm" />{{ t('landing.account.invitedElements') }}</li>
               <li><app-icon name="check" size="sm" />{{ t('landing.account.invitedUpload') }}</li>
-              <li><app-icon name="check" size="sm" />{{ t('landing.account.invitedWatermark') }}</li>
+              <li>
+                <app-icon name="check" size="sm" />{{ t('landing.account.invitedWatermark') }}
+              </li>
               <li><app-icon name="check" size="sm" />{{ t('landing.account.persist') }}</li>
               <li>
                 <app-icon name="check" size="sm" />{{ t('landing.account.cleanup', { days: 14 }) }}
@@ -229,35 +240,35 @@
       </div>
     </section>
 
-    <section class="section" id="faq" appInView>
+    <section class="section" id="faq">
       <div class="wrap">
         <h2>{{ t('common.faq') }}</h2>
         <div class="faq">
-          <div>
+          <div class="faq-item">
             <h3>{{ t('landing.faq.obsQ') }}</h3>
             <p>{{ t('landing.faq.obsA') }}</p>
           </div>
-          <div>
+          <div class="faq-item">
             <h3>{{ t('landing.faq.logoQ') }}</h3>
             <p>{{ t('landing.faq.logoA') }}</p>
           </div>
-          <div>
+          <div class="faq-item">
             <h3>{{ t('landing.faq.overlayQ') }}</h3>
             <p>{{ t('landing.faq.overlayA') }}</p>
           </div>
-          <div>
+          <div class="faq-item">
             <h3>{{ t('landing.faq.installQ') }}</h3>
             <p>{{ t('landing.faq.installA') }}</p>
           </div>
-          <div>
+          <div class="faq-item">
             <h3>{{ t('landing.faq.accountQ') }}</h3>
             <p>{{ t('landing.faq.accountA') }}</p>
           </div>
-          <div>
+          <div class="faq-item">
             <h3>{{ t('landing.faq.freeQ') }}</h3>
             <p>{{ t('landing.faq.freeA') }}</p>
           </div>
-          <div>
+          <div class="faq-item">
             <h3>{{ t('landing.faq.adsQ') }}</h3>
             <p>{{ t('landing.faq.adsA') }}</p>
           </div>

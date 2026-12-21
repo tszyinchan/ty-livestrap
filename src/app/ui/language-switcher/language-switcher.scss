@@ -1,3 +1,5 @@
+@use '../../features/public/motion' as motion;
+
 :host {
   display: block;
   flex: none;
@@ -49,20 +51,27 @@
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   margin: 0;
-  padding: 4px 2px;
+  padding: 6px 8px;
   border: 0;
+  border-radius: 6px;
   background: none;
   box-shadow: none;
-  color: #17181c;
+  color: #555962;
   font: inherit;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .lang-plain:hover {
-  color: #1f6fe0;
+  background: #f1f3f6;
+  color: #111318;
 }
 
 .lang-caret {
@@ -108,7 +117,17 @@
 }
 
 .switcher-plain .lang-menu {
+  @include motion.menu-in;
   min-width: 10rem;
+  border-color: #e6e8ec;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgb(17 19 24 / 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-plain {
+    transition: none;
+  }
 }
 
 @media (max-width: 520px) {

@@ -26,7 +26,14 @@ html.ls-zone-public body {
 }
 
 .cdk-overlay-backdrop.public-backdrop {
-  background: rgb(23 24 28 / 0.4);
+  background: rgb(17 19 24 / 0.42);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cdk-overlay-backdrop.public-backdrop {
+    backdrop-filter: none;
+  }
 }
 
 .public-dialog-panel {

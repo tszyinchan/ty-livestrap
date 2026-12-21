@@ -1,14 +1,29 @@
-// Shared public-page motion. Keep travel short. Reduced motion skips every rule.
+// Shared public-zone micro-interactions.
+// Triggered only by user actions (dialogs, menus, toasts, demo toggles).
+// Static content stays still. Reduced motion disables every rule.
 
-$ls-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-$ls-motion-rise: 12px;
-$ls-motion-rise-ms: 0.5s;
-$ls-motion-hero-ms: 0.55s;
+$ls-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$ls-fast: 0.15s;
+$ls-dialog-ms: 0.16s;
+$ls-toast-ms: 0.18s;
+$ls-menu-ms: 0.14s;
 
-@keyframes ls-rise-in {
+@keyframes ls-dialog-in {
   from {
     opacity: 0;
-    transform: translateY($ls-motion-rise);
+    transform: translateY(4px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ls-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 
   to {
@@ -17,7 +32,19 @@ $ls-motion-hero-ms: 0.55s;
   }
 }
 
-@keyframes ls-fade-in {
+@keyframes ls-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ls-layer-fade {
   from {
     opacity: 0;
   }
@@ -27,23 +54,26 @@ $ls-motion-hero-ms: 0.55s;
   }
 }
 
-@mixin rise-in($duration: $ls-motion-rise-ms, $delay: 0s) {
-  animation: ls-rise-in $duration $ls-motion-ease $delay both;
-}
-
-@mixin fade-in($duration: 0.45s, $delay: 0s) {
-  animation: ls-fade-in $duration ease $delay both;
-}
-
-@mixin reveal-host {
+@mixin dialog-in {
   @media (prefers-reduced-motion: no-preference) {
-    .in-view-pending {
-      opacity: 0;
-      transform: translateY($ls-motion-rise);
-    }
+    animation: ls-dialog-in $ls-dialog-ms $ls-ease both;
+  }
+}
 
-    .in-view-enter {
-      @include rise-in;
-    }
+@mixin toast-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ls-toast-in $ls-toast-ms $ls-ease both;
+  }
+}
+
+@mixin menu-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ls-menu-in $ls-menu-ms $ls-ease both;
+  }
+}
+
+@mixin layer-fade($duration: 0.16s) {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ls-layer-fade $duration ease both;
   }
 }

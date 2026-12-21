@@ -1,124 +1,137 @@
 <main class="doc" *transloco="let t">
   <div class="narrow">
-    <h1 class="page-enter">{{ t('common.account') }}</h1>
+    <header class="page-head">
+      <h1>{{ t('common.account') }}</h1>
+      @if (auth.ready()) {
+        <a class="ls-btn ls-btn-dark" routerLink="/panel">{{ t('common.openPanel') }}</a>
+      }
+    </header>
 
     @if (!auth.ready()) {
       <p class="lead">{{ t('common.checkingSession') }}</p>
     } @else {
-      <p class="lead page-enter">
-        <a class="text-link" routerLink="/panel">{{ t('common.openPanel') }}</a>
-      </p>
-
-      <section class="page-enter">
-        <h2>{{ t('account.you') }}</h2>
-        @if (auth.isGuest()) {
-          <p class="status">{{ t('common.guest') }}</p>
-          <p>{{ t('account.guestLead') }}</p>
-          <p>{{ t('account.guestStay', { days: 14 }) }}</p>
-        } @else if (auth.hasAccess()) {
-          <p class="status">{{ t('landing.account.invitedTitle') }}</p>
-          @if (auth.email(); as email) {
-            <p>{{ email }}</p>
-          }
-          <p>{{ t('account.invitedLead') }}</p>
-        } @else {
-          <p class="status">{{ t('common.account') }}</p>
-          @if (auth.email(); as email) {
-            <p>{{ email }}</p>
-          }
-          <p>{{ t('account.accountLead') }}</p>
-        }
-      </section>
-
-      @if (auth.isGuest()) {
-        <section class="page-enter">
-          <h2>{{ t('account.keepTitle') }}</h2>
-          <p>{{ t('account.keepLead') }}</p>
-          <div class="providers">
-            <button
-              class="ls-btn"
-              type="button"
-              [disabled]="auth.busy()"
-              [attr.aria-busy]="auth.busy()"
-              (click)="linkProvider(AuthProvider.Google)"
-            >
-              <app-provider-mark [provider]="AuthProvider.Google" />
-              {{ t('account.connectGoogle') }}
-            </button>
-            <button
-              class="ls-btn"
-              type="button"
-              [disabled]="auth.busy()"
-              [attr.aria-busy]="auth.busy()"
-              (click)="linkProvider(AuthProvider.GitHub)"
-            >
-              <app-provider-mark [provider]="AuthProvider.GitHub" />
-              {{ t('account.connectGitHub') }}
-            </button>
-          </div>
-          @if (auth.identityTakenNotice()) {
-            <p class="warning" role="alert">{{ t('auth.identityTaken') }}</p>
-            <p class="warning">{{ t('auth.identityTakenDetail') }}</p>
-          }
-        </section>
-
-        <section class="page-enter">
-          <h2>{{ t('account.giveUpTitle') }}</h2>
-          <p>{{ t('account.giveUpLead') }}</p>
-          <button
-            class="ls-btn danger"
-            type="button"
-            [disabled]="auth.busy()"
-            [attr.aria-busy]="auth.busy()"
-            (click)="giveUpGuest()"
-          >
-            {{ t('account.giveUp') }}
-          </button>
-        </section>
-      } @else {
-        <section class="page-enter">
-          <h2>{{ t('common.inviteCode') }}</h2>
-          @if (auth.hasAccess()) {
-            <p [class.status-fresh]="inviteAccepted()">{{ t('account.invitedReady') }}</p>
+      <div class="stack">
+        <section class="card">
+          <h2>{{ t('account.you') }}</h2>
+          @if (auth.isGuest()) {
+            <div class="status-row">
+              <span class="status-badge status-guest">{{ t('common.guest') }}</span>
+            </div>
+            <p>{{ t('account.guestLead') }}</p>
+            <p class="muted">{{ t('account.guestStay', { days: 14 }) }}</p>
+          } @else if (auth.hasAccess()) {
+            <div class="status-row">
+              <span class="status-badge status-invited">{{ t('landing.account.invitedTitle') }}</span>
+              @if (auth.email(); as email) {
+                <span class="email">{{ email }}</span>
+              }
+            </div>
+            <p>{{ t('account.invitedLead') }}</p>
           } @else {
-            <p>{{ t('account.inviteLead') }}</p>
-            <form class="invite" (ngSubmit)="redeemInvite()">
-              <label class="field">
-                <span>{{ t('common.inviteCode') }}</span>
-                <input
-                  name="inviteCode"
-                  autocomplete="off"
-                  [disabled]="auth.busy()"
-                  [ngModel]="inviteCode()"
-                  (ngModelChange)="inviteCode.set($event)"
-                />
-              </label>
-              <button
-                class="ls-btn ls-btn-dark"
-                type="submit"
-                [disabled]="auth.busy() || !inviteCode().trim()"
-                [attr.aria-busy]="auth.busy()"
-              >
-                {{ t('account.inviteSubmit') }}
-              </button>
-            </form>
+            <div class="status-row">
+              <span class="status-badge status-account">{{ t('common.account') }}</span>
+              @if (auth.email(); as email) {
+                <span class="email">{{ email }}</span>
+              }
+            </div>
+            <p>{{ t('account.accountLead') }}</p>
           }
         </section>
 
-        <section class="page-enter">
-          <h2>{{ t('account.sessionTitle') }}</h2>
-          <p>{{ t('account.deleteLater') }}</p>
-          <button
-            class="ls-btn"
-            type="button"
-            [disabled]="auth.busy()"
-            [attr.aria-busy]="auth.busy()"
-            (click)="signOut()"
-          >
-            {{ t('common.signOut') }}
-          </button>
-        </section>
-      }
+        @if (auth.isGuest()) {
+          <section class="card">
+            <h2>{{ t('account.keepTitle') }}</h2>
+            <p>{{ t('account.keepLead') }}</p>
+            <div class="providers">
+              <button
+                class="ls-btn"
+                type="button"
+                [disabled]="auth.busy()"
+                [attr.aria-busy]="auth.busy()"
+                (click)="linkProvider(AuthProvider.Google)"
+              >
+                <app-provider-mark [provider]="AuthProvider.Google" />
+                {{ t('account.connectGoogle') }}
+              </button>
+              <button
+                class="ls-btn"
+                type="button"
+                [disabled]="auth.busy()"
+                [attr.aria-busy]="auth.busy()"
+                (click)="linkProvider(AuthProvider.GitHub)"
+              >
+                <app-provider-mark [provider]="AuthProvider.GitHub" />
+                {{ t('account.connectGitHub') }}
+              </button>
+            </div>
+            @if (auth.identityTakenNotice()) {
+              <div class="alert-danger" role="alert">
+                <p class="warning">{{ t('auth.identityTaken') }}</p>
+                <p class="warning-detail">{{ t('auth.identityTakenDetail') }}</p>
+              </div>
+            }
+          </section>
+
+          <section class="card card-danger">
+            <h2>{{ t('account.giveUpTitle') }}</h2>
+            <p>{{ t('account.giveUpLead') }}</p>
+            <button
+              class="ls-btn danger"
+              type="button"
+              [disabled]="auth.busy()"
+              [attr.aria-busy]="auth.busy()"
+              (click)="giveUpGuest()"
+            >
+              {{ t('account.giveUp') }}
+            </button>
+          </section>
+        } @else {
+          <section class="card">
+            <h2>{{ t('common.inviteCode') }}</h2>
+            @if (auth.hasAccess()) {
+              <p class="invited-ready" [class.status-fresh]="inviteAccepted()">
+                {{ t('account.invitedReady') }}
+              </p>
+            } @else {
+              <p>{{ t('account.inviteLead') }}</p>
+              <form class="invite" (ngSubmit)="redeemInvite()">
+                <label class="field">
+                  <span>{{ t('common.inviteCode') }}</span>
+                  <input
+                    name="inviteCode"
+                    autocomplete="off"
+                    [disabled]="auth.busy()"
+                    [ngModel]="inviteCode()"
+                    (ngModelChange)="inviteCode.set($event)"
+                  />
+                </label>
+                <button
+                  class="ls-btn ls-btn-dark"
+                  type="submit"
+                  [disabled]="auth.busy() || !inviteCode().trim()"
+                  [attr.aria-busy]="auth.busy()"
+                >
+                  {{ t('account.inviteSubmit') }}
+                </button>
+              </form>
+            }
+          </section>
+
+          <section class="card">
+            <h2>{{ t('account.sessionTitle') }}</h2>
+            <p class="muted">{{ t('account.deleteLater') }}</p>
+            <button
+              class="ls-btn"
+              type="button"
+              [disabled]="auth.busy()"
+              [attr.aria-busy]="auth.busy()"
+              (click)="signOut()"
+            >
+              {{ t('common.signOut') }}
+            </button>
+          </section>
+        }
+      </div>
     }
   </div>
 </main>

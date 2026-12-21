@@ -4,7 +4,6 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth/auth.service';
 import { I18nSlot, I18nText } from '../../core/i18n/i18n-text';
 import { Icon } from '../../ui/icon/icon';
-import { InView } from '../public/in-view.directive';
 import { EntryDialog } from './entry-dialog';
 import { LandingDemo } from './landing-demo';
 
@@ -14,7 +13,7 @@ import { LandingDemo } from './landing-demo';
  */
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink, TranslocoDirective, Icon, I18nText, I18nSlot, LandingDemo, InView],
+  imports: [RouterLink, TranslocoDirective, Icon, I18nText, I18nSlot, LandingDemo],
   templateUrl: './landing.html',
   styleUrl: './landing.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

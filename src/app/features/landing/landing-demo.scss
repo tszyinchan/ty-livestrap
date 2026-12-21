@@ -1,3 +1,5 @@
+@use '../public/motion' as motion;
+
 :host {
   display: block;
   min-width: 0;
@@ -9,15 +11,17 @@
 
 .panel {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr) 230px;
+  grid-template-columns: 204px minmax(0, 1fr) 236px;
   grid-template-areas: 'layers preview controls';
   gap: 20px;
   align-items: start;
   padding: 20px;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
+  border: 1px solid #dfe3ea;
+  border-radius: 18px;
   background: #fff;
-  box-shadow: 0 18px 50px rgb(23 24 28 / 0.08);
+  box-shadow:
+    0 22px 54px rgb(17 19 24 / 0.09),
+    0 2px 6px rgb(17 19 24 / 0.04);
 }
 
 .layers {
@@ -31,11 +35,12 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background-color: #f3f3f3;
-  background-image: repeating-conic-gradient(#e1e1e1 0% 25%, #f3f3f3 0% 50%);
-  background-size: 20px 20px;
+  border: 1px solid #2b303c;
+  border-radius: 12px;
+  background-color: #171a21;
+  background-image: repeating-conic-gradient(#20242e 0% 25%, #171a21 0% 50%);
+  background-size: 18px 18px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
 }
 
 .controls {
@@ -44,44 +49,53 @@
 }
 
 .side-label {
-  margin: 0 0 8px;
-  color: #5f6368;
-  font-size: 13px;
+  margin: 0 0 10px;
+  color: #555962;
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.04em;
   line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .live-tag {
   position: absolute;
   top: 6%;
   left: 4%;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 4px;
   background: #b42318;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
   color: #fff;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
 }
 
 .bug {
+  @include motion.layer-fade;
   position: absolute;
   top: 4%;
   right: 2.5%;
   width: 8%;
   height: auto;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.35));
 }
 
 .strap {
+  @include motion.layer-fade;
   position: absolute;
   left: 4%;
   bottom: 32%;
   width: 46%;
   max-width: 70%;
   padding: 8px 12px;
+  border-left: 3px solid rgb(255 255 255 / 0.55);
   border-radius: 6px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
   color: #fff;
+  transition: background-color 0.18s ease;
 }
 
 .strap[data-color='blue'] {
@@ -97,7 +111,7 @@
 }
 
 .strap.slide {
-  animation: strap-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: strap-in 0.5s motion.$ls-ease;
 }
 
 .strap-name,
@@ -119,20 +133,22 @@
   min-height: 1.25em;
   margin-top: 2px;
   font-size: 13px;
+  opacity: 0.92;
 }
 
 .subtitle-line {
+  @include motion.layer-fade;
   position: absolute;
   right: 6%;
   bottom: 18%;
   left: 6%;
   margin: 0;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 4px;
-  background: rgb(23 24 28 / 0.88);
+  background: rgb(9 11 15 / 0.88);
   color: #fff;
   font-size: 13px;
-  line-height: 1.3;
+  line-height: 1.35;
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -140,14 +156,16 @@
 }
 
 .ticker {
+  @include motion.layer-fade;
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
   height: 14%;
-  min-height: 22px;
+  min-height: 24px;
   overflow: hidden;
-  background: #17181c;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(11 13 18 / 0.94);
   color: #fff;
   display: flex;
   align-items: center;
@@ -174,57 +192,80 @@
   display: grid;
   gap: 4px;
   color: #17181c;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 input {
   width: 100%;
-  height: 44px;
+  height: 40px;
   padding: 0 12px;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  border: 1px solid #dfe3ea;
+  border-radius: 8px;
   background: #fff;
   color: #17181c;
   font: inherit;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input:hover {
+  border-color: #c5cbd5;
+}
+
+input:focus {
+  border-color: #1f6fe0;
+  box-shadow: 0 0 0 3px rgb(31 111 224 / 0.14);
 }
 
 .colors {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .swatch {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: auto;
-  min-height: 36px;
-  padding: 4px 10px 4px 4px;
-  border: 1px solid #e5e7eb;
+  min-height: 34px;
+  padding: 4px 10px 4px 5px;
+  border: 1px solid #dfe3ea;
   border-radius: 999px;
   background: #fff;
   color: #17181c;
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.swatch:hover {
+  background: #f4f6f9;
+  border-color: #c5cbd5;
 }
 
 .swatch[aria-pressed='true'] {
   border-color: #17181c;
+  background: #f7f8fa;
   box-shadow: inset 0 0 0 1px #17181c;
 }
 
 .chip {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   flex: none;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border: 1px solid rgb(17 19 24 / 0.12);
+  border-radius: 999px;
 }
 
 .chip[data-color='blue'] {
@@ -245,15 +286,20 @@ input {
 
 .cue {
   width: 100%;
-  min-height: 44px;
+  min-height: 42px;
   border: 1px solid #1f6fe0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #1f6fe0;
+  box-shadow: 0 1px 2px rgb(31 111 224 / 0.25);
   color: #fff;
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .cue:hover {
@@ -261,25 +307,33 @@ input {
   border-color: #1a62c4;
 }
 
+.cue:active {
+  background: #1553a8;
+  border-color: #1553a8;
+  transition: none;
+}
+
 .layer-row {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  min-height: 44px;
+  min-height: 42px;
   padding: 0 8px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: transparent;
   color: #17181c;
   font: inherit;
   font-size: 14px;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .layer-row:hover {
-  background: #f3f4f6;
+  background: #f4f6f9;
 }
 
 .layer-label {
@@ -288,37 +342,41 @@ input {
 }
 
 .layer-row.invite .layer-label {
-  color: #5f6368;
+  color: #555962;
 }
 
 .invite-badge {
   flex: none;
   padding: 1px 6px;
-  border: 1px solid #1f6fe0;
+  border: 1px solid #c9dffc;
   border-radius: 999px;
+  background: #edf4ff;
   color: #1f6fe0;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.4;
 }
 
 .state {
-  width: 2.4em;
+  width: 2.2em;
   flex: none;
-  color: #5f6368;
-  font-size: 13px;
+  color: #6b7280;
+  font-size: 12px;
   text-align: right;
 }
 
 .knob {
   position: relative;
-  width: 40px;
-  height: 24px;
+  width: 38px;
+  height: 22px;
   flex: none;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #d5d9e0;
   border-radius: 999px;
-  background: #fff;
+  background: #ebedf0;
+  transition:
+    background-color 0.18s motion.$ls-ease,
+    border-color 0.18s motion.$ls-ease;
 }
 
 .knob::after {
@@ -326,20 +384,21 @@ input {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 1px #c5c7cb;
+  box-shadow: 0 1px 3px rgb(17 19 24 / 0.25);
+  transition: transform 0.18s motion.$ls-ease;
 }
 
 .layer-row[aria-checked='true'] .knob {
-  background: #17181c;
-  border-color: #17181c;
+  background: #1f6fe0;
+  border-color: #1f6fe0;
 }
 
 .layer-row[aria-checked='true'] .knob::after {
-  left: 18px;
+  transform: translateX(16px);
 }
 
 button:focus-visible,
@@ -388,14 +447,14 @@ input:focus-visible {
   .layer-row {
     flex: 1 1 calc(50% - 8px);
     width: auto;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #dfe3ea;
     border-radius: 999px;
     background: #fff;
     padding: 0 12px;
   }
 
   .layer-row:hover {
-    background: #fff;
+    background: #f4f6f9;
   }
 
   .knob {
@@ -413,13 +472,30 @@ input:focus-visible {
   }
 
   .layer-row[aria-checked='true'] .state {
+    color: #d5d9e0;
+  }
+
+  .layer-row[aria-checked='true'] .invite-badge {
+    border-color: rgb(255 255 255 / 0.25);
+    background: rgb(255 255 255 / 0.14);
     color: #fff;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .strap,
   .strap.slide,
-  .ticker-track {
+  .ticker-track,
+  .bug,
+  .subtitle-line,
+  .ticker,
+  .knob,
+  .knob::after,
+  .swatch,
+  .layer-row,
+  .cue,
+  input {
     animation: none;
+    transition: none;
   }
 }
