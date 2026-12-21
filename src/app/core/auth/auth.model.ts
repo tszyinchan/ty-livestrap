@@ -7,6 +7,12 @@ export enum AuthProvider {
   Google = 'google',
 }
 
+/**
+ * Sent on every Google and GitHub authorize request. Both providers otherwise
+ * reuse the browser's current sign-in and skip the account picker.
+ */
+export const OAUTH_PROMPT_SELECT_ACCOUNT = 'select_account';
+
 /** Outcome of `core_redeem_invite_code`. Expected outcomes are returned, not raised. */
 export enum RedeemStatus {
   Redeemed = 'redeemed',

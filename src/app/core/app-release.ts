@@ -8,12 +8,21 @@
 export const APP_RELEASE = {
   major: 0,
   minor: 4,
-  patch: 4,
+  patch: 5,
   versionDate: '2026-12-21',
 } as const;
 
 /** Published notes, newest first. The first entry matches `APP_RELEASE`. */
 export const APP_RELEASES: readonly AppReleaseNote[] = [
+  {
+    major: 0,
+    minor: 4,
+    patch: 5,
+    versionDate: '2026-12-21',
+    changes: [
+      'Ask Google and GitHub to show the account picker so a retry can use a different account.',
+    ],
+  },
   {
     major: 0,
     minor: 4,

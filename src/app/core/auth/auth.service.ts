@@ -8,6 +8,7 @@ import { SupabaseService } from '../supabase/supabase.service';
 import {
   AuthProvider,
   LIVESTRAP_PRODUCT,
+  OAUTH_PROMPT_SELECT_ACCOUNT,
   RedeemResult,
   RedeemStatus,
 } from './auth.model';
@@ -164,7 +165,12 @@ export class AuthService {
       const origin = this.document.location.origin;
       const returnPath = link ? '/account' : '/';
       // Return to the page that started the provider, success or failure.
-      const options = { redirectTo: `${origin}${returnPath === '/' ? '/' : returnPath}` };
+      // Ask Google and GitHub to show the account picker so a retry can use
+      // a different account after `identity_already_exists`.
+      const options = {
+        redirectTo: `${origin}${returnPath === '/' ? '/' : returnPath}`,
+        queryParams: { prompt: OAUTH_PROMPT_SELECT_ACCOUNT },
+      };
       this.rememberReturnPath(returnPath);
       if (link) this.rememberGuestLink();
       else this.rememberAfterSignIn();
