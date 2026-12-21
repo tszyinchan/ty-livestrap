@@ -1,8 +1,3 @@
----
-description: When recommending a commit, suggest the APP_RELEASES lines and the GitHub commit message. APP_RELEASE is the only product version.
-alwaysApply: true
----
-
 # Release prompt
 
 `APP_RELEASE` in `src/app/core/app-release.ts` is the only product version: `major`, `minor`, `patch`, and `versionDate` (`YYYY-MM-DD`). Do not store that version in a second constant, in UI copy, or in Supabase. `package.json` and the root of `package-lock.json` must equal `${major}.${minor}.${patch}`. `APP_RELEASES[0]` must be the same version and date. `npm run check:release` fails when they differ.

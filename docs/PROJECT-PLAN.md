@@ -81,7 +81,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - [x] Phase 1: skeleton (Angular 22, ESLint, .gitignore, supabase init, English .cursor/rules, LICENSE, NOTICE, README draft, this plan)
 - [x] Phase 2: backend baseline (core_* and livestrap_* migrations, RLS, RPCs, guest limits, redeem_invite_code, bucket), tested locally
 - [x] Phase 3: Aero design tokens + kitchen-sink page + UI primitives
-- [x] Phase 4: port CG code to English, restructure routes (4a–4f done; locked behavior is in `.cursor/rules/livestrap.mdc` and `panel-ui.mdc`; see section 15)
+- [x] Phase 4: port CG code to English, restructure routes (4a–4f done; locked behavior is in `docs/rules/livestrap.md` and `docs/rules/panel-ui.md`; see section 15)
 - [x] Phase 5: parity check (`docs/panel.regression.md`; the owner ran it, including a real OBS Browser Source)
 - [ ] Phase 6: public readiness (code in section 16; deploy, DNS, and hosted checks are still the owner's)
 - [x] Phase 7: English README and architecture notes. A portfolio GIF is still for the owner to record
@@ -94,7 +94,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - Done: anonymous sign-in works with Email provider disabled (verified locally in Phase 2). Re-check once on the hosted project in Phase 6.
 - Confirm passkey RP ID tychan.net before the first enrollment.
 - Quick name-collision search for "LiveStrap" (GitHub, npm, web).
-- Decided: commit messages are plain English imperative sentences. Commit only when asked; push only when asked. Stay on 0.x.x until the public launch, then 1.0.0. `APP_RELEASE` in `src/app/core/app-release.ts` is the only product version (`major`, `minor`, `patch`, `versionDate` as `YYYY-MM-DD`). `package.json` and the root of `package-lock.json` must equal that triple (`npm run check:release`). Do not write the version anywhere else. `APP_RELEASES` in the same file is the public log (newest first); its first entry matches `APP_RELEASE`. The public page `/development-log` reads that list. Change sentences stay English. The page chrome follows the active language. When a finished batch should be committed and the owner has not asked to commit and push, the reply suggests the commit message and the log lines, and waits (`.cursor/rules/release.mdc`). If the owner asks to commit and push, update `APP_RELEASE` and `APP_RELEASES` in that same ship, then commit and push. Do not store the version, the contact email, or footer copy in Supabase. Jaxfr's changelog table and deploy-lag check are not copied.
+- Decided: commit messages are plain English imperative sentences. Commit only when asked; push only when asked. Stay on 0.x.x until the public launch, then 1.0.0. `APP_RELEASE` in `src/app/core/app-release.ts` is the only product version (`major`, `minor`, `patch`, `versionDate` as `YYYY-MM-DD`). `package.json` and the root of `package-lock.json` must equal that triple (`npm run check:release`). Do not write the version anywhere else. `APP_RELEASES` in the same file is the public log (newest first); its first entry matches `APP_RELEASE`. The public page `/development-log` reads that list. Change sentences stay English. The page chrome follows the active language. When a finished batch should be committed and the owner has not asked to commit and push, the reply suggests the commit message and the log lines, and waits (`docs/rules/release.md`). If the owner asks to commit and push, update `APP_RELEASE` and `APP_RELEASES` in that same ship, then commit and push. Do not store the version, the contact email, or footer copy in Supabase. Jaxfr's changelog table and deploy-lag check are not copied.
 - Dates shown on the landing footer, Privacy, Terms, and Development log use `YYYY-MM-DD` in every language. The legal date is `LEGAL_UPDATED` in `src/app/features/legal/legal-catalog.ts`; the words around it are translated. Terms and Privacy on the site are the current text only. Do not keep older copies in the repo. Git history is the record.
 - The landing page says Guest and Account output includes a LiveStrap watermark, and Invited does not. The overlay does not draw that mark yet.
 
@@ -102,6 +102,7 @@ Rule: first port for parity, do NOT refactor during the move. Refactor big files
 - Jaxfr (C:\PC01_C_Files\Web Project\ty-web-app-v4) is read-only. Write only in ty-livestrap.
 - Chat replies in Traditional Chinese; everything in the repo in English.
 - Ask before anything not covered here.
+- Agent rules are platform-neutral: `AGENTS.md` at the repo root (imported by `CLAUDE.md` via `@AGENTS.md`) plus on-demand rules under `docs/rules/` (`livestrap.md`, `panel-ui.md`, `release.md`), replacing `.cursor/rules/`.
 ## 13. Phase 2 decisions (backend baseline)
 Migrations are in `supabase/migrations`: `core_baseline`, `livestrap_baseline`, `livestrap_guest_limits`, `livestrap_storage`, `livestrap_guest_cleanup`, `livestrap_guest_self_delete`.
 

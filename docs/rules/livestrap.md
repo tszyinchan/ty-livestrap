@@ -1,16 +1,6 @@
----
-description: LiveStrap vocabulary, database, overlay traffic, and ownership. Locked. Panel layout is in panel-ui.mdc.
-globs:
-  - src/app/core/livestrap/**
-  - src/app/features/overlay/**
-  - src/app/features/panel/**/*.ts
-  - supabase/migrations/*livestrap*
-alwaysApply: false
----
-
 # LiveStrap behavior
 
-The product name is LiveStrap. These words stay, in code, UI, and the database. Do not rename them to Overlay, Graphics, GFX, Board, or Item. A new element adds a key under `payload` jsonb. Do not add a parallel table or a second token scheme. Panel layout is in `panel-ui.mdc`.
+The product name is LiveStrap. These words stay, in code, UI, and the database. Do not rename them to Overlay, Graphics, GFX, Board, or Item. A new element adds a key under `payload` jsonb. Do not add a parallel table or a second token scheme. Panel layout is in `docs/rules/panel-ui.md`.
 
 | Surface | Name |
 |---|---|

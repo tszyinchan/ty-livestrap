@@ -1,14 +1,6 @@
----
-description: LiveStrap Panel and Layer desk layout. Vocabulary and data rules are in livestrap.mdc.
-globs:
-  - src/app/features/panel/**
-  - src/app/core/livestrap/**/*.scss
-alwaysApply: false
----
-
 # Panel and Layer desk
 
-Vocabulary and ownership: `livestrap.mdc`.
+Vocabulary and ownership: `docs/rules/livestrap.md`.
 
 Top to bottom, no side navigation:
 
