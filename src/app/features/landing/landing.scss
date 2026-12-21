@@ -30,10 +30,11 @@ h1 {
   max-width: 100%;
   margin: 18px auto 0;
   color: #111318;
-  font-size: clamp(18px, 5.4vw, 58px);
+  font-size: clamp(32px, 5.4vw, 58px);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.12;
+  text-wrap: balance;
   white-space: pre-line;
 }
 
